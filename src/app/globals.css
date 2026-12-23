@@ -2,11 +2,16 @@
 @import "leaflet/dist/leaflet.css";
 
 /* =========================================================================
-   RawatRumah Design System v3 — "Vibrant Architectural Home"
+   RumaFix Design System v3 — "Vibrant Architectural Home"
    Lively multi-tone accents (Ocean Blue, Warm Coral-Amber, Botanical Emerald,
    Indigo AI) paired with crisp high-contrast navigation & luminous surfaces
    ========================================================================= */
 :root {
+  /* Typography Families */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
   /* Luminous Soft-Sky Neutral Canvas */
   --rr-bg: #f4f7fb;
   --rr-bg-subtle: #e9eff8;

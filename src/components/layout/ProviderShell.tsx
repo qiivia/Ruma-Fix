@@ -191,7 +191,7 @@ export function ProviderShell({ children }: { children: React.ReactNode }) {
               </span>
               <div className="flex items-center gap-2 min-w-0">
                 <h1 className="text-[15px] font-semibold text-[#0F172A] truncate">
-                  {user?.providerProfile?.workshopName || "Portal Mitra RawatRumah"}
+                  {user?.providerProfile?.workshopName || "Portal Mitra RumaFix"}
                 </h1>
                 {user?.providerProfile?.kycStatus === "VERIFIED" && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 px-2.5 py-0.5 text-[11px] font-semibold shrink-0">

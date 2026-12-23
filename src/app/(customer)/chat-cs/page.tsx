@@ -83,7 +83,7 @@ export default function ChatCsListPage() {
         <div className="flex items-center gap-3">
           <Headphones className="w-8 h-8 text-[#F5E6C8]" />
           <div>
-            <h1 className="text-xl font-black">Pusat Bantuan RawatRumah</h1>
+            <h1 className="text-xl font-black">Pusat Bantuan RumaFix</h1>
             <p className="text-xs text-white/85">
               Layanan pelanggan untuk kendala pesanan, klaim garansi, dan pendampingan transaksi
             </p>

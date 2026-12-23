@@ -98,7 +98,7 @@ export default function BerandaPage() {
   const [copiedPromo, setCopiedPromo] = useState(false);
 
   useEffect(() => {
-    setAiContext({ label: "Beranda RawatRumah" });
+    setAiContext({ label: "Beranda RumaFix" });
   }, [setAiContext]);
 
   useEffect(() => {

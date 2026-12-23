@@ -76,7 +76,7 @@ export async function POST(req: Request) {
     if (!rl.allowed) {
       return NextResponse.json(
         {
-          error: `Batas pertanyaan Tanya Rawat tercapai. Coba lagi dalam ${rl.retryAfterSec} detik.`,
+          error: `Batas pertanyaan Tanya RumaFix tercapai. Coba lagi dalam ${rl.retryAfterSec} detik.`,
         },
         { status: 429 }
       );
@@ -165,7 +165,7 @@ export async function POST(req: Request) {
   } catch (err) {
     console.error("[POST /api/v1/ai-cs/chat]", err);
     return NextResponse.json(
-      { error: "Tanya Rawat sedang sibuk, silakan coba beberapa saat lagi." },
+      { error: "Tanya RumaFix sedang sibuk, silakan coba beberapa saat lagi." },
       { status: 500 }
     );
   }

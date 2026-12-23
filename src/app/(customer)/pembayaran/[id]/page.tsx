@@ -204,7 +204,7 @@ export default function PembayaranPage({
           <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-900 text-left flex gap-2.5">
             <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
             <span>
-              Dana ditahan aman di <strong>Escrow RawatRumah</strong> sampai pekerjaan selesai dan
+              Dana ditahan aman di <strong>Escrow RumaFix</strong> sampai pekerjaan selesai dan
               Anda konfirmasi di tahap Cek Hasil. Alamat kunjungan telah dibuka ke teknisi.
             </span>
           </div>
@@ -250,7 +250,7 @@ export default function PembayaranPage({
                   ? "Virtual Account BCA"
                   : booking.paymentMethod === "EWALLET"
                   ? "E-Wallet (GoPay / OVO / DANA)"
-                  : "QRIS RawatRumah"}
+                  : "QRIS RumaFix"}
               </span>
               <span className="font-mono text-[#475569]">#{booking.bookingCode}</span>
             </div>
@@ -279,7 +279,7 @@ export default function PembayaranPage({
                   <rect x="50" y="98" width="32" height="10" fill="#0F172A" />
                 </svg>
                 <span className="text-[11px] font-bold text-[#475569]">
-                  NMID: ID1026092837461 · RawatRumah Escrow
+                  NMID: ID1026092837461 · RumaFix Escrow
                 </span>
               </div>
             )}
@@ -309,7 +309,7 @@ export default function PembayaranPage({
 
             {booking.paymentMethod === "EWALLET" && (
               <div className="rounded-xl bg-white border border-[#F1F5F9] p-3 text-xs text-[#0F172A]">
-                Kirim pembayaran ke <strong>E-Wallet RawatRumah Escrow</strong> — konfirmasi
+                Kirim pembayaran ke <strong>E-Wallet RumaFix Escrow</strong> — konfirmasi
                 otomatis dalam hitungan detik.
               </div>
             )}

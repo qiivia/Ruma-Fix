@@ -67,8 +67,8 @@ export async function POST(req: Request) {
             },
             {
               senderRole: "CS_ADMIN",
-              senderName: "CS RawatRumah",
-              content: `Halo ${user.fullName}, terima kasih telah menghubungi RawatRumah. Tiket ${ticketNumber} sudah diterima dan sedang diproses oleh tim CS kami.`,
+              senderName: "CS RumaFix",
+              content: `Halo ${user.fullName}, terima kasih telah menghubungi RumaFix. Tiket ${ticketNumber} sudah diterima dan sedang diproses oleh tim CS kami.`,
             },
           ],
         },

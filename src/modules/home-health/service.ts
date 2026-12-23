@@ -72,7 +72,7 @@ export async function syncHomeAssetAfterBookingCompleted(params: {
       data: {
         lastServicedAt: now,
         nextDueAt,
-        notes: `Terakhir dirawat lewat RawatRumah (${params.serviceName}).`,
+        notes: `Terakhir dirawat lewat RumaFix (${params.serviceName}).`,
       },
     });
   }

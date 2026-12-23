@@ -723,7 +723,7 @@ export default function DetailPenyediaPage({
               <div className="rounded-xl bg-emerald-100/65 border border-[#2F6B45]/25 p-2.5 text-[11px] text-emerald-700 flex gap-2">
                 <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>
-                  <strong>Perlindungan Escrow Aktif:</strong> Dana ditahan aman oleh RawatRumah
+                  <strong>Perlindungan Escrow Aktif:</strong> Dana ditahan aman oleh RumaFix
                   dan baru dilepas ke teknisi setelah Anda konfirmasi di tahap Cek Hasil.
                 </span>
               </div>

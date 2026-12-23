@@ -59,7 +59,7 @@ export async function POST(
           {
             ticketId: ticket.id,
             senderRole: "CS_ADMIN",
-            senderName: "CS RawatRumah",
+            senderName: "CS RumaFix",
             content: `Halo ${user.fullName}, klaim garansi ${ticketNumber} untuk pesanan ${booking.bookingCode} telah kami terima dan diteruskan ke ${booking.provider.workshopName}. Tim CS akan membantu penjadwalan perbaikan ulang tanpa biaya tambahan dalam 1×24 jam.`,
           },
         ],

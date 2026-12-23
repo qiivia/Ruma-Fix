@@ -165,7 +165,7 @@ export default function MasukPage() {
             <div>
               <h2 className="text-2xl font-black text-[#0F172A]">Masuk ke Akun Anda</h2>
               <p className="text-sm text-[#475569] mt-1">
-                Kelola pesanan, jadwal servis rutin, dan layanan RawatRumah Anda.
+                Kelola pesanan, jadwal servis rutin, dan layanan RumaFix Anda.
               </p>
             </div>
 

@@ -29,7 +29,7 @@ export async function POST(
     ];
     if (!cancellable.includes(booking.status)) {
       return NextResponse.json(
-        { error: "Pesanan yang sedang dikerjakan atau sudah selesai tidak bisa dibatalkan langsung. Hubungi CS RawatRumah." },
+        { error: "Pesanan yang sedang dikerjakan atau sudah selesai tidak bisa dibatalkan langsung. Hubungi CS RumaFix." },
         { status: 400 }
       );
     }

@@ -104,7 +104,7 @@ export async function POST(req: Request) {
         data: {
           userId: user.id,
           workshopName,
-          tagline: "Mitra UMKM Lokal RawatRumah",
+          tagline: "Mitra UMKM Lokal RumaFix",
           bio: `Menyediakan layanan perawatan rumah profesional di area ${user.district}, ${user.city} dengan tarif wajar SkillPrice dan garansi 7 hari.`,
           district: user.district,
           city: user.city,

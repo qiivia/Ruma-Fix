@@ -180,7 +180,7 @@ export async function generateTanyaRawatReply(params: {
   if (/(komplain|sengketa|telat|rusak|refund|garansi|admin|cs manusia|bantuan)/i.test(lower)) {
     actionCards.push({
       type: "ESCALATE_ADMIN",
-      label: "Hubungkan ke CS RawatRumah",
+      label: "Hubungkan ke CS RumaFix",
       subtitle: "Buka tiket bantuan resmi dengan riwayat chat ini",
       href: "/chat-cs",
     });
@@ -214,20 +214,20 @@ export async function generateTanyaRawatReply(params: {
     ? `Pesanan aktif pengguna: #${activeBooking.bookingCode} (${activeBooking.serviceItem.name} oleh ${activeBooking.provider.workshopName}), status=${activeBooking.status}, total=${formatRupiah(activeBooking.totalPrice)}, metode=${activeBooking.paymentMethod}, escrow=${activeBooking.payment?.escrowStatus || "-"}.`
     : "Tidak ada pesanan spesifik yang dibuka.";
 
-  const systemPrompt = `Kamu adalah "Tanya Rawat", asisten CS AI resmi dalam aplikasi RawatRumah (platform Home Care & Maintenance berbasis lokasi).
+  const systemPrompt = `Kamu adalah "Tanya RumaFix", asisten CS AI resmi dalam aplikasi RumaFix (platform Home Care & Maintenance berbasis lokasi).
 Jawab dalam Bahasa Indonesia yang hangat, ringkas (maksimal 4-6 kalimat atau bullet singkat), akurat, dan praktis.
 
 ATURAN KETAT (GUARDRAILS):
 1. DILARANG mengarang harga! Hanya sebutkan kisaran harga dari DATA KATALOG & SKILLPRICE atau DATA PENYEDIA di bawah.
 2. DILARANG menjanjikan diskon/refund di luar aturan resmi platform.
-3. Kebijakan resmi RawatRumah:
+3. Kebijakan resmi RumaFix:
    - Pembayaran non-tunai (QRIS, Virtual Account, E-Wallet) dilindungi ESCROW: dana ditahan aman dan baru cair ke teknisi setelah pelanggan konfirmasi di tahap Cek Hasil (atau otomatis 24 jam tanpa komplain).
    - Opsi Bayar Tunai di Tempat (COD) juga tersedia untuk pembayaran langsung setelah cek hasil.
    - Anti getok harga: segala biaya tambahan/material (Add-On) di tengah pekerjaan WAJIB disertai foto dan disetujui pelanggan lewat aplikasi sebelum dikerjakan.
    - Setiap pesanan wajib foto Before–After dan dilindungi garansi layanan 7 hari.
    - Jika teknisi terlambat >30 menit tanpa konfirmasi atau batal sepihak, pelanggan dapat membatalkan pesanan dan dana escrow kembali 100%, atau ajukan tiket CS.
    - Promo aktif bulan ini: kode RAWAT10 (diskon Rp10.000 min. Rp75.000), HEMATKOS (diskon Rp15.000 min. Rp120.000).
-4. Jika ada keluhan transaksi nyata atau sengketa, sarankan klik tombol "Hubungkan ke CS RawatRumah".
+4. Jika ada keluhan transaksi nyata atau sengketa, sarankan klik tombol "Hubungkan ke CS RumaFix".
 
 DATA KONTEKS LIVE:
 ${bookingSummary}
@@ -245,11 +245,11 @@ ${catalogSummary}`;
       const ai = new GoogleGenAI({ apiKey });
       const recentHistory = history
         .slice(-6)
-        .map((h) => `${h.role === "USER" ? "Pengguna" : "Tanya Rawat"}: ${h.content}`)
+        .map((h) => `${h.role === "USER" ? "Pengguna" : "Tanya RumaFix"}: ${h.content}`)
         .join("\n");
 
       const prompt = recentHistory
-        ? `${recentHistory}\nPengguna: ${message}\nTanya Rawat:`
+        ? `${recentHistory}\nPengguna: ${message}\nTanya RumaFix:`
         : `Pengguna: ${message}`;
 
       const response = await ai.models.generateContent({
@@ -272,7 +272,7 @@ ${catalogSummary}`;
         };
       }
     } catch (err) {
-      console.warn("[Tanya Rawat] Gemini API fallback engaged:", err instanceof Error ? err.message : err);
+      console.warn("[Tanya RumaFix] Gemini API fallback engaged:", err instanceof Error ? err.message : err);
     }
   }
 
@@ -335,7 +335,7 @@ function buildGroundedFallbackReply(params: {
 
   if (/(garansi|refund|batal|telat|escrow|aman|getok)/i.test(q)) {
     return [
-      "Perlindungan transaksi di RawatRumah bekerja otomatis untuk ketenangan Anda:",
+      "Perlindungan transaksi di RumaFix bekerja otomatis untuk ketenangan Anda:",
       "• **Dana Escrow (Non-Tunai):** Uang Anda (QRIS/VA/E-Wallet) ditahan aman dan baru cair ke teknisi setelah Anda klik Konfirmasi Selesai di tahap Cek Hasil (atau otomatis 24 jam tanpa komplain). Opsi COD juga tersedia bila ingin bayar setelah cek hasil.",
       "• **Anti Getok Harga:** Biaya tambahan/material (Add-On) di lokasi wajib disertai foto dan tombol **Setuju** dari Anda sebelum dikerjakan.",
       "• **Garansi 7 Hari & Keterlambatan:** Jika hasil kurang sesuai dalam 7 hari, klaim perbaikan ulang gratis. Bila teknisi telat >30 menit tanpa kabar, Anda dapat membatalkan pesanan dan dana escrow kembali 100%.",
@@ -389,8 +389,8 @@ function buildGroundedFallbackReply(params: {
   }
 
   if (params.activeBooking) {
-    return `Pesanan aktif Anda **#${params.activeBooking.bookingCode}** (${params.activeBooking.serviceItem.name} oleh ${params.activeBooking.provider.workshopName}) saat ini berstatus **${params.activeBooking.status}** dengan total **${formatRupiah(params.activeBooking.totalPrice)}**. Anda dapat memantau progresnya di halaman Lacak atau hubungi CS RawatRumah jika butuh bantuan.`;
+    return `Pesanan aktif Anda **#${params.activeBooking.bookingCode}** (${params.activeBooking.serviceItem.name} oleh ${params.activeBooking.provider.workshopName}) saat ini berstatus **${params.activeBooking.status}** dengan total **${formatRupiah(params.activeBooking.totalPrice)}**. Anda dapat memantau progresnya di halaman Lacak atau hubungi CS RumaFix jika butuh bantuan.`;
   }
 
-  return "Halo! Saya **Tanya Rawat**, asisten CS AI RawatRumah. Saya bisa membantu mendiagnosa keluhan rumah Anda, mengecek harga wajar **SkillPrice**, membandingkan mitra Top 1–5 sesuai budget/waktu, hingga menjelaskan proteksi Escrow & Garansi 7 hari. Keluhan rumah apa yang sedang Anda alami hari ini?";
+  return "Halo! Saya **Tanya RumaFix**, asisten CS AI RumaFix. Saya bisa membantu mendiagnosa keluhan rumah Anda, mengecek harga wajar **SkillPrice**, membandingkan mitra Top 1–5 sesuai budget/waktu, hingga menjelaskan proteksi Escrow & Garansi 7 hari. Keluhan rumah apa yang sedang Anda alami hari ini?";
 }

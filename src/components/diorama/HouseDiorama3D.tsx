@@ -166,7 +166,7 @@ export function HouseDiorama3D({
       {shouldMount && (
         <iframe
           ref={iframeRef}
-          title="Rumah 3D Interaktif RawatRumah"
+          title="Rumah 3D Interaktif RumaFix"
           src="/diorama/index.html"
           loading="lazy"
           className={`w-full h-full border-0 block bg-transparent transition-opacity duration-200 ${

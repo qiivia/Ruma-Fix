@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { detectSafetyAlert } from "./service";
 
-describe("Tanya Rawat CS AI Guardrails", () => {
+describe("Tanya RumaFix CS AI Guardrails", () => {
   it("triggers electrical safety alert on sparks, burning smell, or shock keywords", () => {
     const alert = detectSafetyAlert("Stopkontak saya keluar percikan dan bau gosong!");
     expect(alert).not.toBeNull();

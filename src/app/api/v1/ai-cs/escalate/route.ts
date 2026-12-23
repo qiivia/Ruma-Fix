@@ -21,7 +21,7 @@ export async function POST(req: Request) {
     }
 
     const d = parsed.data;
-    let transcriptNote = d.summary?.trim() || "Permintaan bantuan lanjutan dari percakapan Tanya Rawat.";
+    let transcriptNote = d.summary?.trim() || "Permintaan bantuan lanjutan dari percakapan Tanya RumaFix.";
 
     if (d.sessionId) {
       const session = await prisma.aiChatSession.findUnique({
@@ -31,7 +31,7 @@ export async function POST(req: Request) {
       if (session && session.messages.length > 0) {
         const lastUserMsg = session.messages.find((m) => m.role === "USER");
         if (lastUserMsg) {
-          transcriptNote = `Eskalasi dari Tanya Rawat: "${lastUserMsg.content}"`;
+          transcriptNote = `Eskalasi dari Tanya RumaFix: "${lastUserMsg.content}"`;
         }
       }
     }
@@ -44,7 +44,7 @@ export async function POST(req: Request) {
           ticketNumber,
           userId: user.id,
           bookingId: d.bookingId || null,
-          subject: d.subject?.trim() || "Bantuan CS RawatRumah (Eskalasi AI)",
+          subject: d.subject?.trim() || "Bantuan CS RumaFix (Eskalasi AI)",
           kind: TicketKind.AI_ESCALATION,
           status: TicketStatus.IN_PROGRESS,
         },
@@ -61,8 +61,8 @@ export async function POST(req: Request) {
           {
             ticketId: created.id,
             senderRole: "CS_ADMIN",
-            senderName: "CS RawatRumah",
-            content: `Halo ${user.fullName}, tiket ${ticketNumber} sudah terhubung dengan tim CS RawatRumah beserta ringkasan percakapan Anda dari Tanya Rawat. Silakan tambahkan detail atau bukti foto agar kami bantu tuntas.`,
+            senderName: "CS RumaFix",
+            content: `Halo ${user.fullName}, tiket ${ticketNumber} sudah terhubung dengan tim CS RumaFix beserta ringkasan percakapan Anda dari Tanya RumaFix. Silakan tambahkan detail atau bukti foto agar kami bantu tuntas.`,
           },
         ],
       });
@@ -79,7 +79,7 @@ export async function POST(req: Request) {
           userId: user.id,
           kind: "cs",
           title: `Tiket CS ${ticketNumber} Dibuka`,
-          body: "CS RawatRumah telah menerima eskalasi Anda dan siap membantu.",
+          body: "CS RumaFix telah menerima eskalasi Anda dan siap membantu.",
           targetUrl: `/chat-cs/${created.id}`,
         },
       });

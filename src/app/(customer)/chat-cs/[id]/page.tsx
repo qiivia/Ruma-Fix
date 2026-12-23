@@ -119,7 +119,7 @@ export default function ChatCsDetailPage({
             <Headphones className="w-6 h-6 text-[#F5E6C8]" />
             <div>
               <h1 className="text-base font-semibold">
-                CS RawatRumah · Tiket {ticket.ticketNumber}
+                CS RumaFix · Tiket {ticket.ticketNumber}
               </h1>
               <p className="text-xs text-white/85">{ticket.subject}</p>
             </div>
@@ -161,7 +161,7 @@ export default function ChatCsDetailPage({
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ketik pesan ke CS RawatRumah..."
+              placeholder="Ketik pesan ke CS RumaFix..."
               className="rr-input !rounded-full flex-1 text-sm"
             />
             <button

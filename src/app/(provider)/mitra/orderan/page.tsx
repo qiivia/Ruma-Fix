@@ -57,7 +57,7 @@ function makeDemoPhotoDataUrl(label: string, accent: string): string {
     <rect width="520" height="340" rx="20" fill="${accent}"/>
     <rect x="24" y="24" width="472" height="292" rx="16" fill="#FFFFFF" opacity="0.9"/>
     <text x="260" y="155" text-anchor="middle" font-family="Inter,Arial" font-size="24" font-weight="800" fill="#0F172A">${label}</text>
-    <text x="260" y="195" text-anchor="middle" font-family="Inter,Arial" font-size="15" fill="#475569">Dokumentasi Teknisi Terverifikasi · RawatRumah</text>
+    <text x="260" y="195" text-anchor="middle" font-family="Inter,Arial" font-size="15" fill="#475569">Dokumentasi Teknisi Terverifikasi · RumaFix</text>
   </svg>`;
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }

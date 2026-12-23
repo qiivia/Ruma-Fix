@@ -18,7 +18,7 @@ function buildCsAutoReply(userText: string, ticketNumber: string): string {
   if (/(ganti teknisi|tukar|refund|kembali)/i.test(q)) {
     return "Baik, permintaan penggantian teknisi atau peninjauan pengembalian dana escrow sudah kami catat di tiket ini. Tim mediator akan memverifikasi foto Before–After dan menghubungi Anda maksimal 2 jam lagi.";
   }
-  return `Terima kasih atas konfirmasinya pada tiket ${ticketNumber}. Pesan Anda sudah diterima tim CS RawatRumah dan sedang kami tindak lanjuti.`;
+  return `Terima kasih atas konfirmasinya pada tiket ${ticketNumber}. Pesan Anda sudah diterima tim CS RumaFix dan sedang kami tindak lanjuti.`;
 }
 
 export async function GET(
@@ -88,7 +88,7 @@ export async function POST(
       data: {
         ticketId: ticket.id,
         senderRole: "CS_ADMIN",
-        senderName: "CS RawatRumah",
+        senderName: "CS RumaFix",
         content: buildCsAutoReply(parsed.data.content, ticket.ticketNumber),
       },
     });

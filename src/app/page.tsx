@@ -105,7 +105,7 @@ const MARQUEE_SERVICES = [
 const FAQ_ITEMS = [
   {
     q: "Bagaimana cara kerja perlindungan Escrow?",
-    a: "Saat Anda membayar via QRIS, Virtual Account, atau E-Wallet, dana ditahan aman oleh RawatRumah dan baru diteruskan ke mitra setelah Anda mengonfirmasi hasil pengerjaan.",
+    a: "Saat Anda membayar via QRIS, Virtual Account, atau E-Wallet, dana ditahan aman oleh RumaFix dan baru diteruskan ke mitra setelah Anda mengonfirmasi hasil pengerjaan.",
   },
   {
     q: "Apa itu standar tarif SkillPrice?",
@@ -299,7 +299,7 @@ export default function LandingPage() {
 
                 <div className="pt-2.5">
                   <HouseDiorama3D
-                    userName="RawatRumah"
+                    userName="RumaFix"
                     userGender="FEMALE"
                     heightClass="h-[340px] sm:h-[460px]"
                     onSelectCategory={(slug) => router.push(`/eksplor?kategori=${slug}`)}
@@ -481,7 +481,7 @@ export default function LandingPage() {
               </div>
             </RevealOnScroll>
 
-            {/* Bento 4 — Tanya Rawat AI (Indigo-Violet Tint) */}
+            {/* Bento 4 — Tanya RumaFix AI (Indigo-Violet Tint) */}
             <RevealOnScroll className="md:col-span-7" delayMs={120} fadeOutOnLeave>
               <div className="rounded-[24px] bg-gradient-to-br from-white via-[#FAF8FF] to-violet-50/90 border border-violet-200/80 shadow-[0_12px_32px_-20px_rgba(109,40,217,0.25)] p-6 sm:p-7 h-full flex flex-col justify-between gap-5">
                 <div className="space-y-2">
@@ -490,7 +490,7 @@ export default function LandingPage() {
                     <span>Asisten AI Kontekstual</span>
                   </div>
                   <h3 className="text-[20px] font-semibold text-[#0F172A] tracking-[-0.015em]">
-                    Tanya Rawat siap membandingkan opsi untuk Anda
+                    Tanya RumaFix siap membandingkan opsi untuk Anda
                   </h3>
                   <p className="text-[14px] text-[#475569] leading-relaxed max-w-lg">
                     Bingung memilih layanan atau ingin membandingkan mitra #1 hingga #5 sesuai anggaran? Tanyakan langsung di aplikasi.
@@ -670,7 +670,7 @@ export default function LandingPage() {
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px]">
           <BrandLogo variant="horizontal" dark size="sm" />
           <span className="text-sky-200/80">
-            © 2026 RawatRumah. Perawatan &amp; perbaikan rumah terpercaya.
+            © 2026 RumaFix. Perawatan &amp; perbaikan rumah terpercaya.
           </span>
         </div>
       </footer>

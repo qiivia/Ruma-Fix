@@ -86,7 +86,7 @@ function DaftarFormInner() {
       await refreshSession();
       // Keep the beloved house-building animation visible briefly (1.6s)
       setTimeout(() => {
-        notify("Akun RawatRumah Anda siap digunakan!", "success");
+        notify("Akun RumaFix Anda siap digunakan!", "success");
         router.push(data.user.role === "PROVIDER" ? "/mitra" : "/beranda");
       }, 1500);
     } catch {
@@ -110,7 +110,7 @@ function DaftarFormInner() {
             <p className="text-[14px] text-white/75 leading-relaxed">
               {role === "PROVIDER"
                 ? "Acuan tarif wajar SkillPrice, bebas komisi 0% untuk 5 pesanan pertama, dan visibilitas mitra baru."
-                : "Rekomendasi teknisi terdekat, konsultasi Tanya Rawat 24 jam, dan Buku Servis Rumah otomatis."}
+                : "Rekomendasi teknisi terdekat, konsultasi Tanya RumaFix 24 jam, dan Buku Servis Rumah otomatis."}
             </p>
           </div>
 
@@ -147,7 +147,7 @@ function DaftarFormInner() {
             <div>
               <h2 className="text-2xl font-black text-[#0F172A]">Buat akun</h2>
               <p className="text-xs text-[#475569] mt-0.5">
-                Pilih peran Anda di ekosistem RawatRumah
+                Pilih peran Anda di ekosistem RumaFix
               </p>
             </div>
 
@@ -339,7 +339,7 @@ function DaftarFormInner() {
                 {agreed && <Check className="w-3.5 h-3.5" />}
               </button>
               <span>
-                Saya menyetujui Syarat Layanan &amp; Kebijakan Privasi Lokasi RawatRumah.
+                Saya menyetujui Syarat Layanan &amp; Kebijakan Privasi Lokasi RumaFix.
               </span>
             </label>
 

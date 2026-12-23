@@ -15,11 +15,11 @@ export default function AsistenAiPage() {
         <div className="rr-card p-5 space-y-3 text-xs">
           <div className="flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
             <Sparkles className="w-4 h-4 text-[#EA580C]" />
-            Tentang Tanya Rawat AI
+            Tentang Tanya RumaFix AI
           </div>
           <p className="text-[#475569] leading-relaxed">
             Asisten cerdas dalam aplikasi yang selalu membaca data live dari database{" "}
-            <strong>RawatRumah</strong> — bukan jawaban generik atau harga karangan.
+            <strong>RumaFix</strong> — bukan jawaban generik atau harga karangan.
           </p>
           <ul className="space-y-2 text-[#0F172A]">
             <li className="flex gap-2">
@@ -40,7 +40,7 @@ export default function AsistenAiPage() {
               <Headphones className="w-4 h-4 text-[#1D4ED8] shrink-0 mt-0.5" />
               <span>
                 <strong>Eskalasi 1-Klik:</strong> Masalah garansi atau sengketa bisa langsung
-                dibuatkan tiket CS RawatRumah tanpa mengulang cerita.
+                dibuatkan tiket CS RumaFix tanpa mengulang cerita.
               </span>
             </li>
           </ul>

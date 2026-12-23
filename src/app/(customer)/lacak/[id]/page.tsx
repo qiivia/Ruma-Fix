@@ -646,7 +646,7 @@ export default function LacakPesananPage({
             ))}
           </div>
           <Link href="/chat-cs" className="rr-btn-outline w-full py-2 text-center block text-xs">
-            Hubungi CS RawatRumah
+            Hubungi CS RumaFix
           </Link>
         </div>
       </div>
@@ -659,7 +659,7 @@ export default function LacakPesananPage({
               Ajukan Klaim Garansi 7 Hari
             </h3>
             <p className="text-xs text-[#475569]">
-              Jelaskan bagian yang belum tuntas agar tim CS RawatRumah &amp;{" "}
+              Jelaskan bagian yang belum tuntas agar tim CS RumaFix &amp;{" "}
               {booking.provider.workshopName} segera menjadwalkan perbaikan ulang gratis.
             </p>
             <textarea
@@ -705,7 +705,7 @@ export default function LacakPesananPage({
               <button
                 type="button"
                 onClick={() => {
-                  const summary = `RawatRumah Kunjungan #${booking.bookingCode}\nTeknisi KYC: ${booking.provider.workshopName} (${booking.provider.user.fullName})\nLayanan: ${booking.serviceItem.name}\nStatus: ${booking.status}`;
+                  const summary = `RumaFix Kunjungan #${booking.bookingCode}\nTeknisi KYC: ${booking.provider.workshopName} (${booking.provider.user.fullName})\nLayanan: ${booking.serviceItem.name}\nStatus: ${booking.status}`;
                   navigator.clipboard?.writeText(summary);
                   notify("Ringkasan kunjungan disalin untuk dibagikan ke WhatsApp/keluarga!", "success");
                   setShareOpen(false);

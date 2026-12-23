@@ -49,7 +49,7 @@ export function resolveTourForPath(pathname: string): PageTourConfig | null {
         },
         {
           target: "customer-ai-fab",
-          title: "Asisten Tanya Rawat AI",
+          title: "Asisten Tanya RumaFix AI",
           body: "Bingung memilih layanan atau mengecek tarif wajar? Tanyakan langsung ke asisten AI di sini.",
           placement: "top",
         },
@@ -88,7 +88,7 @@ export function resolveTourForPath(pathname: string): PageTourConfig | null {
         {
           target: "eksplor-ai-compare",
           title: "5. Bandingkan cepat dengan Tanya AI",
-          body: "Masih ragu memilih? Klik tombol ini agar Tanya Rawat membandingkan mitra #1–#5 sesuai anggaran dan kebutuhan Anda.",
+          body: "Masih ragu memilih? Klik tombol ini agar Tanya RumaFix membandingkan mitra #1–#5 sesuai anggaran dan kebutuhan Anda.",
           placement: "bottom",
         },
         {
@@ -134,7 +134,7 @@ export function resolveTourForPath(pathname: string): PageTourConfig | null {
         {
           target: "pembayaran-instruction",
           title: "Tinjau rincian & instruksi pembayaran",
-          body: "Periksa total tagihan dan kode QRIS / Virtual Account / E-Wallet. Pembayaran non-tunai dilindungi Escrow RawatRumah.",
+          body: "Periksa total tagihan dan kode QRIS / Virtual Account / E-Wallet. Pembayaran non-tunai dilindungi Escrow RumaFix.",
           placement: "bottom",
         },
         {
@@ -152,7 +152,7 @@ export function resolveTourForPath(pathname: string): PageTourConfig | null {
         {
           target: "pembayaran-paid",
           title: "Pembayaran lunas & Escrow aktif!",
-          body: "Dana Anda aman ditahan oleh RawatRumah sampai Anda mengonfirmasi hasil kerja. Klik Lacak Pesanan Sekarang untuk memantau teknisi.",
+          body: "Dana Anda aman ditahan oleh RumaFix sampai Anda mengonfirmasi hasil kerja. Klik Lacak Pesanan Sekarang untuk memantau teknisi.",
           placement: "top",
         },
       ],

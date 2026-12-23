@@ -336,7 +336,7 @@ export function ServiceMarquee({ items }: { items: string[] }) {
   return (
     <div
       className="relative overflow-hidden border-y border-[#E2E8F0] bg-gradient-to-r from-[#F0F9FF] via-white to-[#FFF7ED] py-3.5 select-none"
-      aria-label="Layanan populer RawatRumah"
+      aria-label="Layanan populer RumaFix"
     >
       <div
         aria-hidden="true"

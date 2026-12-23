@@ -47,7 +47,7 @@ export function TanyaRawatChat({
       id: "welcome",
       role: "ASSISTANT",
       content:
-        "Halo! Saya **Tanya Rawat**, asisten virtual RawatRumah. Saya dapat membantu Anda memilih layanan yang tepat, membandingkan mitra terbaik di sekitar Anda, mengecek standar tarif **SkillPrice**, serta menjelaskan perlindungan Escrow dan garansi 7 hari. Ada yang bisa saya bantu hari ini?",
+        "Halo! Saya **Tanya RumaFix**, asisten virtual RumaFix. Saya dapat membantu Anda memilih layanan yang tepat, membandingkan mitra terbaik di sekitar Anda, mengecek standar tarif **SkillPrice**, serta menjelaskan perlindungan Escrow dan garansi 7 hari. Ada yang bisa saya bantu hari ini?",
     },
   ]);
   const [input, setInput] = useState("");
@@ -86,7 +86,7 @@ export function TanyaRawatChat({
       });
       const data = await res.json();
       if (!res.ok) {
-        notify(data.error || "Tanya Rawat gagal merespons", "error");
+        notify(data.error || "Tanya RumaFix gagal merespons", "error");
         return;
       }
       setSessionId(data.sessionId);
@@ -102,7 +102,7 @@ export function TanyaRawatChat({
         },
       ]);
     } catch {
-      notify("Gagal terhubung ke Tanya Rawat", "error");
+      notify("Gagal terhubung ke Tanya RumaFix", "error");
     } finally {
       setSending(false);
     }
@@ -133,8 +133,8 @@ export function TanyaRawatChat({
           sessionId,
           bookingId: aiContext.activeBookingId,
           subject: aiContext.label
-            ? `Bantuan ${aiContext.label} (Eskalasi Tanya Rawat)`
-            : "Bantuan CS RawatRumah (Eskalasi AI)",
+            ? `Bantuan ${aiContext.label} (Eskalasi Tanya RumaFix)`
+            : "Bantuan CS RumaFix (Eskalasi AI)",
         }),
       });
       const data = await res.json();
@@ -146,7 +146,7 @@ export function TanyaRawatChat({
       onClose?.();
       router.push(`/chat-cs/${data.ticket.id}`);
     } catch {
-      notify("Gagal terhubung ke CS RawatRumah", "error");
+      notify("Gagal terhubung ke CS RumaFix", "error");
     } finally {
       setEscalating(false);
     }
@@ -169,7 +169,7 @@ export function TanyaRawatChat({
           </div>
           <div className="min-w-0">
             <h2 className="text-[13.5px] sm:text-sm font-semibold leading-tight truncate">
-              Tanya Rawat · AI
+              Tanya RumaFix · AI
             </h2>
             <p className="text-[10.5px] sm:text-[11px] text-white/85 truncate">
               {aiContext.label
@@ -280,7 +280,7 @@ export function TanyaRawatChat({
         {sending && (
           <div className="flex items-center gap-2 text-xs text-[#475569] bg-white border border-[rgba(15,23,42,0.09)] rounded-2xl px-3.5 py-2.5 w-fit">
             <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1D4ED8]" />
-            Tanya Rawat sedang memeriksa katalog & SkillPrice...
+            Tanya RumaFix sedang memeriksa katalog & SkillPrice...
           </div>
         )}
         <div ref={bottomRef} />

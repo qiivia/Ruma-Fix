@@ -216,7 +216,7 @@ export function CustomerShell({ children }: { children: React.ReactNode }) {
       <div className="flex-1 min-w-0 flex flex-col pb-24 lg:pb-16">
         <header className="sticky top-0 z-20 bg-white/95 border-b border-sky-900/10 px-3.5 sm:px-5 lg:px-8 h-16 flex items-center shadow-[0_4px_16px_-12px_rgba(15,39,68,0.16)]">
           <div className="max-w-5xl w-full mx-auto flex items-center gap-2.5 sm:gap-3">
-            <Link href="/beranda" className="lg:hidden shrink-0" title="RawatRumah">
+            <Link href="/beranda" className="lg:hidden shrink-0" title="RumaFix">
               <BrandLogo variant="mark" size="sm" />
             </Link>
 
@@ -312,7 +312,7 @@ export function CustomerShell({ children }: { children: React.ReactNode }) {
         </div>
       </nav>
 
-      {/* Vibrant Floating Tanya Rawat AI Button & Drawer */}
+      {/* Vibrant Floating Tanya RumaFix AI Button & Drawer */}
       {!hideFloatingAi && (
         <>
           <button
@@ -322,7 +322,7 @@ export function CustomerShell({ children }: { children: React.ReactNode }) {
             className="fixed bottom-20 right-4 lg:bottom-6 lg:right-6 z-40 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#6D28D9] via-[#4F46E5] to-[#0284C7] hover:brightness-110 active:scale-[0.98] text-white px-4 h-11 text-[13px] font-semibold shadow-[0_12px_32px_-6px_rgba(79,70,229,0.55)] transition-all cursor-pointer"
           >
             <Sparkles className="w-4 h-4 text-amber-300" strokeWidth={2} />
-            <span>Tanya Rawat</span>
+            <span>Tanya RumaFix</span>
           </button>
 
           {aiDrawerOpen && (
