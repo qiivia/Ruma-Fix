@@ -271,8 +271,8 @@ export function resolveTourForPath(pathname: string): PageTourConfig | null {
       steps: [
         {
           target: "mitra-status-controls",
-          title: "Status aktif & Tampilan Besar",
-          body: "Nyalakan Online untuk menerima pesanan baru, atau aktifkan Tampilan Besar agar tombol lebih nyaman dibaca.",
+          title: "Status aktif, Tampilan Besar & Ganti Akun",
+          body: "Nyalakan Online untuk menerima pesanan baru, atau ketuk tombol Ganti Akun untuk beralih ke akun mitra lain maupun kembali ke Mode Pelanggan.",
           placement: "bottom",
         },
         {

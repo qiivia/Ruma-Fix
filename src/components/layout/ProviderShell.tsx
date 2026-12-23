@@ -14,6 +14,10 @@ import {
   ShieldCheck,
   ChevronDown,
   HelpCircle,
+  ArrowLeftRight,
+  X,
+  Check,
+  LogOut,
 } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
 import { BrandLogo } from "@/components/shared/BrandLogo";
@@ -34,6 +38,7 @@ export function ProviderShell({ children }: { children: React.ReactNode }) {
   const { user, refreshSession, notify, demoSwitch } = useApp();
   const [toggling, setToggling] = useState(false);
   const [switcherOpen, setSwitcherOpen] = useState(false);
+  const [mobileAccountOpen, setMobileAccountOpen] = useState(false);
 
   const liteMode = user?.providerProfile?.liteMode ?? false;
   const isOnline = user?.providerProfile?.isOnline ?? true;
@@ -66,8 +71,18 @@ export function ProviderShell({ children }: { children: React.ReactNode }) {
 
   const handleSwitch = async (username: string) => {
     setSwitcherOpen(false);
+    setMobileAccountOpen(false);
     const dest = await demoSwitch(username);
     if (dest) router.push(dest);
+  };
+
+  const handleLogout = async () => {
+    setSwitcherOpen(false);
+    setMobileAccountOpen(false);
+    await fetch("/api/v1/auth/logout", { method: "POST" });
+    await refreshSession();
+    notify("Anda telah keluar dari akun.", "info");
+    router.push("/masuk");
   };
 
   return (
@@ -193,33 +208,45 @@ export function ProviderShell({ children }: { children: React.ReactNode }) {
       {/* Main Column */}
       <div className="relative flex-1 min-w-0 flex flex-col pb-48 lg:pb-44">
         <BottomSceneBackdrop hasSidebar />
-        <header className="sticky top-0 z-20 bg-white/92 border-b border-teal-900/10 px-4 lg:px-8 h-14 flex items-center shadow-[0_4px_16px_-12px_rgba(12,45,49,0.16)]">
-          <div className="max-w-5xl w-full mx-auto flex items-center justify-between gap-2.5">
-            <div className="flex items-center gap-2.5 min-w-0">
+        <header className="sticky top-0 z-20 bg-white/95 border-b border-teal-900/10 px-3 sm:px-4 lg:px-8 h-14 flex items-center shadow-[0_4px_16px_-12px_rgba(12,45,49,0.16)]">
+          <div className="max-w-5xl w-full mx-auto flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => setMobileAccountOpen(true)}
+              className="lg:pointer-events-none flex items-center gap-2 min-w-0 text-left cursor-pointer lg:cursor-default"
+              aria-label="Info akun & ganti akun"
+            >
               <span className="lg:hidden shrink-0">
                 <BrandLogo variant="mark" size="sm" />
               </span>
-              <div className="flex items-center gap-2 min-w-0">
-                <h1 className="text-[15px] font-semibold text-[#0F172A] truncate">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <h1 className="text-[14px] sm:text-[15px] font-semibold text-[#0F172A] truncate">
                   {user?.providerProfile?.workshopName || "Portal Mitra RumaFix"}
                 </h1>
                 {user?.providerProfile?.kycStatus === "VERIFIED" && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 px-2.5 py-0.5 text-[11px] font-semibold shrink-0">
-                    <ShieldCheck className="w-3 h-3" strokeWidth={2} />
-                    Terverifikasi
-                  </span>
+                  <>
+                    <ShieldCheck
+                      className="sm:hidden w-4 h-4 text-emerald-600 shrink-0"
+                      strokeWidth={2.2}
+                      aria-label="Mitra Terverifikasi"
+                    />
+                    <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 px-2.5 py-0.5 text-[11px] font-semibold shrink-0">
+                      <ShieldCheck className="w-3 h-3" strokeWidth={2} />
+                      Terverifikasi
+                    </span>
+                  </>
                 )}
               </div>
-            </div>
+            </button>
 
-            <div data-tour="mitra-status-controls" className="flex items-center gap-2">
+            <div data-tour="mitra-status-controls" className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               {user?.role === "PROVIDER" && (
                 <>
                   <button
                     type="button"
                     disabled={toggling}
                     onClick={() => toggleField("isOnline", !isOnline)}
-                    className={`inline-flex items-center gap-1.5 rounded-full h-8 px-3.5 text-[12.5px] font-semibold border transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 rounded-full h-8 px-2.5 sm:px-3.5 text-[12px] sm:text-[12.5px] font-semibold border transition-colors cursor-pointer ${
                       isOnline
                         ? "bg-emerald-100 text-emerald-800 border-emerald-300"
                         : "bg-slate-100 text-slate-600 border-slate-200"
@@ -249,6 +276,17 @@ export function ProviderShell({ children }: { children: React.ReactNode }) {
                   </button>
                 </>
               )}
+
+              {/* Prominent Mobile/Android Account Switcher Button */}
+              <button
+                type="button"
+                onClick={() => setMobileAccountOpen(true)}
+                aria-label="Ganti akun atau beralih ke mode pelanggan"
+                className="lg:hidden inline-flex items-center gap-1.5 rounded-full h-8 px-3 bg-[#0F2744] hover:bg-[#163B66] active:scale-[0.97] text-white text-[12px] font-semibold shadow-xs transition-all cursor-pointer shrink-0"
+              >
+                <ArrowLeftRight className="w-3.5 h-3.5 text-[#38BDF8]" strokeWidth={2.1} />
+                <span>Ganti Akun</span>
+              </button>
 
               <button
                 type="button"
@@ -295,6 +333,189 @@ export function ProviderShell({ children }: { children: React.ReactNode }) {
           })}
         </div>
       </nav>
+
+      {/* Android / Mobile Bottom Sheet — Ganti Akun & Mode */}
+      {mobileAccountOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Ganti akun mitra"
+          className="lg:hidden fixed inset-0 z-[70] flex items-end justify-center bg-[#0F2744]/55"
+          onClick={() => setMobileAccountOpen(false)}
+        >
+          <div
+            className="rr-tour-card w-full max-w-lg rounded-t-3xl bg-white text-[#0F172A] shadow-2xl px-5 pt-3 pb-[max(20px,env(safe-area-inset-bottom))] space-y-4 max-h-[88vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Drag Handle */}
+            <div className="w-10 h-1 rounded-full bg-slate-200 mx-auto" />
+
+            {/* Header */}
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <h2 className="text-[16px] font-bold text-[#0F2744]">Ganti Akun &amp; Mode</h2>
+                <p className="text-[12px] text-[#64748B]">
+                  Beralih ke akun mitra lain atau kembali ke tampilan Pelanggan.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMobileAccountOpen(false)}
+                aria-label="Tutup panel ganti akun"
+                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-[#475569] flex items-center justify-center cursor-pointer shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Active Provider Account + Android Lite Mode Toggle */}
+            <div className="rounded-2xl bg-[#F4F7FB] border border-sky-900/10 p-3.5 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                {user?.avatarUrl ? (
+                  <img
+                    src={user.avatarUrl}
+                    alt={user.providerProfile?.workshopName || user.fullName}
+                    className="w-10 h-10 rounded-full object-cover shrink-0 ring-2 ring-emerald-300"
+                  />
+                ) : (
+                  <span className="w-10 h-10 rounded-full bg-gradient-to-br from-[#10B981] to-[#059669] text-white text-[15px] font-bold flex items-center justify-center shrink-0">
+                    {(user?.providerProfile?.workshopName || "M").charAt(0)}
+                  </span>
+                )}
+                <div className="min-w-0">
+                  <div className="text-[14px] font-bold text-[#0F172A] truncate">
+                    {user?.providerProfile?.workshopName || user?.fullName || "Portal Mitra"}
+                  </div>
+                  <div className="text-[11.5px] text-[#64748B] truncate">
+                    {user ? `@${user.username} · Sedang aktif` : "Belum masuk"}
+                  </div>
+                </div>
+              </div>
+              {user?.role === "PROVIDER" && (
+                <button
+                  type="button"
+                  disabled={toggling}
+                  onClick={() => toggleField("liteMode", !liteMode)}
+                  className={`shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11.5px] font-semibold border cursor-pointer transition-colors ${
+                    liteMode
+                      ? "bg-[#EA580C] text-white border-transparent"
+                      : "bg-white text-orange-800 border-orange-200"
+                  }`}
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  {liteMode ? "Besar: ON" : "Teks Besar"}
+                </button>
+              )}
+            </div>
+
+            {/* Prominent Switch to Customer Mode */}
+            <button
+              type="button"
+              onClick={() => handleSwitch("dinda")}
+              className="w-full rounded-2xl bg-gradient-to-r from-[#0F2744] to-[#0284C7] text-white p-3.5 flex items-center justify-between gap-3 text-left shadow-sm active:scale-[0.99] transition-transform cursor-pointer"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                  <Home className="w-4.5 h-4.5 text-sky-200" />
+                </span>
+                <div className="min-w-0">
+                  <div className="text-[13.5px] font-bold">Kembali ke Mode Pelanggan</div>
+                  <div className="text-[11.5px] text-sky-100/85 truncate">
+                    Dinda Rahma · Pelanggan (Waru, Sidoarjo)
+                  </div>
+                </div>
+              </div>
+              <ArrowLeftRight className="w-4 h-4 text-sky-200 shrink-0" />
+            </button>
+
+            {/* Quick Switch Provider Accounts */}
+            <div className="space-y-2">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] px-1">
+                Beralih Akun Penyedia Jasa
+              </div>
+              {[
+                {
+                  username: "busari_clean",
+                  name: "Bu Sari Clean",
+                  desc: "Mitra Kebersihan · Rating 4.9",
+                  badge: "bg-emerald-100 text-emerald-800",
+                },
+                {
+                  username: "pakbudi_servis",
+                  name: "Pak Budi Servis",
+                  desc: "Mitra Elektronik & AC · Berpengalaman",
+                  badge: "bg-sky-100 text-sky-800",
+                },
+                {
+                  username: "bagus_clean",
+                  name: "Bagus Bersih",
+                  desc: "Mitra Baru · Program Bebas Komisi 0%",
+                  badge: "bg-orange-100 text-orange-800",
+                },
+              ].map((acc) => {
+                const isCurrent = user?.username === acc.username;
+                return (
+                  <button
+                    key={acc.username}
+                    type="button"
+                    onClick={() => handleSwitch(acc.username)}
+                    className={`w-full rounded-2xl border p-3 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
+                      isCurrent
+                        ? "bg-emerald-50/80 border-emerald-300"
+                        : "bg-white border-slate-200 hover:bg-slate-50"
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[13.5px] font-bold text-[#0F172A] truncate">
+                          {acc.name}
+                        </span>
+                        {isCurrent && (
+                          <span className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-semibold ${acc.badge}`}>
+                            <Check className="w-3 h-3" /> Aktif
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-[11.5px] text-[#64748B] truncate mt-0.5">{acc.desc}</div>
+                    </div>
+                    {!isCurrent && (
+                      <span className="text-[11.5px] font-semibold text-[#1D4ED8] shrink-0">
+                        Pilih ›
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Login / Register / Logout Actions */}
+            <div className="pt-2 border-t border-slate-100 grid grid-cols-3 gap-2">
+              <Link
+                href="/masuk"
+                onClick={() => setMobileAccountOpen(false)}
+                className="text-center py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[12px] font-semibold text-[#0F172A]"
+              >
+                Masuk Lain
+              </Link>
+              <Link
+                href="/daftar"
+                onClick={() => setMobileAccountOpen(false)}
+                className="text-center py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-[12px] font-semibold text-[#0369A1]"
+              >
+                Daftar Baru
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex items-center justify-center gap-1 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-[12px] font-semibold text-red-700 cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                Keluar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
