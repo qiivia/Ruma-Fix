@@ -156,23 +156,25 @@ export function TanyaRawatChat({
     <div
       data-tour={mode === "page" ? "ai-chat-panel" : undefined}
       className={`flex flex-col ${
-        mode === "drawer" ? "h-full" : "h-[calc(100dvh-145px)] min-h-[520px]"
-      } bg-white rounded-2xl border border-[rgba(15,23,42,0.09)] overflow-hidden shadow-sm`}
+        mode === "drawer"
+          ? "h-full"
+          : "h-[calc(100dvh-164px)] min-h-[420px] lg:h-[calc(100dvh-124px)]"
+      } bg-white rounded-2xl border border-sky-900/12 overflow-hidden shadow-sm`}
     >
       {/* Header */}
-      <div className="px-4 py-3.5 bg-gradient-to-r from-[#4F46E5] via-[#2563EB] to-[#0284C7] text-white flex items-center justify-between gap-2 shrink-0">
+      <div className="px-3.5 sm:px-4 py-3 bg-gradient-to-r from-[#4F46E5] via-[#2563EB] to-[#0284C7] text-white flex items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-9 h-9 rounded-2xl bg-white/18 flex items-center justify-center shrink-0">
-            <Sparkles className="w-5 h-5 text-amber-300" />
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl bg-white/18 flex items-center justify-center shrink-0">
+            <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-amber-300" />
           </div>
           <div className="min-w-0">
-            <h2 className="text-sm font-semibold leading-tight truncate">
-              Tanya Rawat · Asisten AI
+            <h2 className="text-[13.5px] sm:text-sm font-semibold leading-tight truncate">
+              Tanya Rawat · AI
             </h2>
-            <p className="text-[11px] text-white/85 truncate">
+            <p className="text-[10.5px] sm:text-[11px] text-white/85 truncate">
               {aiContext.label
                 ? `Konteks: ${aiContext.label}`
-                : "Asisten perawatan rumah & informasi layanan 24 jam"}
+                : "Asisten perawatan rumah 24 jam"}
             </p>
           </div>
         </div>
@@ -181,10 +183,11 @@ export function TanyaRawatChat({
             type="button"
             onClick={handleEscalate}
             disabled={escalating}
-            className="inline-flex items-center gap-1 rounded-full bg-white/15 hover:bg-white/25 px-3 py-1.5 text-[11px] font-bold text-white transition cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-full bg-white/15 hover:bg-white/25 px-2.5 sm:px-3 py-1.5 text-[11px] font-semibold text-white transition cursor-pointer"
           >
             <Headphones className="w-3.5 h-3.5" />
-            {escalating ? "Menghubungkan..." : "Hubungi CS"}
+            <span>{escalating ? "..." : "CS"}</span>
+            <span className="hidden sm:inline">Manusia</span>
           </button>
           {mode === "drawer" && onClose && (
             <button
@@ -200,7 +203,7 @@ export function TanyaRawatChat({
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-gradient-to-b from-[#FBF8F3] to-[#F6EFE5]">
+      <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 bg-gradient-to-b from-[#F4F7FB] to-[#EEF4FB]">
         {messages.map((m) => (
           <div
             key={m.id}
@@ -209,17 +212,17 @@ export function TanyaRawatChat({
             }`}
           >
             {m.safetyAlert && (
-              <div className="max-w-[92%] rounded-2xl bg-[#FEF2F2] border-2 border-[#DC2626]/40 p-3 text-xs text-[#991B1B] flex gap-2 shadow-sm">
+              <div className="max-w-[94%] sm:max-w-[90%] rounded-2xl bg-[#FEF2F2] border-2 border-[#DC2626]/40 p-3 text-xs text-[#991B1B] flex gap-2 shadow-sm">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#DC2626]" />
                 <div className="font-semibold leading-relaxed">{m.safetyAlert}</div>
               </div>
             )}
 
             <div
-              className={`max-w-[88%] rounded-2xl px-4 py-3 text-[13.5px] leading-relaxed whitespace-pre-line shadow-sm ${
+              className={`max-w-[92%] sm:max-w-[85%] rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 text-[13px] sm:text-[13.5px] leading-relaxed whitespace-pre-line shadow-sm ${
                 m.role === "USER"
-                  ? "bg-[#1D4ED8] text-white rounded-br-md"
-                  : "bg-white border border-[rgba(15,23,42,0.09)] text-[#0F172A] rounded-bl-md"
+                  ? "bg-gradient-to-r from-[#2563EB] to-[#0284C7] text-white rounded-br-md"
+                  : "bg-white border border-sky-900/10 text-[#0F172A] rounded-bl-md"
               }`}
             >
               {m.content.split(/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g).map((seg, i) =>
@@ -245,7 +248,7 @@ export function TanyaRawatChat({
                       key={idx}
                       type="button"
                       onClick={handleEscalate}
-                      className="inline-flex items-center gap-2 rounded-2xl bg-orange-50 hover:bg-[#EED9B1] border border-[rgba(184,107,53,0.3)] px-3.5 py-2 text-xs font-bold text-[#7A5A3A] transition cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-2xl bg-orange-50 hover:bg-[#EED9B1] border border-[rgba(184,107,53,0.3)] px-3.5 py-2 text-xs font-bold text-orange-800 transition cursor-pointer"
                     >
                       <Headphones className="w-3.5 h-3.5" />
                       {card.label}
@@ -303,18 +306,18 @@ export function TanyaRawatChat({
           e.preventDefault();
           sendMessage(input);
         }}
-        className="p-3 bg-white border-t border-[rgba(15,23,42,0.09)] flex items-center gap-2 shrink-0"
+        className="p-2.5 sm:p-3 bg-white border-t border-slate-200/80 flex items-center gap-2 shrink-0"
       >
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Tanyakan estimasi biaya, rekomendasi mitra, atau keluhan rumah Anda..."
-          className="rr-input !rounded-full !py-2.5 text-sm flex-1"
+          placeholder="Tanyakan estimasi biaya atau keluhan rumah..."
+          className="rr-input !rounded-full !py-2.5 !px-4 text-[13.5px] flex-1 min-w-0"
         />
         <button
           type="submit"
           disabled={!input.trim() || sending}
-          className="rr-btn-primary px-4 py-2.5 !rounded-full inline-flex items-center gap-1.5 text-sm shrink-0"
+          className="rr-btn-primary w-10 h-10 sm:w-auto sm:px-4 sm:py-2.5 !rounded-full inline-flex items-center justify-center gap-1.5 text-sm shrink-0"
         >
           <Send className="w-4 h-4" />
           <span className="hidden sm:inline">Kirim</span>

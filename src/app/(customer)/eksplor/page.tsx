@@ -239,12 +239,12 @@ function EksplorContent() {
 
   return (
     <div className="space-y-5">
-      {/* Category Selector Pills (6 Categories) */}
+      {/* Category Selector Pills (6 Categories — Mobile-First) */}
       <section data-tour="eksplor-categories" className="space-y-3">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <p className="text-[12.5px] text-[#64748B]">Eksplor layanan</p>
-            <h1 className="text-[24px] sm:text-[28px] font-semibold text-[#0F172A] tracking-[-0.02em]">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[11.5px] sm:text-[12.5px] font-medium text-[#64748B]">Eksplor layanan</p>
+            <h1 className="text-[21px] sm:text-[28px] font-semibold text-[#0F172A] tracking-[-0.02em] truncate">
               Temukan teknisi terbaik
             </h1>
           </div>
@@ -252,14 +252,14 @@ function EksplorContent() {
             type="button"
             data-tour="eksplor-intake-btn"
             onClick={() => setShowQuickIntake((s) => !s)}
-            className="rr-btn-outline h-9 px-3.5 text-[12.5px] inline-flex items-center gap-1.5"
+            className="rr-btn-outline h-9 px-3 sm:px-3.5 text-[12px] sm:text-[12.5px] inline-flex items-center gap-1.5 shrink-0"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
-            {showQuickIntake ? "Tutup detail hunian" : "Detail hunian"}
+            <span>{showQuickIntake ? "Tutup" : "Detail hunian"}</span>
           </button>
         </div>
 
-        <div className="flex gap-1.5 overflow-x-auto pb-1">
+        <div className="flex gap-1.5 overflow-x-auto pb-1 -mx-0.5 px-0.5">
           {categories.map((cat) => {
             const active = cat.slug === activeCatSlug;
             return (
@@ -267,13 +267,13 @@ function EksplorContent() {
                 key={cat.id}
                 type="button"
                 onClick={() => handleCategoryChange(cat)}
-                className={`shrink-0 inline-flex items-center gap-2 rounded-full px-4 h-9 text-[13px] font-semibold border transition-all cursor-pointer ${
+                className={`shrink-0 inline-flex items-center gap-1.5 sm:gap-2 rounded-full px-3.5 sm:px-4 h-9 text-[12.5px] sm:text-[13px] font-semibold border transition-all cursor-pointer ${
                   active
                     ? "bg-gradient-to-r from-[#2563EB] to-[#0284C7] text-white border-transparent shadow-sm"
                     : "bg-white text-[#334155] border-sky-900/12 hover:border-sky-400 hover:bg-sky-50 hover:text-sky-800"
                 }`}
               >
-                <CategoryIcon slug={cat.slug} className="w-4 h-4" />
+                <CategoryIcon slug={cat.slug} className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 {cat.name}
               </button>
             );
@@ -351,18 +351,18 @@ function EksplorContent() {
         </section>
       )}
 
-      {/* Sub-Services Grid inside Active Category */}
+      {/* Sub-Services Grid inside Active Category (Mobile-First) */}
       {activeCategory && (
         <section data-tour="eksplor-subservices" className="space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-[#0F172A]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h2 className="text-[13.5px] sm:text-sm font-semibold text-[#0F172A]">
               Pilih sub-layanan {activeCategory.name}
             </h2>
             <input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filter nama layanan..."
-              className="rr-input !w-56 !py-1.5 text-xs"
+              className="rr-input w-full sm:!w-56 !py-2 sm:!py-1.5 text-xs"
             />
           </div>
 
@@ -380,31 +380,25 @@ function EksplorContent() {
                     key={svc.id}
                     type="button"
                     onClick={() => setSelectedServiceId(svc.id)}
-                    className={`text-left rounded-2xl p-3.5 border transition cursor-pointer ${
+                    className={`text-left rounded-2xl p-3.5 border transition-all cursor-pointer ${
                       selected
-                        ? "bg-white border-2 border-[#0284C7] shadow-md"
-                        : "bg-white/80 border-[rgba(15,23,42,0.09)] hover:border-[rgba(184,107,53,0.3)]"
+                        ? "bg-sky-50/70 border-2 border-[#0284C7] shadow-sm"
+                        : "bg-white border-sky-900/10 hover:border-sky-300"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className="text-sm font-semibold text-[#0F172A] leading-snug">
+                      <span className="text-[13.5px] sm:text-sm font-semibold text-[#0F172A] leading-snug">
                         {svc.name}
                       </span>
                       {svc.isPopular && (
-                        <span
-                          className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold"
-                          style={{
-                            background: activeCategory.themeBg,
-                            color: activeCategory.themeFg,
-                          }}
-                        >
+                        <span className="shrink-0 rounded-full bg-orange-100 text-orange-700 px-2 py-0.5 text-[10px] font-semibold">
                           Populer
                         </span>
                       )}
                     </div>
-                    <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#475569]">
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-[#475569]">
                       {svc.skillPrice && (
-                        <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-[#0F172A]">
+                        <span className="rounded-full bg-sky-100/80 px-2.5 py-0.5 text-sky-900 font-semibold">
                           SkillPrice {formatRupiah(svc.skillPrice.minFairPrice)}–
                           {formatRupiah(svc.skillPrice.maxFairPrice)}
                         </span>
@@ -420,71 +414,95 @@ function EksplorContent() {
         </section>
       )}
 
-      {/* Smart Matching Controls Bar */}
-      <section data-tour="eksplor-controls" className="rr-card p-3.5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-[#0F172A]">
-            {showAll
-              ? `Semua Mitra Tersedia (${allProviders.length})`
-              : `Rekomendasi Terbaik (1–${top5.length})`}
-          </span>
-          <button
-            type="button"
-            data-tour="eksplor-ai-compare"
-            onClick={() =>
-              openAiWithPrompt(
-                `Bandingkan mitra #1 sampai #${top5.length} untuk ${
-                  activeService?.name || activeCategory?.name
-                } — mana yang paling cepat dan hemat?`
-              )
-            }
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1D4ED8] text-white px-3 py-1.5 text-[12px] font-medium hover:bg-[#1C3144] transition-colors cursor-pointer"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#E2B997]" />
-            Bandingkan dengan AI
-          </button>
+      {/* Smart Matching Controls Bar (Mobile-Clean 2-Row Layout) */}
+      <section data-tour="eksplor-controls" className="rr-card p-3 sm:p-3.5 space-y-2.5 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-3">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-[12.5px] sm:text-xs font-semibold text-[#0F172A] truncate">
+              {showAll
+                ? `Semua Mitra (${allProviders.length})`
+                : `Top 1–${top5.length} Terbaik`}
+            </span>
+            <button
+              type="button"
+              data-tour="eksplor-ai-compare"
+              onClick={() =>
+                openAiWithPrompt(
+                  `Bandingkan mitra #1 sampai #${top5.length} untuk ${
+                    activeService?.name || activeCategory?.name
+                  } — mana yang paling cepat dan hemat?`
+                )
+              }
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#6D28D9] to-[#2563EB] text-white px-3 h-8 text-[11.5px] sm:text-[12px] font-semibold hover:brightness-110 transition-all cursor-pointer shrink-0"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <span>Bandingkan AI</span>
+            </button>
+          </div>
+
+          <div className="inline-flex sm:hidden rounded-full border border-slate-200 bg-[#F4F7FB] p-0.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setViewMode("list")}
+              className={`px-2.5 py-1 rounded-full inline-flex items-center gap-1 text-[11px] font-semibold cursor-pointer ${
+                viewMode === "list" ? "bg-white text-[#0F172A] shadow-xs" : "text-[#475569]"
+              }`}
+            >
+              <List className="w-3 h-3" /> List
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("map")}
+              className={`px-2.5 py-1 rounded-full inline-flex items-center gap-1 text-[11px] font-semibold cursor-pointer ${
+                viewMode === "map" ? "bg-white text-[#0F172A] shadow-xs" : "text-[#475569]"
+              }`}
+            >
+              <MapIcon className="w-3 h-3" /> Peta
+            </button>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 text-[11.5px] sm:text-xs">
           <select
             value={sortBy}
             onChange={(e) => {
               setSortBy(e.target.value as typeof sortBy);
               if (e.target.value !== "smart") setShowAll(true);
             }}
-            className="rounded-xl border border-[rgba(15,23,42,0.09)] bg-white px-2.5 py-1.5 font-semibold text-[#0F172A]"
+            className="rounded-xl border border-slate-200 bg-white px-2 sm:px-2.5 h-9 font-semibold text-[#0F172A] w-full sm:w-auto"
           >
-            <option value="smart">Urut: Smart Matching</option>
+            <option value="smart">Smart Match</option>
             <option value="distance">Terdekat</option>
-            <option value="price_asc">Harga Terendah</option>
-            <option value="rating">Rating Tertinggi</option>
+            <option value="price_asc">Termurah</option>
+            <option value="rating">Rating</option>
           </select>
 
           <select
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
-            className="rounded-xl border border-[rgba(15,23,42,0.09)] bg-white px-2.5 py-1.5 font-semibold text-[#0F172A]"
+            className="rounded-xl border border-slate-200 bg-white px-2 sm:px-2.5 h-9 font-semibold text-[#0F172A] w-full sm:w-auto"
           >
             <option value="">Semua Harga</option>
-            <option value="120000">≤ Rp120.000</option>
-            <option value="150000">≤ Rp150.000</option>
-            <option value="250000">≤ Rp250.000</option>
+            <option value="120000">≤ Rp120rb</option>
+            <option value="150000">≤ Rp150rb</option>
+            <option value="250000">≤ Rp250rb</option>
           </select>
 
-          <label className="inline-flex items-center gap-1.5 rounded-xl border border-[rgba(15,23,42,0.09)] bg-white px-2.5 py-1.5 font-semibold cursor-pointer">
+          <label className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 h-9 font-semibold cursor-pointer">
             <input
               type="checkbox"
               checked={onlyOnline}
               onChange={(e) => setOnlyOnline(e.target.checked)}
+              className="accent-emerald-600"
             />
             Online
           </label>
 
-          <div className="inline-flex rounded-xl border border-[rgba(15,23,42,0.09)] bg-[#F1F5F9] p-0.5">
+          <div className="hidden sm:inline-flex rounded-full border border-slate-200 bg-[#F4F7FB] p-0.5">
             <button
               type="button"
               onClick={() => setViewMode("list")}
-              className={`px-2.5 py-1 rounded-lg inline-flex items-center gap-1 font-bold cursor-pointer ${
+              className={`px-3 py-1 rounded-full inline-flex items-center gap-1 font-semibold cursor-pointer ${
                 viewMode === "list" ? "bg-white text-[#0F172A] shadow-xs" : "text-[#475569]"
               }`}
             >
@@ -493,7 +511,7 @@ function EksplorContent() {
             <button
               type="button"
               onClick={() => setViewMode("map")}
-              className={`px-2.5 py-1 rounded-lg inline-flex items-center gap-1 font-bold cursor-pointer ${
+              className={`px-3 py-1 rounded-full inline-flex items-center gap-1 font-semibold cursor-pointer ${
                 viewMode === "map" ? "bg-white text-[#0F172A] shadow-xs" : "text-[#475569]"
               }`}
             >
@@ -594,10 +612,10 @@ function EksplorContent() {
                           <span
                             className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold ${
                               p.breakdown.fairnessBoostApplied || p.isNewUmkm
-                                ? "bg-orange-50 text-[#8A5A12]"
+                                ? "bg-orange-50 text-amber-800"
                                 : p.rank === 1
-                                ? "bg-[#DCEBDD] text-[#2F6B45]"
-                                : "bg-[#DDE6EE] text-[#1D4ED8]"
+                                ? "bg-emerald-100 text-emerald-700"
+                                : "bg-sky-100 text-[#1D4ED8]"
                             }`}
                           >
                             {p.badge}
@@ -615,7 +633,7 @@ function EksplorContent() {
                             <Star className="w-3.5 h-3.5 fill-[#B86B35] text-[#EA580C]" />
                             {formatRating(p.avgRating)} ({p.reviewCount} ulasan)
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[#2F6B45]">
+                          <span className="inline-flex items-center gap-1 text-emerald-700">
                             <ShieldCheck className="w-3.5 h-3.5" />
                             Terverifikasi · Garansi {p.warrantyDays} hari
                           </span>
@@ -631,10 +649,10 @@ function EksplorContent() {
                         <span
                           className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-bold ${
                             p.breakdown.skillPriceStatus === "FAIR"
-                              ? "bg-[#DCEBDD] text-[#2F6B45]"
+                              ? "bg-emerald-100 text-emerald-700"
                               : p.breakdown.skillPriceStatus === "LOW_WARNING"
-                              ? "bg-orange-50 text-[#8A5A12]"
-                              : "bg-[#DDE6EE] text-[#1D4ED8]"
+                              ? "bg-orange-50 text-amber-800"
+                              : "bg-sky-100 text-[#1D4ED8]"
                           }`}
                         >
                           {p.breakdown.skillPriceStatus === "FAIR"
@@ -671,34 +689,34 @@ function EksplorContent() {
                   </div>
 
                   {showBreakdown && (
-                    <div className="rounded-2xl bg-[#FBF8F3] border border-[rgba(15,23,42,0.09)] p-3.5 space-y-2.5 text-xs">
+                    <div className="rounded-2xl bg-[#F4F7FB] border border-sky-200/70 p-3.5 space-y-2.5 text-xs">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <strong className="text-[#0F172A]">
                           Rincian Penilaian Rekomendasi (0–100)
                         </strong>
                         {p.breakdown.fairnessBoostApplied && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 text-[#8A5A12] px-2.5 py-0.5 text-[11px] font-bold">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 text-orange-800 px-2.5 py-0.5 text-[11px] font-semibold">
                             <Award className="w-3.5 h-3.5" />
                             Mitra Baru Pilihan
                           </span>
                         )}
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+                      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
                         {[
-                          { label: "Lokasi (30%)", val: p.breakdown.L },
-                          { label: `Rating Bayes (25%)`, val: p.breakdown.R },
-                          { label: "Kualitas (20%)", val: p.breakdown.K },
-                          { label: "Jadwal (15%)", val: p.breakdown.A },
-                          { label: "SkillPrice (10%)", val: p.breakdown.H },
+                          { label: "Lokasi (30%)", val: p.breakdown.L, c: "bg-sky-500" },
+                          { label: "Rating (25%)", val: p.breakdown.R, c: "bg-amber-500" },
+                          { label: "Kualitas (20%)", val: p.breakdown.K, c: "bg-emerald-500" },
+                          { label: "Jadwal (15%)", val: p.breakdown.A, c: "bg-violet-500" },
+                          { label: "Harga (10%)", val: p.breakdown.H, c: "bg-orange-500" },
                         ].map((metric) => (
                           <div key={metric.label} className="space-y-1">
                             <div className="flex justify-between font-semibold text-[#0F172A]">
                               <span>{metric.label}</span>
                               <span>{metric.val}</span>
                             </div>
-                            <div className="h-2 rounded-full bg-[#E2E8F0] overflow-hidden">
+                            <div className="h-2 rounded-full bg-slate-200 overflow-hidden">
                               <div
-                                className="h-full rounded-full bg-[#0F172A]"
+                                className={`h-full rounded-full ${metric.c}`}
                                 style={{ width: `${metric.val}%` }}
                               />
                             </div>

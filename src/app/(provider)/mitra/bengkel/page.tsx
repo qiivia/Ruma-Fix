@@ -277,10 +277,10 @@ export default function MitraBengkelPage() {
             <div
               className={`rounded-2xl p-3.5 text-xs space-y-1.5 border ${
                 liveTone === "green"
-                  ? "bg-[#DCEBDD]/65 border-[#2F6B45]/30 text-[#2F6B45]"
+                  ? "bg-emerald-100/65 border-[#2F6B45]/30 text-emerald-700"
                   : liveTone === "amber"
                   ? "bg-[#FEF3C7] border-[#D97706] text-[#92400E]"
-                  : "bg-[#DDE6EE]/70 border-[#0284C7]/30 text-[#3B5163]"
+                  : "bg-sky-100/70 border-[#0284C7]/30 text-[#3B5163]"
               }`}
             >
               <div className="flex items-center justify-between font-semibold">
@@ -328,7 +328,7 @@ export default function MitraBengkelPage() {
               {workshop.services.map((s) => (
                 <div
                   key={s.id}
-                  className="rounded-xl bg-[#FBF8F3] border border-[rgba(15,23,42,0.09)] p-3 flex items-center justify-between gap-2 text-xs"
+                  className="rounded-xl bg-[#F4F7FB] border border-[rgba(15,23,42,0.09)] p-3 flex items-center justify-between gap-2 text-xs"
                 >
                   <div className="min-w-0">
                     <div className="font-bold text-[#0F172A] truncate">{s.serviceName}</div>
@@ -343,7 +343,7 @@ export default function MitraBengkelPage() {
                       <span
                         className={`text-[10px] font-bold ${
                           s.guidance.tone === "green"
-                            ? "text-[#2F6B45]"
+                            ? "text-emerald-700"
                             : s.guidance.tone === "amber"
                             ? "text-[#B45309]"
                             : "text-[#1D4ED8]"

@@ -260,7 +260,7 @@ export default function MasukPage() {
                 </div>
 
                 {sentDemoOtp && (
-                  <div className="rounded-xl bg-[#DCEBDD] px-3 py-2 text-xs font-bold text-[#2F6B45]">
+                  <div className="rounded-xl bg-emerald-100 px-3 py-2 text-xs font-bold text-emerald-700">
                     Kode verifikasi Anda: <span className="font-mono text-sm">{sentDemoOtp}</span>
                   </div>
                 )}
@@ -305,7 +305,7 @@ export default function MasukPage() {
                 <button
                   type="button"
                   onClick={() => quickDemo("dinda")}
-                  className="rounded-xl bg-[#FBF8F3] hover:bg-[#F1F5F9] border border-[rgba(15,23,42,0.09)] p-2.5 text-left cursor-pointer"
+                  className="rounded-xl bg-[#F4F7FB] hover:bg-[#F1F5F9] border border-[rgba(15,23,42,0.09)] p-2.5 text-left cursor-pointer"
                 >
                   <div className="text-xs font-bold text-[#0F172A]">Pelanggan · Dinda</div>
                   <div className="text-[10px] text-[#475569]">Pesanan aktif &amp; Buku Servis</div>
@@ -313,15 +313,15 @@ export default function MasukPage() {
                 <button
                   type="button"
                   onClick={() => quickDemo("busari_clean")}
-                  className="rounded-xl bg-[#DCEBDD]/60 hover:bg-[#DCEBDD] border border-[#2F6B45]/20 p-2.5 text-left cursor-pointer"
+                  className="rounded-xl bg-emerald-100/60 hover:bg-emerald-100 border border-[#2F6B45]/20 p-2.5 text-left cursor-pointer"
                 >
-                  <div className="text-xs font-bold text-[#2F6B45]">Mitra · Bu Sari</div>
-                  <div className="text-[10px] text-[#2F6B45]/80">Layanan Kebersihan</div>
+                  <div className="text-xs font-bold text-emerald-700">Mitra · Bu Sari</div>
+                  <div className="text-[10px] text-emerald-700/80">Layanan Kebersihan</div>
                 </button>
                 <button
                   type="button"
                   onClick={() => quickDemo("pakbudi_servis")}
-                  className="rounded-xl bg-[#DDE6EE]/60 hover:bg-[#DDE6EE] border border-[#0284C7]/20 p-2.5 text-left cursor-pointer"
+                  className="rounded-xl bg-sky-100/60 hover:bg-sky-100 border border-[#0284C7]/20 p-2.5 text-left cursor-pointer"
                 >
                   <div className="text-xs font-bold text-[#1D4ED8]">Mitra · Pak Budi</div>
                   <div className="text-[10px] text-[#1D4ED8]/80">Teknisi Elektronik &amp; AC</div>
@@ -331,8 +331,8 @@ export default function MasukPage() {
                   onClick={() => quickDemo("bagus_clean")}
                   className="rounded-xl bg-orange-50/60 hover:bg-orange-50 border border-[#8A5A12]/20 p-2.5 text-left cursor-pointer"
                 >
-                  <div className="text-xs font-bold text-[#8A5A12]">Mitra Baru · Bagus</div>
-                  <div className="text-[10px] text-[#8A5A12]/80">Program Bebas Komisi 0%</div>
+                  <div className="text-xs font-bold text-amber-800">Mitra Baru · Bagus</div>
+                  <div className="text-[10px] text-amber-800/80">Program Bebas Komisi 0%</div>
                 </button>
               </div>
             </div>

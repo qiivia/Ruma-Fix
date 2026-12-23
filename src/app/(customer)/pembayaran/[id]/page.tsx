@@ -158,51 +158,51 @@ export default function PembayaranPage({
   return (
     <div className="max-w-xl mx-auto space-y-4">
       {isPaid ? (
-        /* Pembayaran Lunas (Unified Desktop & Mobile) */
-        <div data-tour="pembayaran-paid" className="rr-card p-6 sm:p-8 text-center space-y-5">
-          <div className="w-24 h-24 rounded-full mx-auto bg-[#DCEBDD] text-[#2F6B45] flex items-center justify-center shadow-lg">
-            <CheckCircle2 className="w-12 h-12" />
+        /* Pembayaran Lunas (Mobile-First Crisp Sheet) */
+        <div data-tour="pembayaran-paid" className="rr-card p-5 sm:p-8 text-center space-y-5">
+          <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full mx-auto bg-gradient-to-br from-emerald-100 to-emerald-200 text-emerald-700 flex items-center justify-center shadow-md">
+            <CheckCircle2 className="w-10 h-10 sm:w-12 sm:h-12" />
           </div>
 
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#2F6B45]">
+            <span className="inline-flex items-center rounded-full bg-emerald-100 text-emerald-800 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider">
               Escrow Aktif
             </span>
-            <h1 className="text-2xl font-black text-[#0F172A] mt-1">
+            <h1 className="text-[22px] sm:text-2xl font-bold text-[#0F172A] mt-2">
               Pembayaran Lunas
             </h1>
-            <p className="text-sm text-[#475569] mt-1">
+            <p className="text-[13px] sm:text-sm text-[#475569] mt-1">
               {formatRupiah(booking.totalPrice)} sudah kami terima dan ditahan aman
             </p>
           </div>
 
-          <div className="rounded-2xl bg-[#FBF8F3] border border-[rgba(15,23,42,0.09)] p-4 text-xs space-y-2 text-left">
-            <div className="flex justify-between">
+          <div className="rounded-2xl bg-[#F4F7FB] border border-sky-900/10 p-4 text-xs space-y-2.5 text-left">
+            <div className="flex justify-between gap-3">
               <span className="text-[#475569]">Layanan</span>
-              <strong className="text-[#0F172A]">{booking.serviceItem.name}</strong>
+              <strong className="text-[#0F172A] text-right">{booking.serviceItem.name}</strong>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-3">
               <span className="text-[#475569]">Mitra</span>
-              <strong className="text-[#0F172A]">{booking.provider.workshopName}</strong>
+              <strong className="text-[#0F172A] text-right">{booking.provider.workshopName}</strong>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-3">
               <span className="text-[#475569]">Metode</span>
               <strong className="text-[#0F172A]">{formatPaymentMethod(booking.paymentMethod)}</strong>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-3">
               <span className="text-[#475569]">ID Transaksi</span>
-              <strong className="font-mono text-[#0F172A]">
+              <strong className="font-mono text-[#0F172A] truncate">
                 {booking.payment?.transactionCode}
               </strong>
             </div>
-            <div className="flex justify-between pt-2 border-t border-dashed border-[rgba(15,23,42,0.09)] text-sm">
+            <div className="flex justify-between pt-2.5 border-t border-dashed border-slate-300 text-sm">
               <strong className="text-[#0F172A]">Total</strong>
-              <strong className="text-[#2F6B45]">{formatRupiah(booking.totalPrice)}</strong>
+              <strong className="font-mono-num text-emerald-700">{formatRupiah(booking.totalPrice)}</strong>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#DCEBDD]/60 border border-[#2F6B45]/25 p-3.5 text-xs text-[#2F6B45] text-left flex gap-2.5">
-            <ShieldCheck className="w-5 h-5 shrink-0" />
+          <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-900 text-left flex gap-2.5">
+            <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
             <span>
               Dana ditahan aman di <strong>Escrow RawatRumah</strong> sampai pekerjaan selesai dan
               Anda konfirmasi di tahap Cek Hasil. Alamat kunjungan telah dibuka ke teknisi.
@@ -211,29 +211,38 @@ export default function PembayaranPage({
 
           <Link
             href={`/lacak/${booking.id}`}
-            className="rr-btn-primary w-full py-3.5 text-sm inline-flex items-center justify-center gap-2"
+            className="rr-btn-primary w-full h-12 text-sm inline-flex items-center justify-center gap-2"
           >
             Lacak Pesanan Sekarang <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       ) : (
-        /* Menunggu Pembayaran */
-        <div className="rr-card p-6 sm:p-8 space-y-5">
-          <div className="text-center space-y-2">
-            <div className="w-20 h-20 rounded-full mx-auto bg-orange-50 text-[#8A5A12] flex items-center justify-center shadow-md">
-              <Clock className="w-10 h-10" />
+        /* Menunggu Pembayaran (Mobile-First Crisp Sheet) */
+        <div className="rr-card p-4 sm:p-8 space-y-4 sm:space-y-5">
+          <div className="flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#0F2744] to-[#154273] text-white p-4">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-11 h-11 rounded-2xl bg-white/15 text-amber-300 flex items-center justify-center shrink-0">
+                <Clock className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h1 className="text-[16px] sm:text-lg font-bold leading-snug">
+                  Menunggu Pembayaran
+                </h1>
+                <p className="text-[11.5px] text-sky-200 truncate">
+                  {booking.serviceItem.name}
+                </p>
+              </div>
             </div>
-            <h1 className="text-2xl font-black text-[#0F172A]">Menunggu Pembayaran</h1>
-            <p className="text-sm text-[#475569]">
-              Selesaikan dalam{" "}
-              <strong className="font-mono text-[#8A5A12]">
+            <div className="rounded-xl bg-amber-400/20 border border-amber-300/30 px-3 py-1.5 text-center shrink-0">
+              <div className="text-[9.5px] uppercase tracking-wider text-amber-200">Batas</div>
+              <div className="font-mono-num text-sm font-bold text-amber-300">
                 {mm}:{ss}
-              </strong>
-            </p>
+              </div>
+            </div>
           </div>
 
           {/* Payment Instruction Box */}
-          <div data-tour="pembayaran-instruction" className="rounded-2xl bg-[#FBF8F3] border border-[rgba(15,23,42,0.09)] p-4 space-y-3">
+          <div data-tour="pembayaran-instruction" className="rounded-2xl bg-[#F4F7FB] border border-sky-900/10 p-4 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-bold text-[#0F172A]">
                 Metode:{" "}
@@ -329,10 +338,10 @@ export default function PembayaranPage({
             Konfirmasi Pembayaran Sekarang
           </button>
 
-          {/* Switch payment method including COD */}
-          <div data-tour="pembayaran-methods" className="pt-2 border-t border-[#F1F5F9] space-y-2">
-            <div className="text-[11px] font-bold text-[#475569]">Ganti metode bayar:</div>
-            <div className="grid grid-cols-4 gap-1.5 text-[11px]">
+          {/* Switch payment method including COD (2x2 clean grid on Android, 4 cols on Desktop) */}
+          <div data-tour="pembayaran-methods" className="pt-2.5 border-t border-slate-100 space-y-2.5">
+            <div className="text-[11.5px] font-semibold text-[#475569]">Ganti metode bayar:</div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[12px]">
               {(
                 [
                   ["QRIS", "QRIS", QrCode],
@@ -346,14 +355,14 @@ export default function PembayaranPage({
                   type="button"
                   disabled={paying || booking.paymentMethod === m}
                   onClick={() => handleChangeMethod(m)}
-                  className={`rounded-xl py-2 px-1 border flex flex-col items-center gap-1 font-bold cursor-pointer ${
+                  className={`rounded-2xl py-2.5 px-2 border flex items-center justify-center sm:flex-col gap-1.5 font-semibold transition-all cursor-pointer ${
                     booking.paymentMethod === m
-                      ? "bg-[#1D4ED8] text-white border-[#0284C7]"
-                      : "bg-white text-[#0F172A] border-[rgba(15,23,42,0.09)] hover:border-[rgba(184,107,53,0.3)]"
+                      ? "bg-gradient-to-r from-[#2563EB] to-[#0284C7] text-white border-transparent shadow-sm"
+                      : "bg-white text-[#0F172A] border-slate-200 hover:border-sky-300 hover:bg-sky-50"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
-                  {label}
+                  <Icon className="w-4 h-4 shrink-0" />
+                  <span>{label}</span>
                 </button>
               ))}
             </div>

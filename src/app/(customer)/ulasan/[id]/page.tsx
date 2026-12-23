@@ -81,7 +81,7 @@ export default function UlasanPage({
   return (
     <div className="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
       <form data-tour="ulasan-form" onSubmit={handleSubmit} className="md:col-span-7 rr-card p-6 space-y-4 text-center">
-        <div className="w-16 h-16 rounded-full mx-auto bg-[#DCEBDD] text-[#2F6B45] flex items-center justify-center">
+        <div className="w-16 h-16 rounded-full mx-auto bg-emerald-100 text-emerald-700 flex items-center justify-center">
           <CheckCircle2 className="w-9 h-9" />
         </div>
         <div>
@@ -202,7 +202,7 @@ export default function UlasanPage({
               <span className="text-[#475569]">Total</span>
               <strong>{formatRupiah(booking.totalPrice)}</strong>
             </div>
-            <div className="flex justify-between text-[#2F6B45] font-bold pt-2 border-t border-[#F1F5F9]">
+            <div className="flex justify-between text-emerald-700 font-bold pt-2 border-t border-[#F1F5F9]">
               <span>Garansi aktif</span>
               <span>7 hari</span>
             </div>

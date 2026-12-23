@@ -336,11 +336,11 @@ export default function MitraDashboardPage() {
             {data.incomingOrders.map((ord) => (
               <div
                 key={ord.id}
-                className="rr-card p-4 border-2 border-[rgba(184,107,53,0.3)] bg-[#FFFDF8] space-y-3"
+                className="rr-card p-4 border-2 border-[rgba(184,107,53,0.3)] bg-white space-y-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 text-[#8A5A12] px-2.5 py-0.5 text-[10.5px] font-semibold">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 text-amber-800 px-2.5 py-0.5 text-[10.5px] font-semibold">
                       <Clock className="w-3 h-3" /> Konfirmasi cepat (&lt;15 mnt)
                     </span>
                     <h4 className="text-base font-semibold text-[#0F172A] mt-1">
@@ -351,7 +351,7 @@ export default function MitraDashboardPage() {
                     </p>
                   </div>
                   <div className="text-right">
-                    <div className="text-base font-black text-[#2F6B45]">
+                    <div className="text-base font-black text-emerald-700">
                       {formatRupiah(ord.basePrice)}
                     </div>
                     <span className="text-[10px] font-bold text-[#475569]">
@@ -364,7 +364,7 @@ export default function MitraDashboardPage() {
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#FBF8F3] border border-[#F1F5F9] p-2.5 text-xs text-[#0F172A]">
+                <div className="rounded-xl bg-[#F4F7FB] border border-[#F1F5F9] p-2.5 text-xs text-[#0F172A]">
                   <div>
                     <strong>Alamat:</strong> {ord.address.fullAddress}
                   </div>
@@ -411,14 +411,14 @@ export default function MitraDashboardPage() {
                 <Link
                   key={a.id}
                   href="/mitra/orderan"
-                  className="rounded-2xl bg-[#FBF8F3] hover:bg-[#F1F5F9] border border-[rgba(15,23,42,0.09)] p-3.5 flex items-center justify-between gap-3 transition"
+                  className="rounded-2xl bg-[#F4F7FB] hover:bg-[#F1F5F9] border border-[rgba(15,23,42,0.09)] p-3.5 flex items-center justify-between gap-3 transition"
                 >
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-[11px] font-bold text-[#475569]">
                         #{a.bookingCode}
                       </span>
-                      <span className="rounded-full bg-[#DDE6EE] text-[#1D4ED8] px-2 py-0.5 text-[10px] font-bold">
+                      <span className="rounded-full bg-sky-100 text-[#1D4ED8] px-2 py-0.5 text-[10px] font-bold">
                         {formatBookingStatus(a.status)}
                       </span>
                     </div>
@@ -445,7 +445,7 @@ export default function MitraDashboardPage() {
               {data.recentReviews.map((r) => (
                 <div
                   key={r.id}
-                  className="rounded-xl bg-[#FBF8F3] border border-[#F1F5F9] p-3 text-xs space-y-1"
+                  className="rounded-xl bg-[#F4F7FB] border border-[#F1F5F9] p-3 text-xs space-y-1"
                 >
                   <div className="flex justify-between">
                     <strong className="text-[#0F172A]">{r.customer.fullName}</strong>

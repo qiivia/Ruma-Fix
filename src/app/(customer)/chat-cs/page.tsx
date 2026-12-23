@@ -154,7 +154,7 @@ export default function ChatCsListPage() {
                   <span className="font-mono text-xs font-semibold text-[#1D4ED8]">
                     {t.ticketNumber}
                   </span>
-                  <span className="rounded-full bg-[#DCEBDD] text-[#2F6B45] px-2.5 py-0.5 text-[10.5px] font-bold">
+                  <span className="rounded-full bg-emerald-100 text-emerald-700 px-2.5 py-0.5 text-[10.5px] font-bold">
                     {formatTicketStatus(t.status)}
                   </span>
                 </div>

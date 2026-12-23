@@ -150,24 +150,24 @@ export default function MitraKeuanganPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-black text-[#0F172A]">Keuangan &amp; Verifikasi Identitas</h2>
+          <h2 className="text-[20px] sm:text-xl font-semibold text-[#0F172A]">Keuangan &amp; Verifikasi Identitas</h2>
           <p className="text-xs text-[#475569]">
             Pantau saldo Escrow, saldo siap tarik, laporan pendapatan, dan status verifikasi mitra.
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="grid grid-cols-2 sm:flex gap-2 w-full sm:w-auto">
           <a
             href="/api/v1/provider/finance?export=csv"
-            className="rr-btn-outline px-3.5 py-2 text-xs inline-flex items-center gap-1.5"
+            className="rr-btn-outline px-3.5 py-2 text-xs inline-flex items-center justify-center gap-1.5"
           >
             <Download className="w-3.5 h-3.5" /> Unduh CSV
           </a>
           <button
             type="button"
             onClick={() => window.print()}
-            className="rr-btn-outline px-3.5 py-2 text-xs inline-flex items-center gap-1.5"
+            className="rr-btn-outline px-3.5 py-2 text-xs inline-flex items-center justify-center gap-1.5"
           >
             <Printer className="w-3.5 h-3.5" /> Cetak / PDF
           </button>
@@ -175,24 +175,26 @@ export default function MitraKeuanganPage() {
       </div>
 
       {/* Balances */}
-      <div data-tour="mitra-balances" className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div data-tour="mitra-balances" className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
         <div className="rr-hero-slate p-5 space-y-2">
-          <div className="text-xs text-white/80 font-bold flex items-center gap-1.5">
-            <Wallet className="w-4 h-4" /> Saldo Siap Tarik
+          <div className="text-xs text-sky-200 font-semibold flex items-center gap-1.5">
+            <Wallet className="w-4 h-4 text-amber-300" /> Saldo Siap Tarik
           </div>
-          <div className="text-3xl font-black">{formatRupiah(data.balances.availableBalance)}</div>
+          <div className="font-mono-num text-[28px] sm:text-3xl font-bold">
+            {formatRupiah(data.balances.availableBalance)}
+          </div>
           <button
             type="button"
             onClick={() => setShowWithdraw(true)}
-            className="rr-btn-primary px-4 py-2 text-xs inline-flex items-center gap-1 mt-1"
+            className="rr-btn-warm w-full sm:w-auto px-4 py-2.5 text-xs inline-flex items-center justify-center gap-1 mt-1"
           >
             <ArrowUpRight className="w-3.5 h-3.5" /> Tarik Dana ke Rekening
           </button>
         </div>
 
-        <div className="rr-card p-5 space-y-1.5">
-          <div className="text-xs font-bold text-[#475569]">Saldo Tertahan di Escrow</div>
-          <div className="text-2xl font-black text-[#8A5A12]">
+        <div className="rounded-[20px] bg-gradient-to-br from-white to-amber-50/90 border border-amber-200/80 p-5 space-y-1.5 shadow-xs">
+          <div className="text-xs font-semibold text-amber-900/80">Saldo Tertahan di Escrow</div>
+          <div className="font-mono-num text-2xl font-bold text-amber-700">
             {formatRupiah(data.balances.escrowBalance)}
           </div>
           <p className="text-[11px] text-[#475569]">
@@ -200,12 +202,12 @@ export default function MitraKeuanganPage() {
           </p>
         </div>
 
-        <div className="rr-card p-5 space-y-1.5 bg-gradient-to-br from-white to-[#DCEBDD]/50">
-          <div className="text-xs font-bold text-[#2F6B45]">Biaya Layanan Kemitraan</div>
-          <div className="text-2xl font-black text-[#2F6B45]">
+        <div className="rounded-[20px] bg-gradient-to-br from-white to-emerald-50/90 border border-emerald-200/80 p-5 space-y-1.5 shadow-xs">
+          <div className="text-xs font-semibold text-emerald-900/80">Biaya Layanan Kemitraan</div>
+          <div className="font-mono-num text-2xl font-bold text-emerald-700">
             {data.balances.commissionWaiverRemaining > 0 ? "0% (Bebas Komisi)" : "5% Flat"}
           </div>
-          <p className="text-[11px] text-[#0F172A]">
+          <p className="text-[11px] text-[#475569]">
             {data.balances.commissionWaiverRemaining > 0
               ? `Tersisa ${data.balances.commissionWaiverRemaining} pesanan bebas potongan untuk mendukung awal kemitraan Anda.`
               : "Potongan flat 5% transparan tanpa biaya tersembunyi."}
@@ -214,12 +216,12 @@ export default function MitraKeuanganPage() {
       </div>
 
       {/* Transparent Ledger Table */}
-      <section className="rr-card p-5 space-y-3">
+      <section className="rr-card p-4 sm:p-5 space-y-3">
         <h3 className="text-sm font-semibold text-[#0F172A]">
           Rincian Transaksi &amp; Potongan Platform
         </h3>
-        <div className="overflow-x-auto">
-          <table className="w-full text-xs text-left border-collapse">
+        <div className="overflow-x-auto -mx-1 px-1">
+          <table className="w-full min-w-[540px] text-xs text-left border-collapse">
             <thead>
               <tr className="border-b border-[rgba(15,23,42,0.09)] text-[#475569]">
                 <th className="py-2 pr-3">Kode &amp; Tanggal</th>
@@ -256,12 +258,12 @@ export default function MitraKeuanganPage() {
                     <td className="py-2.5 pr-3 font-semibold">
                       {formatRupiah(row.basePrice + row.addonsTotal)}
                     </td>
-                    <td className="py-2.5 pr-3 text-[#8A5A12]">
+                    <td className="py-2.5 pr-3 text-amber-800">
                       {row.commissionAmount === 0
                         ? "Rp0 (0%)"
                         : `-${formatRupiah(row.commissionAmount)} (${Math.round(row.commissionRate * 100)}%)`}
                     </td>
-                    <td className="py-2.5 text-right font-black text-[#2F6B45]">
+                    <td className="py-2.5 text-right font-black text-emerald-700">
                       {formatRupiah(row.netIncome)}
                     </td>
                   </tr>
@@ -276,7 +278,7 @@ export default function MitraKeuanganPage() {
       <section id="kyc" className="rr-card p-5 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-[#2F6B45]" />
+            <ShieldCheck className="w-5 h-5 text-emerald-700" />
             <div>
               <h3 className="text-sm font-semibold text-[#0F172A]">
                 Verifikasi Identitas Mitra
@@ -289,8 +291,8 @@ export default function MitraKeuanganPage() {
           <span
             className={`rounded-full px-3 py-1 text-xs font-semibold ${
               data.kycStatus === "VERIFIED"
-                ? "bg-[#DCEBDD] text-[#2F6B45]"
-                : "bg-orange-50 text-[#8A5A12]"
+                ? "bg-emerald-100 text-emerald-700"
+                : "bg-orange-50 text-amber-800"
             }`}
           >
             {data.kycStatus === "VERIFIED" ? "✓ Terverifikasi" : "Belum Diverifikasi"}
@@ -298,7 +300,7 @@ export default function MitraKeuanganPage() {
         </div>
 
         {data.kycStatus === "VERIFIED" ? (
-          <div className="rounded-2xl bg-[#DCEBDD]/50 border border-[#2F6B45]/25 p-4 text-xs text-[#2F6B45] flex items-center gap-2">
+          <div className="rounded-2xl bg-emerald-100/50 border border-[#2F6B45]/25 p-4 text-xs text-emerald-700 flex items-center gap-2">
             <CheckCircle2 className="w-5 h-5 shrink-0" />
             <span>
               Identitas e-KTP dan swafoto Anda telah terverifikasi. Lencana{" "}

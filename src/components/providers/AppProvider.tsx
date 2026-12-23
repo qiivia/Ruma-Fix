@@ -240,7 +240,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             key={t.id}
             className={`pointer-events-auto rounded-2xl px-4 py-3 text-sm font-semibold shadow-xl border backdrop-blur-md transition-all ${
               t.tone === "success"
-                ? "bg-[#DCEBDD]/95 border-[#2F6B45]/30 text-[#2F6B45]"
+                ? "bg-emerald-100/95 border-[#2F6B45]/30 text-emerald-700"
                 : t.tone === "error"
                 ? "bg-[#FDE8E8]/95 border-[#B91C1C]/30 text-[#991B1B]"
                 : "bg-white/95 border-[rgba(184,107,53,0.3)] text-[#0F172A]"

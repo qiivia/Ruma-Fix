@@ -214,10 +214,10 @@ export default function MitraOrderanPage() {
             key={k}
             type="button"
             onClick={() => setTab(k)}
-            className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold border cursor-pointer ${
+            className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold border transition-all cursor-pointer ${
               tab === k
-                ? "bg-[#1D4ED8] text-white border-[#0284C7]"
-                : "bg-white text-[#0F172A] border-[rgba(15,23,42,0.09)]"
+                ? "bg-gradient-to-r from-[#F97316] to-[#EA580C] text-white border-transparent shadow-sm"
+                : "bg-white text-[#334155] border-slate-200 hover:border-orange-300"
             }`}
           >
             {label}
@@ -248,7 +248,7 @@ export default function MitraOrderanPage() {
                       <span className="font-mono text-xs font-bold text-[#475569]">
                         #{ord.bookingCode}
                       </span>
-                      <span className="rounded-full bg-[#DDE6EE] text-[#1D4ED8] px-2.5 py-0.5 text-[11px] font-semibold">
+                      <span className="rounded-full bg-sky-100 text-[#1D4ED8] px-2.5 py-0.5 text-[11px] font-semibold">
                         {formatBookingStatus(ord.status)}
                       </span>
                       <span className="rounded-full bg-[#F1F5F9] text-[#0F172A] px-2.5 py-0.5 text-[11px] font-bold">
@@ -269,7 +269,7 @@ export default function MitraOrderanPage() {
                   </div>
 
                   <div className="text-right">
-                    <div className="text-lg font-black text-[#2F6B45]">
+                    <div className="text-lg font-black text-emerald-700">
                       {formatRupiah(ord.basePrice + ord.approvedAddonsTotal)}
                     </div>
                     <div className="text-[11px] text-[#475569]">
@@ -279,11 +279,11 @@ export default function MitraOrderanPage() {
                 </div>
 
                 {/* Address Box (Shows Privacy Enforcement) */}
-                <div className="rounded-2xl bg-[#FBF8F3] border border-[rgba(15,23,42,0.09)] p-3 text-xs flex items-start gap-2">
+                <div className="rounded-2xl bg-[#F4F7FB] border border-[rgba(15,23,42,0.09)] p-3 text-xs flex items-start gap-2">
                   {ord.address.pinUnlocked ? (
-                    <MapPin className="w-4 h-4 text-[#2F6B45] shrink-0 mt-0.5" />
+                    <MapPin className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                   ) : (
-                    <Lock className="w-4 h-4 text-[#8A5A12] shrink-0 mt-0.5" />
+                    <Lock className="w-4 h-4 text-amber-800 shrink-0 mt-0.5" />
                   )}
                   <div>
                     <div className="font-bold text-[#0F172A]">
@@ -313,10 +313,10 @@ export default function MitraOrderanPage() {
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold ${
                             a.status === "APPROVED"
-                              ? "bg-[#DCEBDD] text-[#2F6B45]"
+                              ? "bg-emerald-100 text-emerald-700"
                               : a.status === "REJECTED"
                               ? "bg-red-100 text-red-700"
-                              : "bg-orange-50 text-[#8A5A12]"
+                              : "bg-orange-50 text-amber-800"
                           }`}
                         >
                           {a.status === "APPROVED"
@@ -339,11 +339,11 @@ export default function MitraOrderanPage() {
                       Portofolio)
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div className="rounded-xl bg-[#FBF8F3] p-3 space-y-2">
+                      <div className="rounded-xl bg-[#F4F7FB] p-3 space-y-2">
                         <div className="flex items-center justify-between text-xs">
                           <strong>1. Foto Sebelum (Before)</strong>
                           {hasBefore && (
-                            <span className="text-[#2F6B45] font-bold">✓ Terunggah</span>
+                            <span className="text-emerald-700 font-bold">✓ Terunggah</span>
                           )}
                         </div>
                         <div className="flex flex-wrap gap-2">
@@ -370,11 +370,11 @@ export default function MitraOrderanPage() {
                         </div>
                       </div>
 
-                      <div className="rounded-xl bg-[#FBF8F3] p-3 space-y-2">
+                      <div className="rounded-xl bg-[#F4F7FB] p-3 space-y-2">
                         <div className="flex items-center justify-between text-xs">
                           <strong>2. Foto Sesudah (After)</strong>
                           {hasAfter && (
-                            <span className="text-[#2F6B45] font-bold">✓ Terunggah</span>
+                            <span className="text-emerald-700 font-bold">✓ Terunggah</span>
                           )}
                         </div>
                         <div className="flex flex-wrap gap-2">
@@ -393,7 +393,7 @@ export default function MitraOrderanPage() {
                                   makeDemoPhotoDataUrl("Foto Hasil Selesai Rapi", "#DCEBDD")
                                 )
                               }
-                              className="rounded-xl bg-[#DCEBDD] hover:brightness-95 px-3 py-2 text-[11px] font-bold text-[#2F6B45] inline-flex items-center gap-1 cursor-pointer"
+                              className="rounded-xl bg-emerald-100 hover:brightness-95 px-3 py-2 text-[11px] font-bold text-emerald-700 inline-flex items-center gap-1 cursor-pointer"
                             >
                               <Sparkles className="w-3.5 h-3.5" /> Gunakan Contoh
                             </button>
@@ -456,7 +456,7 @@ export default function MitraOrderanPage() {
                         onClick={() => setAddonBookingId(ord.id)}
                         className="rr-btn-outline px-4 py-2.5 text-xs inline-flex items-center gap-1.5"
                       >
-                        <PlusCircle className="w-4 h-4 text-[#8A5A12]" /> Ajukan Add-On Material
+                        <PlusCircle className="w-4 h-4 text-amber-800" /> Ajukan Add-On Material
                       </button>
                       <button
                         type="button"
@@ -467,7 +467,7 @@ export default function MitraOrderanPage() {
                         Selesai &amp; Minta Cek Hasil <ArrowRight className="w-4 h-4" />
                       </button>
                       {(!hasBefore || !hasAfter || pendingAddon) && (
-                        <span className="text-[11px] text-[#8A5A12] font-semibold">
+                        <span className="text-[11px] text-amber-800 font-semibold">
                           {pendingAddon
                             ? "Menunggu persetujuan Add-On pelanggan."
                             : "Unggah foto Before & After dulu."}
@@ -477,7 +477,7 @@ export default function MitraOrderanPage() {
                   )}
 
                   {ord.status === "INSPECTION" && (
-                    <span className="text-xs font-bold text-[#2F6B45]">
+                    <span className="text-xs font-bold text-emerald-700">
                       Menunggu pelanggan mengonfirmasi hasil kerja di aplikasi pelanggan (otomatis
                       cair 24 jam).
                     </span>

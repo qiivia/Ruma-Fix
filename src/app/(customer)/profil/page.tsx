@@ -230,18 +230,18 @@ export default function ProfilPage() {
               onUploaded={handleAvatarUploaded}
             />
           </div>
-          <div className="grid grid-cols-2 gap-2 pt-2">
-            <div className="rounded-2xl bg-[#FBF8F3] border border-[#F1F5F9] p-3">
-              <div className="text-lg font-black text-[#0F172A]">
+          <div className="grid grid-cols-2 gap-2.5 pt-2">
+            <div className="rounded-2xl bg-gradient-to-br from-white to-sky-50 border border-sky-200/80 p-3 text-left">
+              <div className="text-[11px] font-semibold text-sky-900/80">Total Pesanan</div>
+              <div className="font-mono-num text-xl font-bold text-blue-700 mt-1">
                 {user.stats.totalBookingsCount}
               </div>
-              <div className="text-[11px] text-[#475569]">Pesanan</div>
             </div>
-            <div className="rounded-2xl bg-[#FBF8F3] border border-[#F1F5F9] p-3">
-              <div className="text-lg font-black text-[#2F6B45]">
+            <div className="rounded-2xl bg-gradient-to-br from-white to-emerald-50 border border-emerald-200/80 p-3 text-left">
+              <div className="text-[11px] font-semibold text-emerald-900/80">Selesai</div>
+              <div className="font-mono-num text-xl font-bold text-emerald-600 mt-1">
                 {user.stats.completedBookingsCount}
               </div>
-              <div className="text-[11px] text-[#475569]">Selesai</div>
             </div>
           </div>
 
@@ -315,10 +315,10 @@ export default function ProfilPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div className="rr-card p-4 bg-gradient-to-br from-white to-[#F5E6C8]/65 space-y-1">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#8A5A12]">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-800">
                 <Gift className="w-4 h-4" /> Poin &amp; Promo Loyalitas
               </div>
-              <div className="text-2xl font-black text-[#8A5A12]">
+              <div className="text-2xl font-black text-amber-800">
                 {user.loyaltyPoints.toLocaleString("id-ID")} poin
               </div>
               <div className="text-[11px] text-[#475569]">
@@ -332,7 +332,7 @@ export default function ProfilPage() {
               </div>
               <div className="flex justify-between">
                 <span>QRIS / VA / E-Wallet</span>
-                <strong className="text-[#2F6B45]">Escrow Aktif</strong>
+                <strong className="text-emerald-700">Escrow Aktif</strong>
               </div>
               <div className="flex justify-between">
                 <span>Tunai di Tempat (COD)</span>
@@ -376,7 +376,7 @@ export default function ProfilPage() {
         {showAddrForm && (
           <form
             onSubmit={handleAddAddress}
-            className="rounded-2xl bg-[#FBF8F3] border border-[rgba(15,23,42,0.09)] p-4 grid grid-cols-1 sm:grid-cols-2 gap-3"
+            className="rounded-2xl bg-[#F4F7FB] border border-[rgba(15,23,42,0.09)] p-4 grid grid-cols-1 sm:grid-cols-2 gap-3"
           >
             <input
               required
@@ -433,14 +433,14 @@ export default function ProfilPage() {
           {user.addresses.map((a) => (
             <div
               key={a.id}
-              className="rounded-2xl bg-[#FBF8F3] border border-[rgba(15,23,42,0.09)] p-3.5 space-y-1 text-xs"
+              className="rounded-2xl bg-[#F4F7FB] border border-[rgba(15,23,42,0.09)] p-3.5 space-y-1 text-xs"
             >
               <div className="flex items-center justify-between">
                 <strong className="text-[#0F172A]">
                   {a.label} · {formatDwellingType(a.dwellingType)}
                 </strong>
                 {a.isDefault && (
-                  <span className="rounded-full bg-[#DCEBDD] text-[#2F6B45] px-2 py-0.5 text-[10px] font-bold">
+                  <span className="rounded-full bg-emerald-100 text-emerald-700 px-2 py-0.5 text-[10px] font-bold">
                     Utama
                   </span>
                 )}
@@ -480,7 +480,7 @@ export default function ProfilPage() {
         {showAssetForm && (
           <form
             onSubmit={handleAddAsset}
-            className="rounded-2xl bg-[#FBF8F3] border border-[rgba(15,23,42,0.09)] p-4 grid grid-cols-1 sm:grid-cols-3 gap-3"
+            className="rounded-2xl bg-[#F4F7FB] border border-[rgba(15,23,42,0.09)] p-4 grid grid-cols-1 sm:grid-cols-3 gap-3"
           >
             <input
               required
@@ -529,7 +529,7 @@ export default function ProfilPage() {
           {assets.map((a) => (
             <div
               key={a.id}
-              className="rounded-2xl bg-[#FBF8F3] border border-[rgba(15,23,42,0.09)] p-4 space-y-2 text-xs"
+              className="rounded-2xl bg-[#F4F7FB] border border-[rgba(15,23,42,0.09)] p-4 space-y-2 text-xs"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
@@ -541,10 +541,10 @@ export default function ProfilPage() {
                 <span
                   className={`rounded-full px-2 py-0.5 text-[10px] font-semibold shrink-0 ${
                     a.status === "OVERDUE"
-                      ? "bg-orange-50 text-[#8A5A12]"
+                      ? "bg-orange-50 text-amber-800"
                       : a.status === "DUE_SOON"
-                      ? "bg-[#DDE6EE] text-[#1D4ED8]"
-                      : "bg-[#DCEBDD] text-[#2F6B45]"
+                      ? "bg-sky-100 text-[#1D4ED8]"
+                      : "bg-emerald-100 text-emerald-700"
                   }`}
                 >
                   {a.status === "OVERDUE"
@@ -574,7 +574,7 @@ export default function ProfilPage() {
                   <button
                     type="button"
                     onClick={() => handleMarkServiced(a.id)}
-                    className="rounded-full bg-white border border-[rgba(15,23,42,0.09)] px-2.5 py-1 text-[11px] font-bold text-[#2F6B45] inline-flex items-center gap-1 cursor-pointer"
+                    className="rounded-full bg-white border border-[rgba(15,23,42,0.09)] px-2.5 py-1 text-[11px] font-bold text-emerald-700 inline-flex items-center gap-1 cursor-pointer"
                     title="Tandai sudah diservis hari ini"
                   >
                     <CheckCircle2 className="w-3 h-3" /> Reset

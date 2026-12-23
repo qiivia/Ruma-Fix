@@ -125,7 +125,7 @@ export default function ChatCsDetailPage({
             </div>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#FBF8F3]">
+          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F4F7FB]">
             {ticket.messages.map((m) => {
               const isUser = m.senderRole === "USER";
               return (
@@ -181,7 +181,7 @@ export default function ChatCsDetailPage({
             </h2>
             <div className="flex justify-between">
               <span className="text-[#475569]">Status</span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCEBDD] text-[#2F6B45] px-2.5 py-0.5 font-bold">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 text-emerald-700 px-2.5 py-0.5 font-bold">
                 <span className="rr-live-dot" /> {ticket.status}
               </span>
             </div>

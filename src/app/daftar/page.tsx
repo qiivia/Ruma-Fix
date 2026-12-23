@@ -158,7 +158,7 @@ function DaftarFormInner() {
                 onClick={() => setRole("CUSTOMER")}
                 className={`rounded-2xl p-3 border-2 text-left transition cursor-pointer ${
                   role === "CUSTOMER"
-                    ? "border-[#0284C7] bg-[#DDE6EE]/50"
+                    ? "border-[#0284C7] bg-sky-100/50"
                     : "border-[rgba(15,23,42,0.09)] bg-white"
                 }`}
               >
@@ -171,11 +171,11 @@ function DaftarFormInner() {
                 onClick={() => setRole("PROVIDER")}
                 className={`rounded-2xl p-3 border-2 text-left transition cursor-pointer ${
                   role === "PROVIDER"
-                    ? "border-[#2F6B45] bg-[#DCEBDD]/60"
+                    ? "border-[#2F6B45] bg-emerald-100/60"
                     : "border-[rgba(15,23,42,0.09)] bg-white"
                 }`}
               >
-                <Wrench className="w-5 h-5 text-[#2F6B45] mb-1" />
+                <Wrench className="w-5 h-5 text-emerald-700 mb-1" />
                 <div className="text-xs font-semibold text-[#0F172A]">Penyedia Jasa</div>
                 <div className="text-[10.5px] text-[#475569]">Bengkel Digital UMKM</div>
               </button>
@@ -229,9 +229,9 @@ function DaftarFormInner() {
             </div>
 
             {role === "PROVIDER" && (
-              <div className="rounded-2xl bg-[#DCEBDD]/40 border border-[#2F6B45]/25 p-3.5 space-y-3">
+              <div className="rounded-2xl bg-emerald-100/40 border border-[#2F6B45]/25 p-3.5 space-y-3">
                 <div>
-                  <label className="text-xs font-bold text-[#2F6B45] block mb-1">
+                  <label className="text-xs font-bold text-emerald-700 block mb-1">
                     Nama Bengkel / Usaha UMKM
                   </label>
                   <input
@@ -243,7 +243,7 @@ function DaftarFormInner() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-[#2F6B45] block mb-1">
+                  <label className="text-xs font-bold text-emerald-700 block mb-1">
                     Kategori Keahlian Utama
                   </label>
                   <select
@@ -359,7 +359,7 @@ function DaftarFormInner() {
 
       {/* Preserved House-Building Onboarding Overlay Animation */}
       {buildingAnim && (
-        <div className="fixed inset-0 z-50 bg-[#FBF8F3]/95 backdrop-blur-md flex flex-col items-center justify-center gap-4 p-6">
+        <div className="fixed inset-0 z-50 bg-[#F4F7FB]/95 backdrop-blur-md flex flex-col items-center justify-center gap-4 p-6">
           <svg viewBox="0 0 220 180" width="240" aria-hidden="true">
             <path d="M15 160H205" stroke="#9C7956" strokeWidth="5" strokeLinecap="round" />
             <rect className="rr-build-1" x="50" y="130" width="120" height="28" fill="#B86B35" />

@@ -161,7 +161,7 @@ export default function MitraJadwalPage() {
                 </select>
               </div>
               <div className="flex items-end">
-                <label className="w-full flex items-center justify-between rounded-xl bg-orange-50/60 border border-[rgba(184,107,53,0.3)] px-3 py-2.5 font-bold text-[#8A5A12] cursor-pointer">
+                <label className="w-full flex items-center justify-between rounded-xl bg-orange-50/60 border border-[rgba(184,107,53,0.3)] px-3 py-2.5 font-bold text-amber-800 cursor-pointer">
                   <span>Mode Slot Penuh</span>
                   <input
                     type="checkbox"
@@ -194,7 +194,7 @@ export default function MitraJadwalPage() {
             {days.map((d, idx) => (
               <div
                 key={d.dayOfWeek}
-                className="rounded-xl bg-[#FBF8F3] border border-[rgba(15,23,42,0.09)] p-3 flex flex-wrap items-center justify-between gap-2 text-xs"
+                className="rounded-xl bg-[#F4F7FB] border border-[rgba(15,23,42,0.09)] p-3 flex flex-wrap items-center justify-between gap-2 text-xs"
               >
                 <label className="inline-flex items-center gap-2 font-bold text-[#0F172A] w-24 cursor-pointer">
                   <input

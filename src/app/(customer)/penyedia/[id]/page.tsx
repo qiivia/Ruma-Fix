@@ -247,13 +247,13 @@ export default function DetailPenyediaPage({
 
   return (
     <div className="space-y-4">
-      {/* Top Breadcrumb */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      {/* Top Breadcrumb (Mobile-Clean) */}
+      <div className="flex items-center justify-between gap-2">
         <Link
           href={`/eksplor?kategori=${provider.primaryCategory?.slug || "kebersihan"}`}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1D4ED8] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] hover:underline shrink-0"
         >
-          <ArrowLeft className="w-4 h-4" /> Kembali ke daftar mitra
+          <ArrowLeft className="w-4 h-4" /> Kembali
         </Link>
         <button
           type="button"
@@ -262,10 +262,10 @@ export default function DetailPenyediaPage({
               `Ceritakan soal ${provider.workshopName}, apakah harganya sesuai SkillPrice dan bagaimana garansinya?`
             )
           }
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#1D4ED8] text-white px-3.5 py-1.5 text-xs font-bold cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#6D28D9] to-[#2563EB] text-white px-3.5 py-1.5 text-xs font-semibold cursor-pointer max-w-[68%] truncate"
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#F5E6C8]" />
-          Tanya AI soal {provider.workshopName}
+          <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+          <span className="truncate">Tanya AI soal {provider.workshopName}</span>
         </button>
       </div>
 
@@ -276,7 +276,7 @@ export default function DetailPenyediaPage({
           {/* Provider Header Card */}
           <div data-tour="penyedia-profile" className="rr-card p-5 space-y-4">
             <div className="flex items-start gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-[#DCEBDD] text-[#2F6B45] font-black text-2xl flex items-center justify-center shrink-0 shadow-sm">
+              <div className="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-700 font-black text-2xl flex items-center justify-center shrink-0 shadow-sm">
                 {provider.workshopName.charAt(0)}
               </div>
               <div className="min-w-0 flex-1 space-y-1">
@@ -284,11 +284,11 @@ export default function DetailPenyediaPage({
                   <h1 className="text-xl font-black text-[#0F172A]">
                     {provider.workshopName}
                   </h1>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#DCEBDD] text-[#2F6B45] px-2.5 py-0.5 text-[11px] font-bold">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-700 px-2.5 py-0.5 text-[11px] font-bold">
                     <ShieldCheck className="w-3.5 h-3.5" /> Terverifikasi
                   </span>
                   {provider.isNewUmkm && (
-                    <span className="rounded-full bg-orange-50 text-[#8A5A12] px-2.5 py-0.5 text-[11px] font-bold">
+                    <span className="rounded-full bg-orange-50 text-amber-800 px-2.5 py-0.5 text-[11px] font-bold">
                       Mitra Baru Pilihan
                     </span>
                   )}
@@ -299,22 +299,22 @@ export default function DetailPenyediaPage({
             </div>
 
             <div className="grid grid-cols-3 gap-2.5 pt-3 border-t border-[#F1F5F9] text-center">
-              <div className="rounded-xl bg-[#FBF8F3] p-2.5">
+              <div className="rounded-xl bg-[#F4F7FB] p-2.5">
                 <div className="text-sm font-black text-[#0F172A] flex items-center justify-center gap-1">
                   <Star className="w-4 h-4 fill-[#B86B35] text-[#EA580C]" />
                   {formatRating(provider.avgRating)}
                 </div>
                 <div className="text-[11px] text-[#475569]">{provider.reviewCount} ulasan</div>
               </div>
-              <div className="rounded-xl bg-[#FBF8F3] p-2.5">
+              <div className="rounded-xl bg-[#F4F7FB] p-2.5">
                 <div className="text-sm font-black text-[#0F172A] flex items-center justify-center gap-1">
                   <MapPin className="w-4 h-4 text-[#1D4ED8]" />
                   {formatDistance(provider.distanceKm)}
                 </div>
                 <div className="text-[11px] text-[#475569]">±{provider.etaMinutes} menit</div>
               </div>
-              <div className="rounded-xl bg-[#FBF8F3] p-2.5">
-                <div className="text-sm font-black text-[#2F6B45]">
+              <div className="rounded-xl bg-[#F4F7FB] p-2.5">
+                <div className="text-sm font-black text-emerald-700">
                   {provider.warrantyDays} hari
                 </div>
                 <div className="text-[11px] text-[#475569]">garansi kerja</div>
@@ -327,7 +327,7 @@ export default function DetailPenyediaPage({
                   key={cert}
                   className="inline-flex items-center gap-1 rounded-full bg-[#F1F5F9] px-3 py-1 text-[11px] font-bold text-[#0F172A]"
                 >
-                  <CheckCircle2 className="w-3 h-3 text-[#2F6B45]" /> {cert}
+                  <CheckCircle2 className="w-3 h-3 text-emerald-700" /> {cert}
                 </span>
               ))}
             </div>
@@ -371,7 +371,7 @@ export default function DetailPenyediaPage({
                         key={svc.id}
                         className={`flex items-center justify-between gap-3 rounded-2xl p-3.5 border-2 cursor-pointer transition ${
                           checked
-                            ? "border-[#0284C7] bg-[#FBF8F3]"
+                            ? "border-[#0284C7] bg-[#F4F7FB]"
                             : "border-[#F1F5F9] bg-white hover:border-[rgba(184,107,53,0.3)]"
                         }`}
                       >
@@ -389,7 +389,7 @@ export default function DetailPenyediaPage({
                               <span className="inline-flex items-center gap-1">
                                 <Clock className="w-3 h-3" /> ±{svc.estimatedDurationMin} mnt
                               </span>
-                              <span className="text-[#2F6B45] font-semibold">
+                              <span className="text-emerald-700 font-semibold">
                                 {svc.skillPriceStatus === "FAIR"
                                   ? "· Harga wajar SkillPrice"
                                   : svc.skillPriceStatus === "PREMIUM"
@@ -518,7 +518,7 @@ export default function DetailPenyediaPage({
                   {provider.tagSummary.map((t) => (
                     <span
                       key={t.tag}
-                      className="rounded-full bg-[#DCEBDD] text-[#2F6B45] px-3 py-1 text-xs font-bold"
+                      className="rounded-full bg-emerald-100 text-emerald-700 px-3 py-1 text-xs font-bold"
                     >
                       {t.tag} ({t.count})
                     </span>
@@ -535,7 +535,7 @@ export default function DetailPenyediaPage({
                   provider.reviews.map((rev) => (
                     <div
                       key={rev.id}
-                      className="rounded-2xl bg-[#FBF8F3] border border-[#F1F5F9] p-3.5 space-y-1.5"
+                      className="rounded-2xl bg-[#F4F7FB] border border-[#F1F5F9] p-3.5 space-y-1.5"
                     >
                       <div className="flex items-center justify-between text-xs">
                         <strong className="text-[#0F172A]">{rev.customerName}</strong>
@@ -573,13 +573,13 @@ export default function DetailPenyediaPage({
             <h2 className="text-base font-semibold text-[#0F172A]">
               Ringkasan Pemesanan
             </h2>
-            <span className="rounded-full bg-[#DCEBDD] text-[#2F6B45] px-2.5 py-0.5 text-[10.5px] font-bold">
+            <span className="rounded-full bg-emerald-100 text-emerald-700 px-2.5 py-0.5 text-[10.5px] font-bold">
               Harga Terjamin
             </span>
           </div>
 
           {/* Address Picker */}
-          <div className="rounded-2xl bg-[#FBF8F3] border border-[rgba(15,23,42,0.09)] p-3 space-y-1.5">
+          <div className="rounded-2xl bg-[#F4F7FB] border border-[rgba(15,23,42,0.09)] p-3 space-y-1.5">
             <div className="flex items-center justify-between text-xs">
               <strong className="text-[#0F172A]">Alamat Kunjungan</strong>
               <Link href="/profil#alamat" className="text-[#1D4ED8] font-bold underline">
@@ -622,11 +622,11 @@ export default function DetailPenyediaPage({
               </div>
             </div>
             {promoMsg && (
-              <p className="text-[11px] font-semibold text-[#2F6B45]">{promoMsg}</p>
+              <p className="text-[11px] font-semibold text-emerald-700">{promoMsg}</p>
             )}
             {user && user.loyaltyPoints > 0 && (
               <label className="flex items-center justify-between rounded-xl bg-orange-50/50 border border-[rgba(184,107,53,0.3)]/60 px-3 py-2 text-xs cursor-pointer">
-                <span className="font-bold text-[#7A5A3A]">
+                <span className="font-bold text-orange-800">
                   Tukar {user.loyaltyPoints.toLocaleString("id-ID")} poin (hemat s.d.{" "}
                   {formatRupiah(user.loyaltyPoints * 10)})
                 </span>
@@ -658,7 +658,7 @@ export default function DetailPenyediaPage({
               <span>{formatRupiah(quote?.platformFee ?? 5000)}</span>
             </div>
             {(quote?.discountAmount ?? 0) > 0 && (
-              <div className="flex justify-between text-[#2F6B45] font-bold">
+              <div className="flex justify-between text-emerald-700 font-bold">
                 <span>Diskon promo &amp; poin</span>
                 <span>-{formatRupiah(quote!.discountAmount)}</span>
               </div>
@@ -694,7 +694,7 @@ export default function DetailPenyediaPage({
                     onClick={() => setPaymentMethod(m.id)}
                     className={`rounded-xl p-2.5 border-2 text-left flex items-center gap-2 transition cursor-pointer ${
                       active
-                        ? "border-[#0284C7] bg-[#DDE6EE]/50"
+                        ? "border-[#0284C7] bg-sky-100/50"
                         : "border-[rgba(15,23,42,0.09)] bg-white hover:border-[rgba(184,107,53,0.3)]"
                     }`}
                   >
@@ -711,7 +711,7 @@ export default function DetailPenyediaPage({
             </div>
 
             {paymentMethod === "CASH" ? (
-              <div className="rounded-xl bg-orange-50/65 border border-[rgba(184,107,53,0.3)] p-2.5 text-[11px] text-[#7A5A3A] flex gap-2">
+              <div className="rounded-xl bg-orange-50/65 border border-[rgba(184,107,53,0.3)] p-2.5 text-[11px] text-orange-800 flex gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>
                   <strong>Bayar Tunai di Tempat (COD):</strong> Anda membayar langsung ke teknisi
@@ -720,7 +720,7 @@ export default function DetailPenyediaPage({
                 </span>
               </div>
             ) : (
-              <div className="rounded-xl bg-[#DCEBDD]/65 border border-[#2F6B45]/25 p-2.5 text-[11px] text-[#2F6B45] flex gap-2">
+              <div className="rounded-xl bg-emerald-100/65 border border-[#2F6B45]/25 p-2.5 text-[11px] text-emerald-700 flex gap-2">
                 <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>
                   <strong>Perlindungan Escrow Aktif:</strong> Dana ditahan aman oleh RawatRumah

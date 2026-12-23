@@ -336,7 +336,7 @@ export default function LacakPesananPage({
       {/* Header */}
       <div className="rr-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3.5">
-          <span className="w-12 h-12 rounded-2xl bg-[#DDE6EE] text-[#1D4ED8] font-black text-lg flex items-center justify-center shrink-0">
+          <span className="w-12 h-12 rounded-2xl bg-sky-100 text-[#1D4ED8] font-black text-lg flex items-center justify-center shrink-0">
             {booking.provider.workshopName.charAt(0)}
           </span>
           <div>
@@ -391,14 +391,14 @@ export default function LacakPesananPage({
               <div className="flex-1 space-y-1.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <strong className="text-sm text-[#0F172A]">{addon.title}</strong>
-                  <strong className="text-base text-[#8A5A12]">
+                  <strong className="text-base text-amber-800">
                     +{formatRupiah(addon.amount)}
                   </strong>
                 </div>
                 <p className="text-xs text-[#475569]">{addon.description}</p>
                 {booking.viewerRole === "PROVIDER" ? (
                   <div className="pt-2 flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-semibold text-[#8A5A12]">
+                    <span className="text-xs font-semibold text-amber-800">
                       Menunggu persetujuan akun Pelanggan ({booking.customer?.fullName || "Pelanggan"}).
                     </span>
                     <button
@@ -438,8 +438,8 @@ export default function LacakPesananPage({
 
       {/* Stage 5 Inspection Gate: Confirm Completion & Release Escrow */}
       {booking.status === "INSPECTION" && (
-        <section data-tour="lacak-confirm-gate" className="rounded-3xl bg-[#DCEBDD] border-2 border-[#2F6B45] p-5 space-y-3 shadow-md">
-          <div className="flex items-center gap-2 text-[#2F6B45]">
+        <section data-tour="lacak-confirm-gate" className="rounded-3xl bg-emerald-100 border-2 border-[#2F6B45] p-5 space-y-3 shadow-md">
+          <div className="flex items-center gap-2 text-emerald-700">
             <CheckCircle2 className="w-5 h-5" />
             <h2 className="text-base font-semibold">
               Pengecekan Hasil Pekerjaan
@@ -447,7 +447,7 @@ export default function LacakPesananPage({
           </div>
           {booking.viewerRole === "PROVIDER" ? (
             <div className="space-y-3">
-              <p className="text-xs text-[#2F6B45]/90 leading-relaxed">
+              <p className="text-xs text-emerald-700/90 leading-relaxed">
                 Anda saat ini masih masuk sebagai akun <strong>Mitra ({booking.provider.workshopName})</strong>.
                 Konfirmasi penyelesaian pekerjaan dilakukan oleh akun Pelanggan{" "}
                 <strong>({booking.customer?.fullName || "Pelanggan"})</strong>.
@@ -464,28 +464,28 @@ export default function LacakPesananPage({
             </div>
           ) : (
             <>
-              <p className="text-xs text-[#2F6B45]/90 leading-relaxed">
+              <p className="text-xs text-emerald-700/90 leading-relaxed">
                 Mitra telah menyelesaikan pekerjaan dan mengunggah dokumentasi Sebelum &amp; Sesudah di
                 bawah. Pastikan hasilnya sesuai sebelum mengonfirmasi selesai.
               </p>
-              <div className="flex flex-wrap gap-2.5">
+              <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2.5">
                 <button
                   type="button"
                   disabled={busy}
                   onClick={handleConfirmComplete}
-                  className="rounded-2xl bg-[#2F6B45] hover:brightness-110 text-white font-semibold text-xs sm:text-sm px-5 py-3 shadow cursor-pointer inline-flex items-center gap-2"
+                  className="w-full sm:w-auto rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 text-white font-semibold text-xs sm:text-sm px-5 py-3.5 sm:py-3 shadow cursor-pointer inline-flex items-center justify-center gap-2"
                 >
-                  <ShieldCheck className="w-4 h-4" />
+                  <ShieldCheck className="w-4 h-4 shrink-0" />
                   {busy
                     ? "Memproses konfirmasi..."
                     : booking.paymentMethod === "CASH"
                     ? "Konfirmasi Selesai & Bayar COD"
-                    : "Konfirmasi Selesai & Lepas Dana Escrow"}
+                    : "Konfirmasi Selesai & Lepas Escrow"}
                 </button>
                 <button
                   type="button"
                   onClick={() => setClaimOpen(true)}
-                  className="rr-btn-outline px-4 py-3 text-xs"
+                  className="w-full sm:w-auto rr-btn-outline px-4 py-3 text-xs text-center"
                 >
                   Ada Kendala? Ajukan Klaim
                 </button>
@@ -506,7 +506,7 @@ export default function LacakPesananPage({
           </div>
           <Link
             href={`/ulasan/${booking.id}`}
-            className="rounded-full bg-white text-[#7A5A3A] font-semibold text-xs sm:text-sm px-5 py-2.5 inline-flex items-center gap-1.5 shadow"
+            className="rounded-full bg-white text-orange-800 font-semibold text-xs sm:text-sm px-5 py-2.5 inline-flex items-center gap-1.5 shadow"
           >
             <Star className="w-4 h-4 fill-[#B86B35] text-[#EA580C]" /> Beri Ulasan Sekarang
           </Link>
@@ -524,7 +524,7 @@ export default function LacakPesananPage({
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <span className="inline-block rounded-full bg-[#EBD9C6] text-[#7A5A3A] px-2.5 py-0.5 text-[11px] font-bold">
+              <span className="inline-block rounded-full bg-orange-100 text-orange-800 px-2.5 py-0.5 text-[11px] font-bold">
                 Foto Sebelum (Before)
               </span>
               {beforePhotos.length > 0 ? (
@@ -543,7 +543,7 @@ export default function LacakPesananPage({
               )}
             </div>
             <div className="space-y-2">
-              <span className="inline-block rounded-full bg-[#DCEBDD] text-[#2F6B45] px-2.5 py-0.5 text-[11px] font-bold">
+              <span className="inline-block rounded-full bg-emerald-100 text-emerald-700 px-2.5 py-0.5 text-[11px] font-bold">
                 Foto Sesudah (After)
               </span>
               {afterPhotos.length > 0 ? (
@@ -584,7 +584,7 @@ export default function LacakPesananPage({
             <span>{formatRupiah(booking.basePrice)}</span>
           </div>
           {booking.approvedAddonsTotal > 0 && (
-            <div className="flex justify-between text-[#8A5A12] font-bold">
+            <div className="flex justify-between text-amber-800 font-bold">
               <span>Add-On Disetujui</span>
               <span>+{formatRupiah(booking.approvedAddonsTotal)}</span>
             </div>
@@ -596,12 +596,12 @@ export default function LacakPesananPage({
         </div>
 
         <div data-tour="lacak-protection" className="rr-card p-4 space-y-2 text-xs bg-gradient-to-br from-white to-[#DCEBDD]/45">
-          <h3 className="text-sm font-semibold text-[#2F6B45] flex items-center gap-1.5">
+          <h3 className="text-sm font-semibold text-emerald-700 flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4" /> Perlindungan Transaksi
           </h3>
           <div className="flex justify-between">
             <span className="text-[#475569]">Status Dana</span>
-            <strong className="text-[#2F6B45]">
+            <strong className="text-emerald-700">
               {formatEscrowStatus(booking.payment?.escrowStatus)}
             </strong>
           </div>
@@ -694,7 +694,7 @@ export default function LacakPesananPage({
             <h3 className="text-base font-semibold text-[#0F172A]">
               Bagikan Detail Kunjungan ke Keluarga
             </h3>
-            <div className="rounded-2xl bg-[#FBF8F3] border border-[rgba(15,23,42,0.09)] p-3.5 text-xs space-y-1 text-[#0F172A]">
+            <div className="rounded-2xl bg-[#F4F7FB] border border-[rgba(15,23,42,0.09)] p-3.5 text-xs space-y-1 text-[#0F172A]">
               <div><strong>Kode Order:</strong> #{booking.bookingCode}</div>
               <div><strong>Teknisi Terverifikasi:</strong> {booking.provider.workshopName} ({booking.provider.user.fullName})</div>
               <div><strong>Layanan:</strong> {booking.serviceItem.name}</div>

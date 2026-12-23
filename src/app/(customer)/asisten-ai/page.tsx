@@ -23,7 +23,7 @@ export default function AsistenAiPage() {
           </p>
           <ul className="space-y-2 text-[#0F172A]">
             <li className="flex gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#2F6B45] shrink-0 mt-0.5" />
+              <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
               <span>
                 <strong>Grounded SkillPrice:</strong> Hanya menyebut kisaran tarif wajar &amp;
                 harga resmi mitra.

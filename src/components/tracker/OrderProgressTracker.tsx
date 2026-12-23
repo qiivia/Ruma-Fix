@@ -79,7 +79,7 @@ export function OrderProgressTracker({
               <li key={st.label} className="relative flex flex-col items-center">
                 {idx > 0 && (
                   <span
-                    className={`absolute top-3.5 -left-1/2 w-full h-0.5 rounded-full -z-0 transition-colors ${
+                    className={`absolute top-3 sm:top-3.5 -left-1/2 w-full h-0.5 rounded-full -z-0 transition-colors ${
                       idx <= activeIdx ? "bg-[#0284C7]" : "bg-[#E2E8F0]"
                     }`}
                   />
@@ -87,23 +87,23 @@ export function OrderProgressTracker({
                 <button
                   type="button"
                   onClick={() => setPreviewIdx(idx === activeIdx ? null : idx)}
-                  className="relative z-10 flex flex-col items-center gap-1.5 cursor-pointer group"
+                  className="relative z-10 flex flex-col items-center gap-1 sm:gap-1.5 cursor-pointer group"
                 >
                   <span
-                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs font-semibold transition-all ${
+                    className={`w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-[10.5px] sm:text-xs font-semibold transition-all ${
                       isDone
                         ? "bg-emerald-600 text-white"
                         : isCurrent
                         ? "bg-gradient-to-br from-[#2563EB] to-[#0284C7] text-white"
                         : "bg-[#F1F5F9] text-[#64748B]"
-                    } ${isCurrent ? "ring-4 ring-sky-200" : ""} ${
+                    } ${isCurrent ? "ring-3 sm:ring-4 ring-sky-200" : ""} ${
                       isViewing && !isCurrent ? "ring-2 ring-orange-400" : ""
                     }`}
                   >
                     {isDone ? "✓" : idx + 1}
                   </span>
                   <span
-                    className={`text-[10px] sm:text-[11px] text-center leading-tight ${
+                    className={`text-[9px] sm:text-[11px] text-center leading-tight px-0.5 ${
                       isCurrent ? "font-semibold text-[#0F172A]" : "text-[#64748B]"
                     }`}
                   >
