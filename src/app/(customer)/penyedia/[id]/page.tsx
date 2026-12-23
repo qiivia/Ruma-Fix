@@ -274,7 +274,7 @@ export default function DetailPenyediaPage({
         {/* Left Column */}
         <div className="lg:col-span-7 space-y-4">
           {/* Provider Header Card */}
-          <div className="rr-card p-5 space-y-4">
+          <div data-tour="penyedia-profile" className="rr-card p-5 space-y-4">
             <div className="flex items-start gap-4">
               <div className="w-16 h-16 rounded-2xl bg-[#DCEBDD] text-[#2F6B45] font-black text-2xl flex items-center justify-center shrink-0 shadow-sm">
                 {provider.workshopName.charAt(0)}
@@ -568,7 +568,7 @@ export default function DetailPenyediaPage({
         </div>
 
         {/* Right Column: Sticky Transparent Checkout Card */}
-        <div className="lg:col-span-5 lg:sticky lg:top-20 rr-card p-5 space-y-4">
+        <div data-tour="penyedia-checkout" className="lg:col-span-5 lg:sticky lg:top-20 rr-card p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-semibold text-[#0F172A]">
               Ringkasan Pemesanan
@@ -609,7 +609,7 @@ export default function DetailPenyediaPage({
           </div>
 
           {/* Promo & Loyalty Points */}
-          <div className="space-y-2">
+          <div data-tour="penyedia-promo" className="space-y-2">
             <div className="flex gap-2">
               <div className="relative flex-1">
                 <Tag className="w-3.5 h-3.5 text-[#475569] absolute left-3 top-1/2 -translate-y-1/2" />

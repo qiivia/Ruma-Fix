@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
 import { OrderProgressTracker } from "@/components/tracker/OrderProgressTracker";
+import { triggerTourReplay } from "@/components/tour/SpotlightTour";
 import { readClientCache, writeClientCache, clearClientCache } from "@/lib/client-cache";
 import {
   formatRupiah,
@@ -139,6 +140,22 @@ export default function LacakPesananPage({
     }, 30_000);
     return () => clearInterval(timer);
   }, [load, user?.id]);
+
+  // Auto-surface the confirmation spotlight tour once when order enters INSPECTION
+  useEffect(() => {
+    if (booking?.status !== "INSPECTION") return;
+    try {
+      const seenBase = sessionStorage.getItem("rr_tour_seen_v3:lacak") === "1";
+      const seenConfirm = sessionStorage.getItem("rr_tour_seen_v3:lacak-confirm") === "1";
+      if (seenBase && !seenConfirm) {
+        sessionStorage.setItem("rr_tour_seen_v3:lacak-confirm", "1");
+        const t = setTimeout(() => triggerTourReplay(), 450);
+        return () => clearTimeout(t);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [booking?.status]);
 
   const handleSwitchToCustomer = async () => {
     const custUsername = booking?.customer?.username;
@@ -298,7 +315,7 @@ export default function LacakPesananPage({
         >
           <ArrowLeft className="w-4 h-4" /> Kembali ke Pesanan
         </Link>
-        <div className="flex items-center gap-2">
+        <div data-tour="lacak-actions-bar" className="flex items-center gap-2">
           <button
             type="button"
             onClick={load}
@@ -343,11 +360,13 @@ export default function LacakPesananPage({
       </div>
 
       {/* 6-Stage Animated Service Journey Tracker */}
-      <OrderProgressTracker stage={booking.stageIndex} />
+      <div data-tour="lacak-tracker" className="rr-card p-4 sm:p-5">
+        <OrderProgressTracker stage={booking.stageIndex} />
+      </div>
 
       {/* URGENT: Mid-Job Add-On Cost Approval Gate (PRD Section 8 #1) */}
       {pendingAddons.length > 0 && (
-        <section className="rounded-3xl bg-[#FFFBEB] border-2 border-[#D97706] p-5 space-y-3 shadow-md">
+        <section data-tour="lacak-addon-gate" className="rounded-3xl bg-[#FFFBEB] border-2 border-[#D97706] p-5 space-y-3 shadow-md">
           <div className="flex items-center gap-2 text-[#92400E]">
             <AlertTriangle className="w-5 h-5 shrink-0" />
             <h2 className="text-sm sm:text-base font-semibold">
@@ -419,7 +438,7 @@ export default function LacakPesananPage({
 
       {/* Stage 5 Inspection Gate: Confirm Completion & Release Escrow */}
       {booking.status === "INSPECTION" && (
-        <section className="rounded-3xl bg-[#DCEBDD] border-2 border-[#2F6B45] p-5 space-y-3 shadow-md">
+        <section data-tour="lacak-confirm-gate" className="rounded-3xl bg-[#DCEBDD] border-2 border-[#2F6B45] p-5 space-y-3 shadow-md">
           <div className="flex items-center gap-2 text-[#2F6B45]">
             <CheckCircle2 className="w-5 h-5" />
             <h2 className="text-base font-semibold">
@@ -496,7 +515,7 @@ export default function LacakPesananPage({
 
       {/* Mandatory Before-After Photo Gallery */}
       {(beforePhotos.length > 0 || afterPhotos.length > 0) && (
-        <section className="rr-card p-5 space-y-3">
+        <section data-tour="lacak-evidence" className="rr-card p-5 space-y-3">
           <div className="flex items-center gap-2">
             <Camera className="w-4 h-4 text-[#1D4ED8]" />
             <h2 className="text-sm font-semibold text-[#0F172A]">
@@ -576,7 +595,7 @@ export default function LacakPesananPage({
           </div>
         </div>
 
-        <div className="rr-card p-4 space-y-2 text-xs bg-gradient-to-br from-white to-[#DCEBDD]/45">
+        <div data-tour="lacak-protection" className="rr-card p-4 space-y-2 text-xs bg-gradient-to-br from-white to-[#DCEBDD]/45">
           <h3 className="text-sm font-semibold text-[#2F6B45] flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4" /> Perlindungan Transaksi
           </h3>

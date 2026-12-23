@@ -214,36 +214,44 @@ export function CustomerShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Content Column */}
       <div className="flex-1 min-w-0 flex flex-col pb-24 lg:pb-16">
-        <header className="sticky top-0 z-20 bg-white/92 border-b border-sky-900/10 px-4 lg:px-8 h-14 flex items-center shadow-[0_4px_16px_-12px_rgba(15,39,68,0.16)]">
-          <div className="max-w-5xl w-full mx-auto flex items-center gap-2.5">
+        <header className="sticky top-0 z-20 bg-white/95 border-b border-sky-900/10 px-3.5 sm:px-5 lg:px-8 h-16 flex items-center shadow-[0_4px_16px_-12px_rgba(15,39,68,0.16)]">
+          <div className="max-w-5xl w-full mx-auto flex items-center gap-2.5 sm:gap-3">
             <Link href="/beranda" className="lg:hidden shrink-0" title="RawatRumah">
               <BrandLogo variant="mark" size="sm" />
             </Link>
 
-            <form onSubmit={handleSearch} className="flex-1 min-w-0 max-w-md relative">
+            <form onSubmit={handleSearch} className="flex-1 min-w-0 relative">
               <Search
                 className="w-4 h-4 text-[#0284C7] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                strokeWidth={1.8}
+                strokeWidth={1.9}
               />
               <input
                 value={searchQ}
                 onChange={(e) => setSearchQ(e.target.value)}
-                placeholder="Cari layanan atau keluhan rumah..."
-                className="w-full h-9 bg-[#F4F7FB] border border-sky-900/12 rounded-full pl-9 pr-4 text-[13.5px] text-[#0F172A] placeholder:text-[#64748B] outline-none focus:bg-white focus:border-[#0284C7] focus:ring-2 focus:ring-sky-500/20 transition-all"
+                placeholder="Cari layanan, keluhan rumah, atau teknisi..."
+                className="w-full h-10 bg-[#F4F7FB] border border-sky-900/14 rounded-full pl-10 pr-4 sm:pr-20 text-[13.5px] text-[#0F172A] placeholder:text-[#64748B] outline-none focus:bg-white focus:border-[#0284C7] focus:ring-2 focus:ring-sky-500/20 transition-all"
               />
+              <button
+                type="submit"
+                className="hidden sm:inline-flex items-center justify-center absolute right-1.5 top-1/2 -translate-y-1/2 h-7 px-3.5 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#0284C7] hover:brightness-110 text-white text-[12px] font-semibold transition-all cursor-pointer"
+              >
+                Cari
+              </button>
             </form>
 
-            <div className="ml-auto flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <Link
                 href="/profil#alamat"
-                className="hidden md:inline-flex items-center gap-1.5 h-9 rounded-full bg-[#FFF7ED] border border-orange-200 px-3.5 text-[12.5px] font-semibold text-[#9A3412] hover:bg-orange-100 transition-colors shrink-0"
+                className="hidden md:inline-flex items-center gap-1.5 h-10 rounded-full bg-[#FFF7ED] border border-orange-200 px-3.5 text-[12.5px] font-semibold text-[#9A3412] hover:bg-orange-100 transition-colors shrink-0"
               >
                 <MapPin className="w-3.5 h-3.5 text-[#EA580C]" strokeWidth={2} />
-                {selectedAddress
-                  ? `${selectedAddress.district}, ${selectedAddress.city}`
-                  : user
-                  ? `${user.district}, ${user.city}`
-                  : "Waru, Sidoarjo"}
+                <span className="max-w-[150px] truncate">
+                  {selectedAddress
+                    ? `${selectedAddress.district}, ${selectedAddress.city}`
+                    : user
+                    ? `${user.district}, ${user.city}`
+                    : "Waru, Sidoarjo"}
+                </span>
               </Link>
 
               <button
@@ -251,9 +259,9 @@ export function CustomerShell({ children }: { children: React.ReactNode }) {
                 onClick={triggerTourReplay}
                 aria-label="Panduan halaman ini"
                 title="Putar ulang panduan"
-                className="w-9 h-9 rounded-full bg-[#EFF6FF] border border-blue-200 text-[#1D4ED8] hover:bg-blue-100 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#EFF6FF] border border-blue-200 text-[#1D4ED8] hover:bg-blue-100 flex items-center justify-center transition-colors cursor-pointer shrink-0"
               >
-                <HelpCircle className="w-4 h-4" strokeWidth={1.8} />
+                <HelpCircle className="w-4 h-4" strokeWidth={1.9} />
               </button>
 
               <Link
@@ -272,7 +280,7 @@ export function CustomerShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main className="flex-1 px-4 lg:px-8 py-7 max-w-5xl w-full mx-auto">
+        <main className="flex-1 px-3.5 sm:px-5 lg:px-8 py-5 sm:py-7 max-w-5xl w-full mx-auto">
           {children}
         </main>
       </div>

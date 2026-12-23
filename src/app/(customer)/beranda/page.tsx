@@ -145,15 +145,15 @@ export default function BerandaPage() {
   const stageIndex = activeOrder ? mapBookingStatusToStageIndex(activeOrder.status) : 3;
 
   return (
-    <div className="space-y-6">
-      {/* Lively Editorial Workspace Header */}
-      <section className="space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <span className="inline-flex items-center rounded-full bg-sky-100 text-sky-800 px-2.5 py-0.5 font-mono-num text-[11px] uppercase tracking-[0.1em] font-semibold">
+    <div className="space-y-5 sm:space-y-6">
+      {/* Mobile-First Editorial Header + Full-Width 3-Column KPI Strip */}
+      <section className="space-y-3.5 sm:space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <span className="inline-flex items-center rounded-full bg-sky-100 text-sky-800 px-2.5 py-0.5 font-mono-num text-[10.5px] sm:text-[11px] uppercase tracking-[0.1em] font-semibold">
               Ruang Hunian
             </span>
-            <h1 className="text-[28px] sm:text-[34px] font-semibold text-[#0F172A] tracking-[-0.03em] leading-tight mt-1">
+            <h1 className="text-[22px] sm:text-[32px] font-semibold text-[#0F172A] tracking-[-0.03em] leading-tight mt-1 truncate">
               {user ? (
                 <>
                   Halo,{" "}
@@ -172,30 +172,51 @@ export default function BerandaPage() {
             onClick={() =>
               openAiWithPrompt("Bantu saya memilih layanan perawatan rumah yang paling dibutuhkan hari ini.")
             }
-            className="self-start sm:self-auto h-11 px-5 rounded-full bg-gradient-to-r from-[#6D28D9] to-[#2563EB] hover:brightness-110 text-white text-[13.5px] font-semibold inline-flex items-center gap-2 transition-all shadow-sm cursor-pointer shrink-0"
+            className="h-9 sm:h-11 px-3.5 sm:px-5 rounded-full bg-gradient-to-r from-[#6D28D9] to-[#2563EB] hover:brightness-110 text-white text-[12.5px] sm:text-[13.5px] font-semibold inline-flex items-center gap-1.5 sm:gap-2 transition-all shadow-sm cursor-pointer shrink-0"
           >
-            <Sparkles className="w-4 h-4 text-amber-300" />
-            Tanya AI
+            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-300" />
+            <span>Tanya AI</span>
           </button>
         </div>
 
-        {/* Wide Color-Coded KPI Cards (Label on top, large tabular figure below) */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+        {/* Mobile Location Pill (shows cleanly on Android where desktop header hides it) */}
+        <Link
+          href="/profil#alamat"
+          className="md:hidden flex items-center justify-between gap-2 rounded-2xl bg-white/95 border border-orange-200/80 px-3.5 py-2.5 text-[12.5px] shadow-xs"
+        >
+          <span className="flex items-center gap-2 min-w-0">
+            <span className="w-2 h-2 rounded-full bg-[#EA580C] shrink-0" />
+            <span className="font-semibold text-[#0F172A] truncate">
+              {selectedAddress
+                ? `${selectedAddress.label} · ${selectedAddress.district}, ${selectedAddress.city}`
+                : user
+                ? `${user.district}, ${user.city}`
+                : "Waru, Sidoarjo"}
+            </span>
+          </span>
+          <span className="text-[11.5px] font-semibold text-[#EA580C] shrink-0">Ubah ›</span>
+        </Link>
+
+        {/* Always 3-Column Wide KPI Row (compact & sleek on Android, spacious on Desktop) */}
+        <div className="grid grid-cols-3 gap-2 sm:gap-4">
           <Link
             href="/pesanan"
-            className="rounded-[20px] bg-gradient-to-br from-white via-white to-sky-50/95 border border-sky-200/80 hover:border-sky-400 p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-xs rr-card-hover group"
+            className="rounded-2xl sm:rounded-[20px] bg-gradient-to-br from-white via-white to-sky-50/95 border border-sky-200/80 hover:border-sky-400 p-3 sm:p-5 flex flex-col justify-between gap-2 sm:gap-3 shadow-xs rr-card-hover group"
           >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[13px] font-semibold text-sky-900/80">Pesanan Aktif</span>
-              <span className="w-8 h-8 rounded-xl bg-sky-100 text-blue-700 flex items-center justify-center shrink-0">
-                <Clock className="w-4 h-4" strokeWidth={2} />
+            <div className="flex items-center justify-between gap-1.5">
+              <span className="text-[11.5px] sm:text-[13px] font-semibold text-sky-900/85 truncate">
+                <span className="sm:hidden">Aktif</span>
+                <span className="hidden sm:inline">Pesanan Aktif</span>
+              </span>
+              <span className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-sky-100 text-blue-700 flex items-center justify-center shrink-0">
+                <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={2} />
               </span>
             </div>
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="font-mono-num text-[32px] sm:text-[36px] font-bold text-blue-700 leading-none tracking-tight">
+            <div className="flex items-baseline justify-between gap-1">
+              <span className="font-mono-num text-[24px] sm:text-[36px] font-bold text-blue-700 leading-none tracking-tight">
                 {user?.stats.activeBookingsCount ?? 0}
               </span>
-              <span className="text-[11.5px] font-medium text-sky-700/80 group-hover:text-blue-700">
+              <span className="hidden sm:inline text-[11.5px] font-medium text-sky-700/80 group-hover:text-blue-700">
                 Sedang berjalan ›
               </span>
             </div>
@@ -203,19 +224,22 @@ export default function BerandaPage() {
 
           <Link
             href="/pesanan"
-            className="rounded-[20px] bg-gradient-to-br from-white via-white to-emerald-50/95 border border-emerald-200/80 hover:border-emerald-400 p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-xs rr-card-hover group"
+            className="rounded-2xl sm:rounded-[20px] bg-gradient-to-br from-white via-white to-emerald-50/95 border border-emerald-200/80 hover:border-emerald-400 p-3 sm:p-5 flex flex-col justify-between gap-2 sm:gap-3 shadow-xs rr-card-hover group"
           >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[13px] font-semibold text-emerald-900/80">Garansi Aktif</span>
-              <span className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-4 h-4" strokeWidth={2} />
+            <div className="flex items-center justify-between gap-1.5">
+              <span className="text-[11.5px] sm:text-[13px] font-semibold text-emerald-900/85 truncate">
+                <span className="sm:hidden">Garansi</span>
+                <span className="hidden sm:inline">Garansi Aktif</span>
+              </span>
+              <span className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={2} />
               </span>
             </div>
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="font-mono-num text-[32px] sm:text-[36px] font-bold text-emerald-600 leading-none tracking-tight">
+            <div className="flex items-baseline justify-between gap-1">
+              <span className="font-mono-num text-[24px] sm:text-[36px] font-bold text-emerald-600 leading-none tracking-tight">
                 {warrantyCount}
               </span>
-              <span className="text-[11.5px] font-medium text-emerald-700/80 group-hover:text-emerald-700">
+              <span className="hidden sm:inline text-[11.5px] font-medium text-emerald-700/80 group-hover:text-emerald-700">
                 Perlindungan 7 hari ›
               </span>
             </div>
@@ -223,19 +247,22 @@ export default function BerandaPage() {
 
           <Link
             href="/pesanan"
-            className="rounded-[20px] bg-gradient-to-br from-white via-white to-orange-50/95 border border-orange-200/80 hover:border-orange-400 p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-xs rr-card-hover group"
+            className="rounded-2xl sm:rounded-[20px] bg-gradient-to-br from-white via-white to-orange-50/95 border border-orange-200/80 hover:border-orange-400 p-3 sm:p-5 flex flex-col justify-between gap-2 sm:gap-3 shadow-xs rr-card-hover group"
           >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[13px] font-semibold text-orange-900/80">Total Pesanan</span>
-              <span className="w-8 h-8 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
-                <ClipboardList className="w-4 h-4" strokeWidth={2} />
+            <div className="flex items-center justify-between gap-1.5">
+              <span className="text-[11.5px] sm:text-[13px] font-semibold text-orange-900/85 truncate">
+                <span className="sm:hidden">Total</span>
+                <span className="hidden sm:inline">Total Pesanan</span>
+              </span>
+              <span className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
+                <ClipboardList className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={2} />
               </span>
             </div>
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="font-mono-num text-[32px] sm:text-[36px] font-bold text-orange-600 leading-none tracking-tight">
+            <div className="flex items-baseline justify-between gap-1">
+              <span className="font-mono-num text-[24px] sm:text-[36px] font-bold text-orange-600 leading-none tracking-tight">
                 {user?.stats.totalBookingsCount ?? 0}
               </span>
-              <span className="text-[11.5px] font-medium text-orange-700/80 group-hover:text-orange-700">
+              <span className="hidden sm:inline text-[11.5px] font-medium text-orange-700/80 group-hover:text-orange-700">
                 Semua riwayat ›
               </span>
             </div>
@@ -243,54 +270,62 @@ export default function BerandaPage() {
         </div>
       </section>
 
-      {/* Vibrant 6-Color Category Dock */}
-      <section data-tour="beranda-categories" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-        {categories.map((cat) => {
-          const style = CATEGORY_VIBRANT[cat.slug] || CATEGORY_VIBRANT.kebersihan;
-          return (
-            <Link
-              key={cat.id}
-              href={`/eksplor?kategori=${cat.slug}`}
-              className={`rounded-2xl border ${style.card} rr-card-hover px-3.5 py-3 flex items-center gap-3 group`}
-            >
-              <span
-                className={`w-9 h-9 rounded-xl ${style.icon} shadow-sm flex items-center justify-center shrink-0 transition-transform group-hover:scale-105`}
+      {/* Gojek-Style 3-Column Mobile / 6-Column Desktop Vibrant Category Dock */}
+      <section data-tour="beranda-categories" className="space-y-2.5">
+        <div className="flex items-center justify-between sm:hidden px-0.5">
+          <h2 className="text-[14px] font-semibold text-[#0F172A]">Pilih Layanan</h2>
+          <Link href="/eksplor" className="text-[12px] font-semibold text-[#1D4ED8]">
+            Semua ›
+          </Link>
+        </div>
+        <div className="grid grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-2.5">
+          {categories.map((cat) => {
+            const style = CATEGORY_VIBRANT[cat.slug] || CATEGORY_VIBRANT.kebersihan;
+            return (
+              <Link
+                key={cat.id}
+                href={`/eksplor?kategori=${cat.slug}`}
+                className={`rounded-2xl border ${style.card} rr-card-hover px-2.5 py-3 sm:px-3.5 sm:py-3 flex flex-col sm:flex-row items-center text-center sm:text-left gap-2 sm:gap-3 group`}
               >
-                <CategoryIcon slug={cat.slug} className="w-[17px] h-[17px]" />
-              </span>
-              <div className="min-w-0">
-                <div className="text-[13px] font-semibold text-[#0F172A] truncate leading-snug">
-                  {cat.name}
+                <span
+                  className={`w-10 h-10 sm:w-9 sm:h-9 rounded-2xl sm:rounded-xl ${style.icon} shadow-sm flex items-center justify-center shrink-0 transition-transform group-hover:scale-105`}
+                >
+                  <CategoryIcon slug={cat.slug} className="w-[18px] h-[18px]" />
+                </span>
+                <div className="min-w-0 w-full">
+                  <div className="text-[12px] sm:text-[13px] font-semibold text-[#0F172A] truncate leading-snug">
+                    {cat.name}
+                  </div>
+                  <div className={`text-[10.5px] sm:text-[11px] font-medium tabular-nums ${style.count}`}>
+                    {cat.servicesCount} layanan
+                  </div>
                 </div>
-                <div className={`text-[11px] font-medium tabular-nums ${style.count}`}>
-                  {cat.servicesCount} layanan
-                </div>
-              </div>
-            </Link>
-          );
-        })}
+              </Link>
+            );
+          })}
+        </div>
       </section>
 
-      {/* Main Vibrant Bento Row: 3D Interactive Studio + High-Contrast Active Order */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      {/* Main Vibrant Bento Row: Active Order prioritized cleanly on Android + 3D Interactive Studio */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
         <div
           data-tour="beranda-diorama"
-          className="lg:col-span-8 rr-card p-4 sm:p-5 flex flex-col gap-3.5"
+          className="order-2 lg:order-1 lg:col-span-8 rr-card p-3.5 sm:p-5 flex flex-col gap-3"
         >
           <div className="flex items-center justify-between gap-2">
-            <div>
-              <h2 className="text-[15.5px] font-semibold text-[#0F172A]">
+            <div className="min-w-0">
+              <h2 className="text-[14.5px] sm:text-[15.5px] font-semibold text-[#0F172A] truncate">
                 {selectedAddress
                   ? `${selectedAddress.label} · ${greetingName}`
                   : "Denah Hunian Interaktif 3D"}
               </h2>
-              <p className="text-[12.5px] text-[#64748B]">
+              <p className="text-[12px] sm:text-[12.5px] text-[#64748B]">
                 Ketuk bagian rumah untuk mencari teknisi terdekat
               </p>
             </div>
             <Link
               href="/profil#home-health"
-              className="rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 text-[12px] font-semibold text-sky-800 transition-colors shrink-0"
+              className="rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 text-[11.5px] sm:text-[12px] font-semibold text-sky-800 transition-colors shrink-0"
             >
               Buku Servis ›
             </Link>
@@ -299,7 +334,7 @@ export default function BerandaPage() {
           <HouseDiorama3D
             userName={greetingName}
             userGender={user?.gender || "FEMALE"}
-            heightClass="h-[270px] sm:h-[355px]"
+            heightClass="h-[235px] sm:h-[355px]"
             dueLabel={
               urgentAsset && urgentAsset.status !== "HEALTHY"
                 ? `${urgentAsset.name} · perlu servis`
@@ -308,7 +343,7 @@ export default function BerandaPage() {
             onSelectCategory={(slug) => router.push(`/eksplor?kategori=${slug}`)}
           />
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex gap-1.5 overflow-x-auto pb-0.5">
             {(assets.length > 0
               ? assets
               : [
@@ -320,7 +355,7 @@ export default function BerandaPage() {
               <Link
                 key={a.id}
                 href={`/eksplor?kategori=${a.categorySlug}`}
-                className={`rounded-full px-3 py-1 text-[12px] font-semibold border transition-colors ${
+                className={`shrink-0 rounded-full px-3 py-1 text-[11.5px] sm:text-[12px] font-semibold border transition-colors ${
                   a.status === "OVERDUE"
                     ? "bg-orange-100 border-orange-300 text-orange-800"
                     : a.status === "DUE_SOON"
@@ -334,8 +369,8 @@ export default function BerandaPage() {
           </div>
         </div>
 
-        {/* High-Contrast Ocean-Teal Active Order + Coral Promo */}
-        <div className="lg:col-span-4 flex flex-col gap-4">
+        {/* High-Contrast Ocean-Teal Active Order + Coral Promo (Shown right below categories on Android!) */}
+        <div className="order-1 lg:order-2 lg:col-span-4 flex flex-col gap-3.5 sm:gap-4">
           <div className="rr-hero-slate p-5 flex-1 flex flex-col justify-between gap-4">
             {activeOrder ? (
               <>

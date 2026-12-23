@@ -12,7 +12,7 @@ interface RectBox {
   height: number;
 }
 
-const STORAGE_PREFIX = "rr_tour_seen_v2:";
+const STORAGE_PREFIX = "rr_tour_seen_v3:";
 
 export function triggerTourReplay(): void {
   if (typeof window !== "undefined") {
@@ -90,12 +90,12 @@ export function SpotlightTour() {
       if (!config) {
         setActiveKey(null);
         openRef.current = false;
-        return;
+        return true;
       }
       if (!force) {
         try {
           if (sessionStorage.getItem(`${STORAGE_PREFIX}${config.key}`) === "1") {
-            return;
+            return true;
           }
         } catch {
           // ignore storage errors
@@ -105,7 +105,7 @@ export function SpotlightTour() {
       const validSteps = config.steps.filter((s) =>
         Boolean(document.querySelector(`[data-tour="${s.target}"]`))
       );
-      if (validSteps.length === 0) return;
+      if (validSteps.length === 0) return false;
 
       setActiveKey(config.key);
       setSteps(validSteps);
@@ -120,10 +120,11 @@ export function SpotlightTour() {
         if (rect.top < 72 || rect.bottom > window.innerHeight - 72) {
           firstEl.scrollIntoView({ behavior: "smooth", block: "center" });
           setTimeout(() => measureCurrentTarget(validSteps, 0), 340);
-          return;
+          return true;
         }
       }
       measureCurrentTarget(validSteps, 0);
+      return true;
     },
     [pathname, measureCurrentTarget]
   );
@@ -131,10 +132,21 @@ export function SpotlightTour() {
   useEffect(() => {
     setActiveKey(null);
     openRef.current = false;
-    const timer = setTimeout(() => {
-      startTourForCurrentRoute(false);
-    }, 600);
-    return () => clearTimeout(timer);
+    let attempts = 0;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+
+    const tryStart = () => {
+      const started = startTourForCurrentRoute(false);
+      if (!started && attempts < 7) {
+        attempts += 1;
+        timer = setTimeout(tryStart, 450);
+      }
+    };
+
+    timer = setTimeout(tryStart, 520);
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
   }, [pathname, startTourForCurrentRoute]);
 
   useEffect(() => {

@@ -159,7 +159,7 @@ export default function PembayaranPage({
     <div className="max-w-xl mx-auto space-y-4">
       {isPaid ? (
         /* Pembayaran Lunas (Unified Desktop & Mobile) */
-        <div className="rr-card p-6 sm:p-8 text-center space-y-5">
+        <div data-tour="pembayaran-paid" className="rr-card p-6 sm:p-8 text-center space-y-5">
           <div className="w-24 h-24 rounded-full mx-auto bg-[#DCEBDD] text-[#2F6B45] flex items-center justify-center shadow-lg">
             <CheckCircle2 className="w-12 h-12" />
           </div>
@@ -233,7 +233,7 @@ export default function PembayaranPage({
           </div>
 
           {/* Payment Instruction Box */}
-          <div className="rounded-2xl bg-[#FBF8F3] border border-[rgba(15,23,42,0.09)] p-4 space-y-3">
+          <div data-tour="pembayaran-instruction" className="rounded-2xl bg-[#FBF8F3] border border-[rgba(15,23,42,0.09)] p-4 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-bold text-[#0F172A]">
                 Metode:{" "}
@@ -320,6 +320,7 @@ export default function PembayaranPage({
 
           <button
             type="button"
+            data-tour="pembayaran-confirm"
             disabled={paying}
             onClick={handleConfirmPaid}
             className="rr-btn-primary w-full py-3.5 text-sm inline-flex items-center justify-center gap-2"
@@ -329,7 +330,7 @@ export default function PembayaranPage({
           </button>
 
           {/* Switch payment method including COD */}
-          <div className="pt-2 border-t border-[#F1F5F9] space-y-2">
+          <div data-tour="pembayaran-methods" className="pt-2 border-t border-[#F1F5F9] space-y-2">
             <div className="text-[11px] font-bold text-[#475569]">Ganti metode bayar:</div>
             <div className="grid grid-cols-4 gap-1.5 text-[11px]">
               {(

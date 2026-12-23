@@ -250,6 +250,7 @@ function EksplorContent() {
           </div>
           <button
             type="button"
+            data-tour="eksplor-intake-btn"
             onClick={() => setShowQuickIntake((s) => !s)}
             className="rr-btn-outline h-9 px-3.5 text-[12.5px] inline-flex items-center gap-1.5"
           >
@@ -352,7 +353,7 @@ function EksplorContent() {
 
       {/* Sub-Services Grid inside Active Category */}
       {activeCategory && (
-        <section className="space-y-2.5">
+        <section data-tour="eksplor-subservices" className="space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-semibold text-[#0F172A]">
               Pilih sub-layanan {activeCategory.name}
@@ -420,7 +421,7 @@ function EksplorContent() {
       )}
 
       {/* Smart Matching Controls Bar */}
-      <section className="rr-card p-3.5 flex flex-wrap items-center justify-between gap-3">
+      <section data-tour="eksplor-controls" className="rr-card p-3.5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold text-[#0F172A]">
             {showAll

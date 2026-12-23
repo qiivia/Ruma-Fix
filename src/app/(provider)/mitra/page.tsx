@@ -196,86 +196,122 @@ export default function MitraDashboardPage() {
         </div>
       )}
 
-      {/* Hero Status & UMKM Empowerment Card */}
+      {/* Hero Status & UMKM Empowerment Card (Mobile-First Responsive) */}
       <section className="rr-hero-slate p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-bold text-[#F5E6C8]">
+        <div className="space-y-1.5 min-w-0">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300">
               <ShieldCheck className="w-3.5 h-3.5" />
               {data.provider.kycStatus === "VERIFIED" ? "Mitra Terverifikasi" : "Menunggu Verifikasi"}
             </span>
             {data.provider.commissionWaiverRemaining > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#DCEBDD] text-[#2F6B45] px-3 py-0.5 text-[11px] font-semibold">
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/25 px-2.5 py-0.5 text-[11px] font-semibold">
                 <Award className="w-3.5 h-3.5" />
-                Bebas Komisi 0% (sisa {data.provider.commissionWaiverRemaining} pesanan) · Prioritas
-                Mitra Baru
+                Bebas Komisi 0% (sisa {data.provider.commissionWaiverRemaining})
               </span>
             )}
           </div>
-          <h2 className="text-2xl font-black">{data.provider.workshopName}</h2>
-          <p className="text-xs sm:text-sm text-white/85">
+          <h2 className="text-[22px] sm:text-2xl font-semibold tracking-tight leading-snug">
+            {data.provider.workshopName}
+          </h2>
+          <p className="text-xs sm:text-sm text-sky-100/85">
             Area {data.provider.district} · {data.summary.activeServicesCount} layanan aktif dengan
             acuan SkillPrice
           </p>
         </div>
 
-        <div className="flex gap-2.5 shrink-0">
-          <Link href="/mitra/orderan" className="rr-btn-primary px-4 py-2.5 text-xs">
-            Kelola Orderan ({data.summary.incomingCount + data.summary.activeCount})
+        <div className="grid grid-cols-2 sm:flex gap-2.5 w-full md:w-auto shrink-0">
+          <Link
+            href="/mitra/orderan"
+            className="rr-btn-warm px-4 py-2.5 text-xs text-center inline-flex items-center justify-center"
+          >
+            Orderan ({data.summary.incomingCount + data.summary.activeCount})
           </Link>
           <Link
             href="/mitra/bengkel"
-            className="rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 px-4 py-2.5 text-xs font-bold text-white"
+            className="rounded-full bg-white/14 hover:bg-white/22 border border-white/25 px-4 py-2.5 text-xs font-semibold text-white text-center inline-flex items-center justify-center transition-colors"
           >
             Atur SkillPrice
           </Link>
         </div>
       </section>
 
-      {/* 4 KPI Cards */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="rr-card p-4 space-y-1">
-          <div className="text-xs font-bold text-[#475569] flex items-center gap-1.5">
-            <Wallet className="w-4 h-4 text-[#2F6B45]" /> Saldo Siap Tarik
+      {/* Mobile-Optimized Vibrant 4 KPI Cards (Label on top, bold figure below) */}
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+        <div className="rounded-2xl bg-gradient-to-br from-white to-emerald-50/90 border border-emerald-200/80 p-3.5 sm:p-4 flex flex-col justify-between gap-2 shadow-xs">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="text-[11.5px] sm:text-xs font-semibold text-emerald-900/80 truncate">
+              Saldo Siap Tarik
+            </span>
+            <span className="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <Wallet className="w-3.5 h-3.5" />
+            </span>
           </div>
-          <div className="text-xl font-black text-[#2F6B45]">
-            {formatRupiah(data.summary.availableBalance)}
-          </div>
-          <div className="text-[11px] text-[#475569]">
-            Escrow tertahan: {formatRupiah(data.summary.escrowBalance)}
-          </div>
-        </div>
-
-        <div className="rr-card p-4 space-y-1">
-          <div className="text-xs font-bold text-[#475569] flex items-center gap-1.5">
-            <Clock className="w-4 h-4 text-[#8A5A12]" /> Permintaan Baru
-          </div>
-          <div className="text-xl font-black text-[#0F172A]">{data.summary.incomingCount}</div>
-          <div className="text-[11px] text-[#475569]">
-            Berjalan hari ini: {data.summary.activeCount}
+          <div>
+            <div className="font-mono-num text-[16px] sm:text-xl font-bold text-emerald-700 truncate">
+              {formatRupiah(data.summary.availableBalance)}
+            </div>
+            <div className="text-[10.5px] sm:text-[11px] text-slate-500 truncate mt-0.5">
+              Escrow: {formatRupiah(data.summary.escrowBalance)}
+            </div>
           </div>
         </div>
 
-        <div className="rr-card p-4 space-y-1">
-          <div className="text-xs font-bold text-[#475569] flex items-center gap-1.5">
-            <Star className="w-4 h-4 fill-[#B86B35] text-[#EA580C]" /> Rating Bengkel
+        <div className="rounded-2xl bg-gradient-to-br from-white to-orange-50/90 border border-orange-200/80 p-3.5 sm:p-4 flex flex-col justify-between gap-2 shadow-xs">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="text-[11.5px] sm:text-xs font-semibold text-orange-900/80 truncate">
+              Permintaan Baru
+            </span>
+            <span className="w-7 h-7 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
+              <Clock className="w-3.5 h-3.5" />
+            </span>
           </div>
-          <div className="text-xl font-black text-[#0F172A]">
-            ★ {data.summary.avgRating.toFixed(1)}
-          </div>
-          <div className="text-[11px] text-[#475569]">
-            {data.summary.reviewCount} ulasan · {data.summary.completedJobsCount} selesai
+          <div>
+            <div className="font-mono-num text-[24px] sm:text-2xl font-bold text-orange-600 leading-none">
+              {data.summary.incomingCount}
+            </div>
+            <div className="text-[10.5px] sm:text-[11px] text-slate-500 mt-1">
+              Berjalan hari ini: {data.summary.activeCount}
+            </div>
           </div>
         </div>
 
-        <div className="rr-card p-4 space-y-1">
-          <div className="text-xs font-bold text-[#475569]">Pendapatan 30 Hari</div>
-          <div className="text-xl font-black text-[#1D4ED8]">
-            {formatRupiah(data.summary.monthlyNetIncome)}
+        <div className="rounded-2xl bg-gradient-to-br from-white to-amber-50/90 border border-amber-200/80 p-3.5 sm:p-4 flex flex-col justify-between gap-2 shadow-xs">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="text-[11.5px] sm:text-xs font-semibold text-amber-900/80 truncate">
+              Rating Bengkel
+            </span>
+            <span className="w-7 h-7 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+              <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+            </span>
           </div>
-          <Link href="/mitra/keuangan" className="text-[11px] font-bold text-[#1D4ED8] underline">
-            Unduh rekap CSV ›
-          </Link>
+          <div>
+            <div className="font-mono-num text-[24px] sm:text-2xl font-bold text-amber-600 leading-none">
+              {data.summary.avgRating.toFixed(1)}
+            </div>
+            <div className="text-[10.5px] sm:text-[11px] text-slate-500 truncate mt-1">
+              {data.summary.reviewCount} ulasan · {data.summary.completedJobsCount} selesai
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-2xl bg-gradient-to-br from-white to-sky-50/90 border border-sky-200/80 p-3.5 sm:p-4 flex flex-col justify-between gap-2 shadow-xs">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="text-[11.5px] sm:text-xs font-semibold text-sky-900/80 truncate">
+              Omzet 30 Hari
+            </span>
+            <span className="w-7 h-7 rounded-lg bg-sky-100 text-blue-700 flex items-center justify-center shrink-0">
+              <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+          </div>
+          <div>
+            <div className="font-mono-num text-[16px] sm:text-xl font-bold text-blue-700 truncate">
+              {formatRupiah(data.summary.monthlyNetIncome)}
+            </div>
+            <Link href="/mitra/keuangan" className="text-[10.5px] sm:text-[11px] font-semibold text-blue-700 hover:underline block mt-0.5">
+              Unduh rekap CSV ›
+            </Link>
+          </div>
         </div>
       </section>
 
