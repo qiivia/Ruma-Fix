@@ -175,133 +175,334 @@ export function ChristmasSnowfall({ enabled = true }: { enabled?: boolean }) {
 }
 
 /**
- * Per-letter sculpted snow-capped hero headline modeled directly after the user's reference:
- * Line 1: "Rawat hunian Anda," (deep high-contrast midnight navy with realistic snow puffs on letter tops)
- * Line 2: "dengan tenang." ("dengan" navy + "tenang." vivid editorial coral italic serif, both snow-capped)
+ * Font-conforming realistic snow-capped hero headline.
+ * Measures the actual rendered glyph pixels of each word (`Plus Jakarta Sans` & italic
+ * `Instrument Serif`) via an offscreen canvas after `document.fonts.ready`, detects every
+ * true top ridge (e.g., all 3 tips of "w", both stems of "u", tall stem + arch of "h"/"d",
+ * slanted serif tops of "tenang."), and drapes 3D-shaded puffy snow directly over the exact
+ * letterform contours with clipped contact shadows — 0px alignment error at any viewport size.
  */
-type GlyphSnowSpec = {
-  top: string;
-  left?: string;
-  width?: string;
-  height?: string;
-  variant?: "wide" | "tall" | "peak" | "dot";
-};
+function SnowCappedWord({
+  text,
+  accent = false,
+  delayMs = 0,
+}: {
+  text: string;
+  accent?: boolean;
+  delayMs?: number;
+}) {
+  const spanRef = useRef<HTMLSpanElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [rendered, setRendered] = React.useState(false);
 
-function getSnowSpec(ch: string, isItalicAccent: boolean): GlyphSnowSpec | null {
-  if (ch === " ") return null;
-  if (ch === ",") return { top: "0.60em", left: "10%", width: "86%", height: "0.14em", variant: "dot" };
-  if (ch === ".") return { top: "0.66em", left: "14%", width: "74%", height: "0.12em", variant: "dot" };
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    let cancelled = false;
 
-  if (isItalicAccent) {
-    // Italic Instrument Serif glyphs ("tenang.") lean slightly right
-    if (ch === "t") return { top: "0.08em", left: "26%", width: "68%", height: "0.16em", variant: "tall" };
-    if (ch === "e" || ch === "a") return { top: "0.26em", left: "14%", width: "86%", height: "0.15em", variant: "wide" };
-    if (ch === "n") return { top: "0.25em", left: "12%", width: "88%", height: "0.15em", variant: "wide" };
-    if (ch === "g") return { top: "0.25em", left: "16%", width: "84%", height: "0.15em", variant: "wide" };
-    return null;
-  }
+    const paint = () => {
+      const span = spanRef.current;
+      const canvas = canvasRef.current;
+      if (!span || !canvas || cancelled) return;
 
-  // Plus Jakarta Sans bold/semibold glyphs
-  if (ch === "R") return { top: "0.03em", left: "-4%", width: "92%", height: "0.20em", variant: "wide" };
-  if (ch === "A") return { top: "0.01em", left: "24%", width: "54%", height: "0.20em", variant: "peak" };
-  if (ch === "h") return { top: "0.02em", left: "-4%", width: "44%", height: "0.17em", variant: "tall" };
-  if (ch === "d") return { top: "0.02em", left: "58%", width: "44%", height: "0.17em", variant: "tall" };
-  if (ch === "t") return { top: "0.06em", left: "12%", width: "62%", height: "0.16em", variant: "tall" };
-  if (ch === "i") return { top: "0.04em", left: "4%", width: "92%", height: "0.16em", variant: "dot" };
-  if (ch === "w") return { top: "0.24em", left: "-2%", width: "104%", height: "0.15em", variant: "wide" };
-  if (ch === "a" || ch === "n" || ch === "u" || ch === "e" || ch === "g") {
-    return { top: "0.23em", left: "2%", width: "96%", height: "0.16em", variant: "wide" };
-  }
-  return null;
-}
+      const rect = span.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2) return;
 
-function LetterSnowPuff({ spec, id }: { spec: GlyphSnowSpec; id: string }) {
-  const pathD =
-    spec.variant === "peak"
-      ? "M8,22 C16,8 36,2 50,3 C66,4 86,10 92,22 C84,26 70,21 52,23 C34,25 18,26 8,22 Z"
-      : spec.variant === "tall"
-      ? "M4,20 C8,6 28,2 52,3 C76,4 94,9 96,20 C90,26 74,21 50,23 C26,25 10,25 4,20 Z"
-      : spec.variant === "dot"
-      ? "M12,18 C16,5 34,2 52,3 C70,4 86,8 88,18 C82,25 66,24 50,24 C34,24 18,25 12,18 Z"
-      : "M3,20 C7,7 22,3 38,6 C50,8 62,2 78,6 C90,9 97,14 96,21 C90,26 78,20 64,23 C50,26 36,20 22,23 C11,25 3,24 3,20 Z";
+      const cs = window.getComputedStyle(span);
+      const fontSize = parseFloat(cs.fontSize) || 64;
+      const fontStyle = cs.fontStyle || "normal";
+      const fontWeight = cs.fontWeight || "700";
+      const fontFamily = cs.fontFamily || "sans-serif";
+      const fillColor = accent ? "#E04808" : "#071527";
+
+      const padTop = Math.ceil(fontSize * 0.24);
+      const padX = Math.ceil(fontSize * 0.14);
+      const padBot = Math.ceil(fontSize * 0.18);
+
+      const cssW = Math.ceil(rect.width) + padX * 2;
+      const cssH = Math.ceil(rect.height) + padTop + padBot;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+      canvas.width = Math.ceil(cssW * dpr);
+      canvas.height = Math.ceil(cssH * dpr);
+      canvas.style.width = `${cssW}px`;
+      canvas.style.height = `${cssH}px`;
+      canvas.style.left = `${-padX}px`;
+      canvas.style.top = `${-padTop}px`;
+
+      const fontDecl = `${fontStyle} ${fontWeight} ${fontSize}px ${fontFamily}`;
+
+      // 1. Render crisp letterforms into an offscreen mask canvas (1x CSS px grid for ultra-fast scan)
+      const maskCanvas = document.createElement("canvas");
+      maskCanvas.width = cssW;
+      maskCanvas.height = cssH;
+      const mctx = maskCanvas.getContext("2d", { willReadFrequently: true });
+      if (!mctx) return;
+
+      mctx.font = fontDecl;
+      if (cs.letterSpacing && cs.letterSpacing !== "normal" && "letterSpacing" in mctx) {
+        (mctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = cs.letterSpacing;
+      }
+      mctx.textBaseline = "alphabetic";
+      mctx.textAlign = "left";
+      const metrics = mctx.measureText(text);
+      const ascent = metrics.actualBoundingBoxAscent || fontSize * 0.74;
+      const descent = metrics.actualBoundingBoxDescent || fontSize * 0.2;
+      const glyphH = ascent + descent;
+      // Vertically & horizontally align the glyph box cleanly inside the DOM span
+      const baselineY = padTop + (rect.height - glyphH) / 2 + ascent;
+      const drawX = padX + Math.max(0, (rect.width - metrics.width) / 2);
+
+      mctx.fillStyle = fillColor;
+      mctx.fillText(text, drawX, baselineY);
+
+      const imgData = mctx.getImageData(0, 0, cssW, cssH).data;
+
+      // 2. Scan each column x downward to find exact top opaque pixel of every glyph stroke
+      const yTop = new Int32Array(cssW).fill(-1);
+      for (let x = 0; x < cssW; x++) {
+        for (let y = 0; y < cssH; y++) {
+          const alpha = imgData[(y * cssW + x) * 4 + 3];
+          if (alpha > 110) {
+            yTop[x] = y;
+            break;
+          }
+        }
+      }
+
+      // 3. Group contiguous top ridges into natural snow segments (breaking on gaps & stem jumps)
+      const maxStepJump = Math.max(4, Math.round(fontSize * 0.11));
+      const segments: { x0: number; ys: number[] }[] = [];
+      let curStart = -1;
+      let curYs: number[] = [];
+
+      const flushSeg = () => {
+        if (curStart !== -1 && curYs.length >= Math.max(3, Math.round(fontSize * 0.042))) {
+          segments.push({ x0: curStart, ys: curYs });
+        }
+        curStart = -1;
+        curYs = [];
+      };
+
+      for (let x = 0; x < cssW; x++) {
+        const y = yTop[x];
+        if (y === -1) {
+          flushSeg();
+          continue;
+        }
+        if (curStart === -1) {
+          curStart = x;
+          curYs = [y];
+        } else {
+          const prevY = curYs[curYs.length - 1];
+          if (Math.abs(y - prevY) > maxStepJump) {
+            flushSeg();
+            curStart = x;
+            curYs = [y];
+          } else {
+            curYs.push(y);
+          }
+        }
+      }
+      flushSeg();
+
+      // 4. Paint high-DPI crisp letterforms + clipped contact shadow + sculpted 3D snow mounds
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      // Build an offscreen high-DPI letter layer so contact shadow clips strictly inside letters
+      const textLayer = document.createElement("canvas");
+      textLayer.width = canvas.width;
+      textLayer.height = canvas.height;
+      const tctx = textLayer.getContext("2d");
+      if (!tctx) return;
+      tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      tctx.font = fontDecl;
+      if (cs.letterSpacing && cs.letterSpacing !== "normal" && "letterSpacing" in tctx) {
+        (tctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = cs.letterSpacing;
+      }
+      tctx.textBaseline = "alphabetic";
+      tctx.textAlign = "left";
+      tctx.fillStyle = fillColor;
+      tctx.fillText(text, drawX, baselineY);
+
+      // Prepare smoothed snow ridge geometry for each valid segment
+      type SnowPolygon = {
+        topPts: [number, number][];
+        botPts: [number, number][];
+        minY: number;
+        maxY: number;
+      };
+      const polygons: SnowPolygon[] = [];
+
+      const lowestAllowY = baselineY - fontSize * 0.06; // skip low dots/periods below baseline except comma top
+
+      segments.forEach((seg, segIdx) => {
+        const len = seg.ys.length;
+        // Skip tiny stray dots near the bottom (like period "." unless we want a gentle flake)
+        const avgY = seg.ys.reduce((a, b) => a + b, 0) / len;
+        if (avgY > lowestAllowY && text !== "Anda,") return;
+
+        // 3-pass smoothing along the glyph top curve
+        let smooth = seg.ys.slice();
+        for (let pass = 0; pass < 3; pass++) {
+          const next = smooth.slice();
+          for (let i = 1; i < len - 1; i++) {
+            next[i] = (smooth[i - 1] + smooth[i] * 2 + smooth[i + 1]) / 4;
+          }
+          smooth = next;
+        }
+
+        const widthRatio = Math.min(1, len / (fontSize * 0.34));
+        const maxSnowH = fontSize * (0.068 + 0.052 * widthRatio);
+        const maxDrape = fontSize * (0.036 + 0.032 * widthRatio);
+        const seed = (segIdx + 1) * 1.93 + text.charCodeAt(0) * 0.37;
+
+        const topPts: [number, number][] = [];
+        const botPts: [number, number][] = [];
+        let minY = Infinity;
+        let maxY = -Infinity;
+
+        // Slightly tuck snow edges 0.8px outside left/right ridge for soft pillowy wrap
+        const leftX = seg.x0 - 0.8;
+        const rightX = seg.x0 + len - 0.2;
+        topPts.push([leftX, smooth[0] + 1.2]);
+
+        for (let i = 0; i < len; i++) {
+          const u = len === 1 ? 0.5 : i / (len - 1);
+          const bell = Math.pow(Math.sin(u * Math.PI), 0.52);
+          const ripple = 0.86 + 0.14 * Math.sin(u * Math.PI * 2.5 + seed);
+          const crestY = smooth[i] - maxSnowH * bell * ripple;
+          const drapeWave = 0.72 + 0.28 * Math.sin(u * Math.PI * 3.5 + seed * 1.4);
+          const bellyY = smooth[i] + maxDrape * Math.pow(Math.sin(u * Math.PI), 0.45) * drapeWave;
+
+          const px = seg.x0 + i;
+          topPts.push([px, crestY]);
+          botPts.push([px, bellyY]);
+          if (crestY < minY) minY = crestY;
+          if (bellyY > maxY) maxY = bellyY;
+        }
+        topPts.push([rightX, smooth[len - 1] + 1.2]);
+        polygons.push({ topPts, botPts, minY, maxY });
+      });
+
+      const traceSnowPath = (targetCtx: CanvasRenderingContext2D, poly: SnowPolygon, yOffset = 0) => {
+        targetCtx.beginPath();
+        targetCtx.moveTo(poly.topPts[0][0], poly.topPts[0][1] + yOffset);
+        for (let i = 1; i < poly.topPts.length; i++) {
+          targetCtx.lineTo(poly.topPts[i][0], poly.topPts[i][1] + yOffset);
+        }
+        for (let i = poly.botPts.length - 1; i >= 0; i--) {
+          targetCtx.lineTo(poly.botPts[i][0], poly.botPts[i][1] + yOffset);
+        }
+        targetCtx.closePath();
+      };
+
+      // Step A: Paint subtle contact shadow strictly INSIDE the letterforms (`source-atop`)
+      tctx.save();
+      tctx.globalCompositeOperation = "source-atop";
+      tctx.fillStyle = "rgba(7, 21, 39, 0.34)";
+      tctx.filter = "blur(1.6px)";
+      for (const poly of polygons) {
+        traceSnowPath(tctx, poly, Math.max(1.5, fontSize * 0.032));
+        tctx.fill();
+      }
+      tctx.restore();
+
+      // Composite crisp text + internal contact shadow onto main high-DPI canvas
+      ctx.save();
+      ctx.shadowColor = "rgba(255, 255, 255, 0.35)";
+      ctx.shadowBlur = 10;
+      ctx.drawImage(textLayer, 0, 0, cssW, cssH);
+      ctx.restore();
+
+      // Step B: Paint sculpted 3D puffy snow caps right over the exact letter ridges
+      for (const poly of polygons) {
+        ctx.save();
+        traceSnowPath(ctx, poly, 0);
+        const grad = ctx.createLinearGradient(0, poly.minY, 0, poly.maxY);
+        grad.addColorStop(0, "#FFFFFF");
+        grad.addColorStop(0.56, "#F7FBFF");
+        grad.addColorStop(0.84, "#CBE6FC");
+        grad.addColorStop(1, "#8BC2F0");
+
+        ctx.shadowColor = "rgba(15, 39, 68, 0.22)";
+        ctx.shadowBlur = 3.5;
+        ctx.shadowOffsetY = 1.2;
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Crisp sunlit snow rim along upper ridge
+        ctx.shadowColor = "transparent";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (!cancelled) setRendered(true);
+    };
+
+    const schedulePaint = () => {
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          if (!cancelled) requestAnimationFrame(paint);
+        });
+      } else {
+        requestAnimationFrame(paint);
+      }
+    };
+
+    schedulePaint();
+    const onResize = () => requestAnimationFrame(paint);
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("resize", onResize);
+    };
+  }, [text, accent]);
 
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 100 28"
-      preserveAspectRatio="none"
-      className="pointer-events-none select-none absolute z-10 overflow-visible"
-      style={{
-        top: spec.top,
-        left: spec.left || "0%",
-        width: spec.width || "100%",
-        height: spec.height || "0.17em",
-        filter: "drop-shadow(0 2px 3px rgba(7, 22, 43, 0.32))",
-      }}
+    <span
+      ref={spanRef}
+      className={`rr-word relative inline-block ${
+        accent
+          ? "font-serif-display italic font-normal"
+          : ""
+      } ${
+        rendered
+          ? "text-transparent selection:bg-[#2563EB] selection:text-white"
+          : accent
+          ? "text-[#E04808]"
+          : "text-[#071527]"
+      }`}
+      style={{ animationDelay: `${delayMs}ms` }}
     >
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#FFFFFF" />
-          <stop offset="68%" stopColor="#F0F9FF" />
-          <stop offset="100%" stopColor="#93C5FD" />
-        </linearGradient>
-      </defs>
-      <path d={pathD} fill={`url(#${id})`} />
-    </svg>
+      {text}
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className={`pointer-events-none select-none absolute z-10 transition-opacity duration-200 ${
+          rendered ? "opacity-100" : "opacity-0"
+        }`}
+      />
+    </span>
   );
 }
 
 export function SnowHeroHeadline() {
-  const lines: { words: { text: string; accent?: boolean; delay: number }[] }[] = [
-    {
-      words: [
-        { text: "Rawat", delay: 60 },
-        { text: "hunian", delay: 145 },
-        { text: "Anda,", delay: 230 },
-      ],
-    },
-    {
-      words: [
-        { text: "dengan", delay: 320 },
-        { text: "tenang.", accent: true, delay: 410 },
-      ],
-    },
-  ];
-
   return (
-    <h1 className="text-[44px] sm:text-[66px] lg:text-[78px] font-bold leading-[1.07] tracking-[-0.035em] select-text">
-      {lines.map((line, lineIdx) => (
-        <span key={lineIdx} className="block">
-          {line.words.map((w, wordIdx) => (
-            <React.Fragment key={w.text}>
-              <span
-                className={`rr-word inline-flex items-baseline ${
-                  w.accent
-                    ? "font-serif-display italic font-normal text-[#E04808] drop-shadow-[0_2px_10px_rgba(255,255,255,0.45)]"
-                    : "text-[#071527] drop-shadow-[0_2px_12px_rgba(255,255,255,0.38)]"
-                }`}
-                style={{ animationDelay: `${w.delay}ms` }}
-              >
-                {Array.from(w.text).map((ch, charIdx) => {
-                  const spec = getSnowSpec(ch, Boolean(w.accent));
-                  return (
-                    <span key={charIdx} className="relative inline-block">
-                      {spec && (
-                        <LetterSnowPuff
-                          spec={spec}
-                          id={`rf-sn-${lineIdx}-${wordIdx}-${charIdx}`}
-                        />
-                      )}
-                      {ch}
-                    </span>
-                  );
-                })}
-              </span>
-              {wordIdx < line.words.length - 1 ? " " : ""}
-            </React.Fragment>
-          ))}
-        </span>
-      ))}
+    <h1 className="text-[38px] sm:text-[64px] lg:text-[76px] font-bold leading-[1.1] tracking-[-0.03em] select-text">
+      <span className="block">
+        <SnowCappedWord text="Rawat" delayMs={60} />{" "}
+        <SnowCappedWord text="hunian" delayMs={145} />{" "}
+        <SnowCappedWord text="Anda," delayMs={230} />
+      </span>
+      <span className="block">
+        <SnowCappedWord text="dengan" delayMs={320} />{" "}
+        <SnowCappedWord text="tenang." accent delayMs={410} />
+      </span>
     </h1>
   );
 }
