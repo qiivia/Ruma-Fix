@@ -30,7 +30,10 @@ export function OrderProgressTracker({
       aria-label="Progres pesanan"
     >
       <div
-        className={`order-progress__scene rounded-xl overflow-hidden ${paused ? "is-paused" : ""}`}
+        key={displayIdx}
+        className={`order-progress__scene rr-stage-enter rounded-xl overflow-hidden ${
+          paused ? "is-paused" : ""
+        }`}
         dangerouslySetInnerHTML={{ __html: current.svg }}
       />
 

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { CheckCircle2, Star, Loader2 } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
 import { ImageUploadButton } from "@/components/shared/CategoryIcons";
+import { OrderProgressTracker } from "@/components/tracker/OrderProgressTracker";
 import { formatRupiah } from "@/lib/format";
 
 const REVIEW_TAGS = [
@@ -81,11 +82,11 @@ export default function UlasanPage({
   return (
     <div className="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
       <form data-tour="ulasan-form" onSubmit={handleSubmit} className="md:col-span-7 rr-card p-6 space-y-4 text-center">
-        <div className="w-16 h-16 rounded-full mx-auto bg-emerald-100 text-emerald-700 flex items-center justify-center">
-          <CheckCircle2 className="w-9 h-9" />
+        <div className="text-left">
+          <OrderProgressTracker stage={6} compact />
         </div>
         <div>
-          <h1 className="text-xl font-black text-[#0F172A]">Pesanan telah tuntas!</h1>
+          <h1 className="text-xl font-bold text-[#0F172A]">Pesanan telah tuntas</h1>
           <p className="text-xs text-[#475569] mt-1">
             Bagaimana layanan{" "}
             <strong>{booking?.provider.workshopName || "teknisi kami"}</strong>?

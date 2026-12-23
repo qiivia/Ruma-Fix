@@ -21,13 +21,14 @@ import { useApp } from "@/components/providers/AppProvider";
 import { TanyaRawatChat } from "@/components/ai/TanyaRawatChat";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 import { triggerTourReplay } from "@/components/tour/SpotlightTour";
+import { BottomSceneBackdrop } from "@/components/layout/BottomSceneBackdrop";
 
 const NAV_ITEMS = [
   { href: "/beranda", label: "Beranda", icon: Home, accent: "text-sky-300" },
   { href: "/eksplor", label: "Eksplor", icon: Compass, accent: "text-amber-300" },
   { href: "/pesanan", label: "Pesanan", icon: ClipboardList, accent: "text-emerald-300" },
-  { href: "/asisten-ai", label: "Tanya AI", icon: Sparkles, accent: "text-violet-300" },
-  { href: "/profil", label: "Profil", icon: User, accent: "text-rose-300" },
+  { href: "/asisten-ai", label: "Tanya AI", icon: Sparkles, accent: "text-cyan-300" },
+  { href: "/profil", label: "Profil", icon: User, accent: "text-orange-300" },
 ];
 
 export function CustomerShell({ children }: { children: React.ReactNode }) {
@@ -140,9 +141,17 @@ export function CustomerShell({ children }: { children: React.ReactNode }) {
             onClick={() => setSwitcherOpen((o) => !o)}
             className="w-full p-2 rounded-2xl bg-white/[0.06] hover:bg-white/12 flex items-center gap-2.5 text-left transition-colors cursor-pointer"
           >
-            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#F97316] to-[#EA580C] text-white text-[13px] font-semibold flex items-center justify-center shrink-0 shadow-sm">
-              {user ? user.fullName.charAt(0) : "T"}
-            </span>
+            {user?.avatarUrl ? (
+              <img
+                src={user.avatarUrl}
+                alt={user.fullName}
+                className="w-8 h-8 rounded-full object-cover shrink-0 ring-2 ring-sky-300/40"
+              />
+            ) : (
+              <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#F97316] to-[#EA580C] text-white text-[13px] font-semibold flex items-center justify-center shrink-0 shadow-sm">
+                {user ? user.fullName.charAt(0) : "T"}
+              </span>
+            )}
             <div className="min-w-0 flex-1 leading-tight">
               <div className="text-[13px] font-semibold text-white truncate">
                 {user ? user.fullName : "Mode Tamu"}
@@ -213,7 +222,8 @@ export function CustomerShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Main Content Column */}
-      <div className="flex-1 min-w-0 flex flex-col pb-24 lg:pb-16">
+      <div className="relative flex-1 min-w-0 flex flex-col pb-48 lg:pb-44">
+        <BottomSceneBackdrop hasSidebar />
         <header className="sticky top-0 z-20 bg-white/95 border-b border-sky-900/10 px-3.5 sm:px-5 lg:px-8 h-16 flex items-center shadow-[0_4px_16px_-12px_rgba(15,39,68,0.16)]">
           <div className="max-w-5xl w-full mx-auto flex items-center gap-2.5 sm:gap-3">
             <Link href="/beranda" className="lg:hidden shrink-0" title="RumaFix">
@@ -280,7 +290,7 @@ export function CustomerShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main className="flex-1 px-3.5 sm:px-5 lg:px-8 py-5 sm:py-7 max-w-5xl w-full mx-auto">
+        <main className="relative z-10 flex-1 px-3.5 sm:px-5 lg:px-8 py-5 sm:py-7 max-w-5xl w-full mx-auto">
           {children}
         </main>
       </div>
@@ -312,16 +322,16 @@ export function CustomerShell({ children }: { children: React.ReactNode }) {
         </div>
       </nav>
 
-      {/* Vibrant Floating Tanya RumaFix AI Button & Drawer */}
+      {/* Cohesive Ocean-Navy Floating Tanya RumaFix AI Button & Drawer */}
       {!hideFloatingAi && (
         <>
           <button
             type="button"
             data-tour="customer-ai-fab"
             onClick={() => setAiDrawerOpen(true)}
-            className="fixed bottom-20 right-4 lg:bottom-6 lg:right-6 z-40 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#6D28D9] via-[#4F46E5] to-[#0284C7] hover:brightness-110 active:scale-[0.98] text-white px-4 h-11 text-[13px] font-semibold shadow-[0_12px_32px_-6px_rgba(79,70,229,0.55)] transition-all cursor-pointer"
+            className="fixed bottom-20 right-4 lg:bottom-6 lg:right-6 z-40 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0F2744] via-[#1D4ED8] to-[#0284C7] hover:brightness-110 active:scale-[0.98] text-white px-4 h-11 text-[13px] font-semibold shadow-[0_12px_32px_-6px_rgba(15,39,68,0.52)] border border-white/15 transition-all cursor-pointer"
           >
-            <Sparkles className="w-4 h-4 text-amber-300" strokeWidth={2} />
+            <Sparkles className="w-4 h-4 text-[#FB923C]" strokeWidth={2} />
             <span>Tanya RumaFix</span>
           </button>
 

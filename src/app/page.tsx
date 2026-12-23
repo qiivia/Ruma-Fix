@@ -59,11 +59,11 @@ const CATEGORIES_PREVIEW = [
     slug: "elektronik",
     name: "Elektronik & AC",
     short: "Cuci AC, kulkas & TV",
-    bg: "bg-violet-50",
-    border: "border-violet-200/80 hover:border-violet-400",
-    iconBg: "bg-gradient-to-br from-violet-500 to-indigo-600 text-white",
-    pill: "hover:bg-violet-100 hover:text-violet-800",
-    num: "text-violet-600",
+    bg: "bg-blue-50",
+    border: "border-blue-200/80 hover:border-blue-400",
+    iconBg: "bg-gradient-to-br from-blue-600 to-sky-500 text-white",
+    pill: "hover:bg-blue-100 hover:text-blue-800",
+    num: "text-blue-600",
   },
   {
     no: "05",
@@ -481,12 +481,12 @@ export default function LandingPage() {
               </div>
             </RevealOnScroll>
 
-            {/* Bento 4 — Tanya RumaFix AI (Indigo-Violet Tint) */}
+            {/* Bento 4 — Tanya RumaFix AI (Ocean-Sky Architectural Tint) */}
             <RevealOnScroll className="md:col-span-7" delayMs={120} fadeOutOnLeave>
-              <div className="rounded-[24px] bg-gradient-to-br from-white via-[#FAF8FF] to-violet-50/90 border border-violet-200/80 shadow-[0_12px_32px_-20px_rgba(109,40,217,0.25)] p-6 sm:p-7 h-full flex flex-col justify-between gap-5">
+              <div className="rounded-[24px] bg-gradient-to-br from-white via-[#F4FAFF] to-sky-50/90 border border-sky-200/80 shadow-[0_12px_32px_-20px_rgba(15,39,68,0.22)] p-6 sm:p-7 h-full flex flex-col justify-between gap-5">
                 <div className="space-y-2">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-violet-100 text-violet-800 px-3 py-1 text-[12px] font-semibold">
-                    <Sparkles className="w-3.5 h-3.5 text-violet-600" />
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-sky-100 text-[#0F2744] px-3 py-1 text-[12px] font-semibold">
+                    <Sparkles className="w-3.5 h-3.5 text-[#EA580C]" />
                     <span>Asisten AI Kontekstual</span>
                   </div>
                   <h3 className="text-[20px] font-semibold text-[#0F172A] tracking-[-0.015em]">
@@ -496,13 +496,13 @@ export default function LandingPage() {
                     Bingung memilih layanan atau ingin membandingkan mitra #1 hingga #5 sesuai anggaran? Tanyakan langsung di aplikasi.
                   </p>
                 </div>
-                <div className="rounded-2xl bg-white border border-violet-200/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+                <div className="rounded-2xl bg-white border border-sky-200/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
                   <p className="text-[13px] text-slate-700 italic">
                     &ldquo;AC kamar netes air dan kurang dingin, lebih cocok cuci AC atau isi freon?&rdquo;
                   </p>
                   <Link
                     href="/asisten-ai"
-                    className="shrink-0 rounded-full bg-gradient-to-r from-[#6D28D9] to-[#2563EB] text-white px-4 py-2 text-[12.5px] font-semibold hover:brightness-110 transition-all inline-flex items-center gap-1.5 shadow-sm"
+                    className="shrink-0 rounded-full bg-[#0F2744] hover:bg-[#163B66] text-white px-4 py-2 text-[12.5px] font-semibold transition-all inline-flex items-center gap-1.5 shadow-sm"
                   >
                     Coba Tanya AI
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -646,7 +646,7 @@ export default function LandingPage() {
         <section id="faq" className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <RevealOnScroll className="lg:col-span-4 lg:sticky lg:top-24 space-y-2.5" fadeOutOnLeave>
-              <span className="inline-flex items-center rounded-full bg-violet-100 text-violet-800 px-3 py-1 font-mono-num text-[11.5px] uppercase tracking-[0.1em] font-semibold">
+              <span className="inline-flex items-center rounded-full bg-orange-100 text-[#9A3412] px-3 py-1 font-mono-num text-[11.5px] uppercase tracking-[0.1em] font-semibold">
                 FAQ
               </span>
               <h2 className="text-[28px] sm:text-[34px] font-semibold text-[#0F172A] tracking-[-0.025em] leading-tight">
@@ -664,6 +664,30 @@ export default function LandingPage() {
           </div>
         </section>
       </main>
+
+      {/* Illustrated Home-Care Floor Vignette seamlessly meeting the footer */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none w-full overflow-hidden -mt-8"
+      >
+        <div
+          className="relative max-w-6xl mx-auto h-[170px] sm:h-[240px] lg:h-[290px]"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.6) 35%, #000 72%)",
+            maskImage:
+              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.6) 35%, #000 72%)",
+          }}
+        >
+          <img
+            src="/images/bottom-home-bg.jpg"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-bottom"
+          />
+        </div>
+      </div>
 
       {/* High-Contrast Footer */}
       <footer className="bg-[#0F2744] text-sky-100 py-9 px-5 sm:px-8">

@@ -98,7 +98,7 @@ const updateProfileSchema = z.object({
   username: z.string().min(3).max(32).optional(),
   fullName: z.string().min(2).max(80).optional(),
   gender: z.enum(["MALE", "FEMALE"]).optional(),
-  avatarUrl: z.string().max(400).optional(),
+  avatarUrl: z.string().max(1_500_000).nullable().optional(),
   city: z.string().min(2).max(60).optional(),
   district: z.string().min(2).max(60).optional(),
   currentPassword: z.string().optional(),

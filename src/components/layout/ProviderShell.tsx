@@ -18,12 +18,13 @@ import {
 import { useApp } from "@/components/providers/AppProvider";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 import { triggerTourReplay } from "@/components/tour/SpotlightTour";
+import { BottomSceneBackdrop } from "@/components/layout/BottomSceneBackdrop";
 
 const PROVIDER_TABS = [
   { href: "/mitra", label: "Dashboard", icon: LayoutDashboard, accent: "text-amber-300" },
   { href: "/mitra/orderan", label: "Orderan", icon: ClipboardCheck, accent: "text-emerald-300" },
   { href: "/mitra/bengkel", label: "Bengkel Digital", icon: Store, accent: "text-sky-300" },
-  { href: "/mitra/jadwal", label: "Jadwal & Area", icon: CalendarClock, accent: "text-violet-300" },
+  { href: "/mitra/jadwal", label: "Jadwal & Area", icon: CalendarClock, accent: "text-cyan-300" },
   { href: "/mitra/keuangan", label: "Keuangan", icon: Wallet, accent: "text-teal-300" },
 ];
 
@@ -130,9 +131,17 @@ export function ProviderShell({ children }: { children: React.ReactNode }) {
             onClick={() => setSwitcherOpen((o) => !o)}
             className="w-full p-2 rounded-2xl bg-white/[0.06] hover:bg-white/12 flex items-center gap-2.5 text-left transition-colors cursor-pointer"
           >
-            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#10B981] to-[#059669] text-white text-[13px] font-semibold flex items-center justify-center shrink-0">
-              {(user?.providerProfile?.workshopName || "M").charAt(0)}
-            </span>
+            {user?.avatarUrl ? (
+              <img
+                src={user.avatarUrl}
+                alt={user.providerProfile?.workshopName || user.fullName}
+                className="w-8 h-8 rounded-full object-cover shrink-0 ring-2 ring-emerald-300/40"
+              />
+            ) : (
+              <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#10B981] to-[#059669] text-white text-[13px] font-semibold flex items-center justify-center shrink-0">
+                {(user?.providerProfile?.workshopName || "M").charAt(0)}
+              </span>
+            )}
             <div className="min-w-0 flex-1 leading-tight">
               <div className="text-[13px] font-semibold text-white truncate">
                 {user?.providerProfile?.workshopName || "Portal Mitra"}
@@ -182,7 +191,8 @@ export function ProviderShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Main Column */}
-      <div className="flex-1 min-w-0 flex flex-col pb-24 lg:pb-12">
+      <div className="relative flex-1 min-w-0 flex flex-col pb-48 lg:pb-44">
+        <BottomSceneBackdrop hasSidebar />
         <header className="sticky top-0 z-20 bg-white/92 border-b border-teal-900/10 px-4 lg:px-8 h-14 flex items-center shadow-[0_4px_16px_-12px_rgba(12,45,49,0.16)]">
           <div className="max-w-5xl w-full mx-auto flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -253,7 +263,7 @@ export function ProviderShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main className="flex-1 px-4 lg:px-8 py-7 max-w-5xl w-full mx-auto">
+        <main className="relative z-10 flex-1 px-4 lg:px-8 py-7 max-w-5xl w-full mx-auto">
           {children}
         </main>
       </div>

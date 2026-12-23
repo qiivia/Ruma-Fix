@@ -19,6 +19,7 @@ import {
 import { useApp } from "@/components/providers/AppProvider";
 import { ImageUploadButton } from "@/components/shared/CategoryIcons";
 import { formatRupiah, formatDwellingType } from "@/lib/format";
+import { clearClientCache } from "@/lib/client-cache";
 
 interface HomeAssetRow {
   id: string;
@@ -98,16 +99,25 @@ export default function ProfilPage() {
     await refreshSession();
   };
 
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
+
   const handleAvatarUploaded = async (url: string) => {
+    setAvatarPreview(url);
     const res = await fetch("/api/v1/auth/me", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ avatarUrl: url }),
     });
-    if (res.ok) {
-      await refreshSession();
-      notify("Foto profil diperbarui!", "success");
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      setAvatarPreview(null);
+      notify(data.error || "Gagal menyimpan foto profil.", "error");
+      return;
     }
+    clearClientCache();
+    await refreshSession();
+    setAvatarPreview(null);
+    notify("Foto profil berhasil diperbarui!", "success");
   };
 
   const handleAddAddress = async (e: React.FormEvent) => {
@@ -206,19 +216,19 @@ export default function ProfilPage() {
       {/* Top Grid: Avatar Card + Account Settings */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
         <div className="md:col-span-4 rr-card p-6 text-center space-y-3">
-          {user.avatarUrl ? (
+          {avatarPreview || user.avatarUrl ? (
             <img
-              src={user.avatarUrl}
+              src={avatarPreview || user.avatarUrl || ""}
               alt={user.fullName}
-              className="w-20 h-20 rounded-full object-cover mx-auto border-2 border-[rgba(184,107,53,0.3)]"
+              className="w-22 h-22 rounded-full object-cover mx-auto border-2 border-sky-300 ring-4 ring-sky-100 shadow-sm"
             />
           ) : (
-            <div className="w-20 h-20 rounded-full mx-auto bg-[#E2E8F0] text-[#1D4ED8] font-black text-2xl flex items-center justify-center">
+            <div className="w-22 h-22 rounded-full mx-auto bg-gradient-to-br from-[#0F2744] to-[#0284C7] text-white font-bold text-2xl flex items-center justify-center ring-4 ring-sky-100">
               {user.fullName.charAt(0)}
             </div>
           )}
           <div>
-            <h1 className="text-lg font-black text-[#0F172A]">{user.fullName}</h1>
+            <h1 className="text-lg font-bold text-[#0F172A]">{user.fullName}</h1>
             <p className="text-xs text-[#475569]">
               @{user.username} · {user.city}, {user.district}
             </p>
@@ -227,6 +237,7 @@ export default function ProfilPage() {
             <ImageUploadButton
               label="Ganti Foto Profil"
               prefix="avatar"
+              variant="camera-pill"
               onUploaded={handleAvatarUploaded}
             />
           </div>

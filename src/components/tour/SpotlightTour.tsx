@@ -143,8 +143,27 @@ export function SpotlightTour() {
       }
     };
 
-    timer = setTimeout(tryStart, 520);
+    const scheduleStart = () => {
+      timer = setTimeout(tryStart, 520);
+    };
+
+    let introAlreadySeen = false;
+    try {
+      introAlreadySeen =
+        sessionStorage.getItem("rf_intro_seen_v1") === "1" ||
+        Boolean((window as unknown as { __rfIntroDone?: boolean }).__rfIntroDone);
+    } catch {
+      introAlreadySeen = true;
+    }
+
+    if (introAlreadySeen) {
+      scheduleStart();
+    } else {
+      window.addEventListener("rf:intro-done", scheduleStart, { once: true });
+    }
+
     return () => {
+      window.removeEventListener("rf:intro-done", scheduleStart);
       if (timer) clearTimeout(timer);
     };
   }, [pathname, startTourForCurrentRoute]);
