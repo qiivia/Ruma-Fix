@@ -1,0 +1,1 @@
+document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b||b.textContent.trim()!=='Daftar')return;e.preventDefault();e.stopPropagation();ld.hidden=false;setTimeout(()=>{ld.hidden=true;openScreen("Main.dc.html")},2900)},true)

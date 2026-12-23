@@ -1,0 +1,1 @@
+(function(){const all=[...document.querySelectorAll('.mn button.b.r')];if(all.length<7)return;const wrap=(c,l)=>{const d=document.createElement('div');d.className=c;l[0].before(d);d.append(...l)};wrap('ab',all.slice(0,4));all[4].classList.add('rw');wrap('dg',all.slice(5,7));all.slice(5,7).forEach(b=>b.lastChild.nodeType===3&&b.lastChild.remove())})()

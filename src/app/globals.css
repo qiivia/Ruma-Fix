@@ -1,0 +1,479 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* =========================================================================
+   RawatRumah Design System v3 — "Vibrant Architectural Home"
+   Lively multi-tone accents (Ocean Blue, Warm Coral-Amber, Botanical Emerald,
+   Indigo AI) paired with crisp high-contrast navigation & luminous surfaces
+   ========================================================================= */
+:root {
+  /* Luminous Soft-Sky Neutral Canvas */
+  --rr-bg: #f4f7fb;
+  --rr-bg-subtle: #e9eff8;
+  --rr-surface: #ffffff;
+  --rr-surface-hover: #f8fbff;
+  --rr-border: rgba(15, 39, 68, 0.09);
+  --rr-border-strong: rgba(15, 39, 68, 0.18);
+
+  /* Crisp Ink Roles */
+  --rr-ink-strong: #0f172a;
+  --rr-ink: #334155;
+  --rr-ink-muted: #64748b;
+
+  /* Vibrant Signature Brand Accents */
+  --rr-navy: #0f2744;
+  --rr-blue: #1d4ed8;
+  --rr-sky: #0284c7;
+  --rr-coral: #ea580c;
+  --rr-amber: #f59e0b;
+  --rr-emerald: #059669;
+  --rr-violet: #6d28d9;
+
+  /* Brand semantic tokens */
+  --rr-slate: #0f4c81;
+  --rr-slate-hover: #0b3a63;
+  --rr-slate-soft: #e0f2fe;
+  --rr-timber: #ea580c;
+  --rr-timber-soft: #ffedd5;
+  --rr-sage: #059669;
+  --rr-sage-soft: #dcfce7;
+  --rr-danger: #dc2626;
+  --rr-danger-soft: #fee2e2;
+
+  /* Legacy compatibility vars */
+  --rr-bg-top: #f4f7fb;
+  --rr-bg-bottom: #f4f7fb;
+  --rr-card: #ffffff;
+  --rr-caramel: #ea580c;
+  --rr-caramel-dark: #c2410c;
+  --rr-caramel-light: #fdba74;
+  --rr-sage-bg: #dcfce7;
+  --rr-sage-fg: #047857;
+  --rr-amber-bg: #ffedd5;
+  --rr-amber-fg: #c2410c;
+
+  /* Motion curve */
+  --rr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--rr-bg);
+  background-image:
+    radial-gradient(at 8% 0%, rgba(14, 165, 233, 0.08) 0px, transparent 42%),
+    radial-gradient(at 92% 4%, rgba(249, 115, 22, 0.08) 0px, transparent 40%),
+    radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.06) 0px, transparent 48%);
+  background-attachment: fixed;
+  color: var(--rr-ink);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp Architectural Grid Backdrop for Hero */
+.rr-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(14, 116, 144, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 116, 144, 0.06) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+/* Luminous Crisp Cards */
+.rr-card {
+  background: var(--rr-surface);
+  border: 1px solid var(--rr-border);
+  border-radius: 20px;
+  box-shadow: 0 2px 6px rgba(15, 39, 68, 0.04), 0 10px 28px -18px rgba(15, 39, 68, 0.12);
+}
+
+.rr-card-hover {
+  transition: border-color 180ms var(--rr-ease), background-color 180ms var(--rr-ease),
+    transform 200ms var(--rr-ease), box-shadow 200ms var(--rr-ease);
+}
+
+.rr-card-hover:hover {
+  border-color: rgba(2, 132, 199, 0.3);
+  box-shadow: 0 18px 38px -18px rgba(15, 39, 68, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Vibrant Architectural Divider */
+.rr-arch-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(2, 132, 199, 0.25) 25%,
+    rgba(249, 115, 22, 0.25) 55%,
+    rgba(16, 185, 129, 0.25) 80%,
+    transparent 100%
+  );
+}
+
+/* Vibrant Primary Button — Ocean Blue Gradient */
+.rr-btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 14px -4px rgba(29, 78, 216, 0.45);
+  transition: filter 160ms var(--rr-ease), transform 160ms var(--rr-ease),
+    box-shadow 180ms var(--rr-ease);
+  cursor: pointer;
+}
+
+.rr-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -8px rgba(29, 78, 216, 0.55);
+}
+
+.rr-btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.rr-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Vibrant Coral-Amber Accent Button */
+.rr-btn-warm {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 9999px;
+  box-shadow: 0 4px 14px -4px rgba(234, 88, 12, 0.45);
+  transition: filter 160ms var(--rr-ease), transform 160ms var(--rr-ease),
+    box-shadow 180ms var(--rr-ease);
+  cursor: pointer;
+}
+
+.rr-btn-warm:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -8px rgba(234, 88, 12, 0.55);
+}
+
+/* Subtle CTA Sheen Sweep on hover (inspired by router.classai.id) */
+.rr-btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 48%,
+    transparent 76%
+  );
+  transform: translateX(-130%);
+  transition: transform 680ms var(--rr-ease);
+  pointer-events: none;
+}
+
+.rr-btn-sheen:hover::after {
+  transform: translateX(130%);
+}
+
+.rr-btn-slate {
+  background: linear-gradient(135deg, #0f2744 0%, #163d68 100%);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 9999px;
+  transition: filter 160ms var(--rr-ease), transform 140ms var(--rr-ease);
+  cursor: pointer;
+}
+
+.rr-btn-slate:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.rr-btn-slate:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.rr-btn-outline {
+  background: #ffffff;
+  color: #0f2744;
+  font-weight: 600;
+  border: 1px solid rgba(15, 39, 68, 0.16);
+  border-radius: 9999px;
+  transition: border-color 160ms var(--rr-ease), background-color 160ms var(--rr-ease),
+    color 160ms var(--rr-ease), transform 140ms var(--rr-ease);
+  cursor: pointer;
+}
+
+.rr-btn-outline:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: rgba(29, 78, 216, 0.35);
+  color: #1d4ed8;
+}
+
+.rr-btn-outline:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Inputs — Crisp Bright Fields */
+.rr-input {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid rgba(15, 39, 68, 0.14);
+  border-radius: 12px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.875rem;
+  color: var(--rr-ink-strong);
+  outline: none;
+  transition: border-color 140ms var(--rr-ease), box-shadow 140ms var(--rr-ease);
+}
+
+.rr-input::placeholder {
+  color: #94a3b8;
+}
+
+.rr-input:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+}
+
+/* High-Contrast Vibrant Ocean-Navy & Warm Coral Feature Blocks */
+.rr-hero-slate {
+  background: linear-gradient(135deg, #0f2744 0%, #154273 55%, #0e5a6a 100%);
+  color: #ffffff;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px -24px rgba(15, 39, 68, 0.5);
+}
+
+.rr-hero-caramel {
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 55%, #fef3c7 100%);
+  color: var(--rr-ink-strong);
+  border: 1px solid rgba(249, 115, 22, 0.28);
+  border-radius: 20px;
+}
+
+/* Vibrant Semantic Status Pills */
+.rr-pill-sage {
+  background: #dcfce7;
+  color: #047857;
+  font-weight: 600;
+  border: 1px solid rgba(5, 150, 105, 0.24);
+}
+
+.rr-pill-amber {
+  background: #ffedd5;
+  color: #c2410c;
+  font-weight: 600;
+  border: 1px solid rgba(234, 88, 12, 0.25);
+}
+
+.rr-pill-slate {
+  background: #e0f2fe;
+  color: #0369a1;
+  font-weight: 600;
+  border: 1px solid rgba(2, 132, 199, 0.24);
+}
+
+.rr-pill-red {
+  background: #fee2e2;
+  color: #b91c1c;
+  font-weight: 600;
+  border: 1px solid rgba(220, 38, 38, 0.24);
+}
+
+/* Vibrant Live Dot */
+.rr-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.24);
+  flex-shrink: 0;
+}
+
+/* Provider Lite Mode */
+.rr-lite-mode {
+  font-size: 1.07rem;
+}
+
+.rr-lite-mode button,
+.rr-lite-mode a {
+  min-height: 46px;
+}
+
+/* =========================================================================
+   Motion Primitives (GPU-only transform + opacity, inspired by router.classai.id)
+   ========================================================================= */
+
+@keyframes rrWordReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+.rr-word {
+  display: inline-block;
+  opacity: 0;
+  animation: rrWordReveal 720ms var(--rr-ease) both;
+}
+
+@keyframes rrRiseIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.rr-rise {
+  opacity: 0;
+  animation: rrRiseIn 760ms var(--rr-ease) both;
+}
+
+@keyframes rrMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.rr-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: rrMarquee 30s linear infinite;
+  will-change: transform;
+}
+
+.rr-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes rrTourPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.rr-tour-card {
+  animation: rrTourPop 260ms var(--rr-ease) both;
+}
+
+@keyframes rrTopBarSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.rr-top-bar-indeterminate {
+  animation: rrTopBarSlide 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes rrFloatSoft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.rr-float {
+  animation: rrFloatSoft 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rr-word,
+  .rr-rise,
+  .rr-tour-card,
+  .rr-float {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .rr-marquee-track {
+    animation: none !important;
+  }
+}
+
+/* Leaflet Map Cleanup */
+.leaflet-container {
+  font-family: inherit !important;
+  z-index: 1 !important;
+  border-radius: 16px;
+}
+
+/* Scrollbar refinement */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 39, 68, 0.2);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(2, 132, 199, 0.45);
+}

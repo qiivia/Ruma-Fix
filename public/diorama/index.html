@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RawatRumah — Diorama 3D Layanan Perawatan Rumah</title>
+  <!-- Tailwind CSS CDN -->
+  
+  <script src="/vendor/three.min.js"></script>
+  <link rel="stylesheet" href="/diorama/diorama.css">
+</head>
+<body>
+
+  <!-- Three.js Canvas Container -->
+  <div id="canvas-container"></div>
+
+  <!-- Hover Floating Tooltip -->
+  <div id="hover-tooltip" class="fixed z-30 pointer-events-none opacity-0 transition-opacity duration-150 -translate-x-1/2 -translate-y-full pb-3">
+    <div class="glass-panel rounded-xl px-3.5 py-2 flex items-center gap-2 border-[#b38657]/50 shadow-xl">
+      <span id="tooltip-icon" class="text-base leading-none"></span>
+      <div id="tooltip-title" class="text-xs font-semibold text-slate-800 tracking-wide whitespace-nowrap"></div>
+    </div>
+  </div>
+
+  <!-- Top Minimalist Bar -->
+  <header class="fixed top-0 left-0 right-0 z-20 px-4 sm:px-6 py-4 flex items-center justify-between pointer-events-none">
+    <div class="glass-panel rounded-2xl px-4 py-2.5 flex items-center gap-3 pointer-events-auto">
+      <div class="w-9 h-9 rounded-xl bg-white/95 border border-[#e5d3c1] p-1 flex items-center justify-center shadow-sm">
+        <img src="/images/logo-mark.png" alt="RawatRumah" class="w-full h-full object-contain" />
+      </div>
+      <div>
+        <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 leading-none">RawatRumah</h1>
+        <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">Eksplorasi 3D &amp; Pesan Teknisi Rumah</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 pointer-events-auto">
+      <div class="hidden md:flex items-center gap-2 glass-panel rounded-2xl px-3.5 py-2 text-[11px] text-slate-600">
+        <span class="w-2 h-2 rounded-full bg-[#b38657] beacon-dot"></span>
+        <span>Seret untuk putar • Gulir untuk zoom • Klik objek bercahaya</span>
+      </div>
+      <!-- Gender Toggle for Walking 3D Character -->
+      <div class="glass-panel rounded-2xl p-1 flex items-center gap-1" title="Pilih Karakter">
+        <button id="btn-gender-male" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-[#2b394a] text-white transition cursor-pointer">
+          Laki-laki
+        </button>
+        <button id="btn-gender-female" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+          Perempuan
+        </button>
+      </div>
+      <!-- Character Name Input & Quick Preset List -->
+      <div class="glass-panel rounded-2xl p-1 flex items-center gap-1.5" title="Nama Pengguna">
+        <input id="char-name-input" type="text" value="Andi" maxlength="16" placeholder="Nama..." class="w-20 sm:w-24 bg-[#f7f2ea] border border-slate-300/80 focus:border-[#b38657] rounded-xl px-2.5 py-1 text-[11px] text-slate-800 outline-none" />
+        <select id="char-name-preset" class="hidden sm:block bg-[#f7f2ea] border border-slate-300/80 rounded-xl px-2 py-1 text-[11px] text-slate-700 outline-none cursor-pointer">
+          <option value="Andi">Andi</option>
+          <option value="Budi">Budi</option>
+          <option value="Siti">Siti</option>
+          <option value="Rina">Rina</option>
+          <option value="Dimas">Dimas</option>
+          <option value="Nadia">Nadia</option>
+        </select>
+      </div>
+      <button id="btn-reset-cam" class="glass-pill rounded-2xl px-3.5 py-2.5 text-xs font-medium text-slate-700 flex items-center gap-2 cursor-pointer">
+        <svg class="w-3.5 h-3.5 text-[#b38657]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.64 18.36A9 9 0 1118.36 5.64L20 7"/>
+        </svg>
+        <span class="hidden sm:inline">Reset Kamera</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Subtle Room Zone Legend (Top Left below header on desktop) -->
+  <div class="fixed left-4 sm:left-6 top-20 z-10 hidden sm:flex flex-col gap-1.5 pointer-events-none">
+    <div class="inline-flex items-center gap-2 text-[10px] uppercase tracking-widest text-slate-600 font-semibold">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#b38657]"></span> Zona Kiri: Ruang Keluarga &amp; Perabot
+    </div>
+    <div class="inline-flex items-center gap-2 text-[10px] uppercase tracking-widest text-slate-600 font-semibold">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#2b394a]"></span> Zona Kanan: Dapur, Air &amp; Servis
+    </div>
+  </div>
+
+  <!-- Bottom Floating Quick-Nav Dock -->
+  <nav class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 max-w-[96vw]">
+    <div id="bottom-dock" class="glass-panel rounded-2xl p-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <!-- Populated dynamically by JS -->
+    </div>
+  </nav>
+
+  <!-- Right Slide-Over Drawer Panel (3 Steps) -->
+  <aside id="side-drawer" class="closed fixed top-4 right-4 bottom-4 w-[calc(100vw-2rem)] sm:w-[400px] lg:w-[430px] z-40 glass-panel rounded-3xl flex flex-col overflow-hidden">
+    <!-- Drawer Header -->
+    <div class="px-5 pt-5 pb-4 border-b border-slate-300/60 flex items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="drawer-back-btn" class="hidden w-8 h-8 rounded-xl bg-[#efe7da] hover:bg-[#e5d9c6] text-slate-700 flex items-center justify-center transition cursor-pointer shrink-0" title="Kembali">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <div class="min-w-0">
+          <div id="drawer-step-label" class="text-[10px] font-semibold uppercase tracking-widest text-[#a67848]">Langkah 1 dari 3</div>
+          <h2 id="drawer-title" class="text-base font-bold text-slate-900 truncate">Pilih Layanan</h2>
+        </div>
+      </div>
+      <button id="drawer-close-btn" class="w-8 h-8 rounded-xl bg-[#efe7da] hover:bg-[#e5d9c6] text-slate-600 hover:text-slate-900 flex items-center justify-center transition cursor-pointer shrink-0" title="Tutup panel">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Step Progress Bar -->
+    <div class="px-5 pt-3 shrink-0">
+      <div class="flex gap-1.5">
+        <div id="prog-1" class="h-1 flex-1 rounded-full bg-[#b38657] transition-all"></div>
+        <div id="prog-2" class="h-1 flex-1 rounded-full bg-slate-300 transition-all"></div>
+        <div id="prog-3" class="h-1 flex-1 rounded-full bg-slate-300 transition-all"></div>
+      </div>
+    </div>
+
+    <!-- Drawer Dynamic Body -->
+    <div id="drawer-body" class="flex-1 overflow-y-auto custom-scroll p-5">
+      <!-- Content injected dynamically -->
+    </div>
+  </aside>
+
+  <!-- Booking Confirmation Modal -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 border-[#b38657]/40 shadow-2xl step-enter">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-600/30 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900">Permintaan Berhasil Dikirim!</h3>
+      <p id="booking-summary-text" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+      <div class="mt-4 p-3.5 rounded-2xl bg-[#f7f2ea] border border-slate-300/70 space-y-1.5 text-xs">
+        <div class="flex justify-between"><span class="text-slate-500">Kode Pesanan</span><span id="booking-code" class="font-mono font-semibold text-[#9c7043]">RR-8294</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Estimasi Respon</span><span class="text-emerald-700 font-semibold">± 5–10 Menit</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Jadwal Terpilih</span><span id="booking-slot" class="text-slate-800 font-medium">Hari ini, 14:00 WIB</span></div>
+      </div>
+      <div class="mt-5 flex gap-2.5">
+        <button id="modal-close-btn" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#c9a074] to-[#b38657] hover:brightness-105 text-white font-semibold text-sm transition cursor-pointer">
+          Selesai &amp; Kembali ke 3D
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-2">
+    <div class="glass-panel rounded-full px-4 py-2 text-xs font-medium text-slate-800 border-[#b38657]/50 flex items-center gap-2 shadow-xl">
+      <span class="w-2 h-2 rounded-full bg-[#b38657]"></span>
+      <span id="toast-text">Pesan notifikasi</span>
+    </div>
+  </div>
+
+  <script src="/diorama/diorama.js"></script>
+</body>
+</html>

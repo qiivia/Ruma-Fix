@@ -1,0 +1,1 @@
+document.querySelector('.x-tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var f=b.dataset.f;document.querySelectorAll('.x-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-g]').forEach(function(g){g.hidden=!(f==='all'||g.dataset.g===f)})})
