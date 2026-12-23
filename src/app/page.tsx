@@ -13,10 +13,10 @@ import {
   ChristmasSnowfall,
   FestiveLightsGarland,
   SnowDriftRim,
+  SnowHeroHeadline,
   SpotlightCard,
 } from "@/components/festive/ChristmasHeroEffects";
 import {
-  WordReveal,
   RevealOnScroll,
   ScrollProgressRail,
   ParallaxStage,
@@ -205,46 +205,66 @@ export default function LandingPage() {
       </div>
 
       <main className="flex-1 w-full">
-        {/* Festive Winter Editorial Hero + Cinematic 3D Christmas House Stage */}
-        <div className="relative overflow-hidden">
+        {/* High-Contrast Frost-Sky Christmas Hero + Cinematic 3D Snow-Globe Stage */}
+        <div
+          className="relative overflow-hidden -mt-[70px] pt-[70px]"
+          style={{
+            background:
+              "linear-gradient(176deg, #4B98DF 0%, #6FB3EE 24%, #91C8F6 48%, #C4E3FB 74%, #E7F3FC 90%, #F4F7FB 100%)",
+          }}
+        >
+          {/* Warm peach-sunrise winter glow on right edge (harmonized with reference mockup, richer contrast) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[660px] rr-grid-bg [mask-image:radial-gradient(ellipse_72%_70%_at_50%_20%,#000_40%,transparent_100%)]"
-          />
-          <div
-            aria-hidden="true"
-            className="rr-aurora-drift pointer-events-none absolute -top-24 left-1/2 w-[840px] h-[390px] rounded-full opacity-65 blur-3xl"
+            className="pointer-events-none absolute -top-10 -right-24 w-[620px] h-[520px] rounded-full opacity-55 blur-3xl"
             style={{
               background:
-                "linear-gradient(95deg, rgba(56,189,248,0.34) 0%, rgba(16,185,129,0.24) 40%, rgba(251,146,60,0.24) 72%, rgba(239,68,68,0.18) 100%)",
+                "radial-gradient(circle, rgba(254, 215, 170, 0.85) 0%, rgba(251, 146, 60, 0.28) 45%, transparent 72%)",
+            }}
+          />
+          {/* Deep Arctic-cyan frosty shimmer left side */}
+          <div
+            aria-hidden="true"
+            className="rr-aurora-drift pointer-events-none absolute -top-20 left-[38%] w-[780px] h-[360px] rounded-full opacity-55 blur-3xl"
+            style={{
+              background:
+                "linear-gradient(95deg, rgba(14,116,144,0.34) 0%, rgba(56,189,248,0.28) 55%, rgba(255,255,255,0.32) 100%)",
+            }}
+          />
+          {/* Crisp white frosted architectural grid lines */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[680px]"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, rgba(255, 255, 255, 0.24) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.24) 1px, transparent 1px)",
+              backgroundSize: "44px 44px",
+              WebkitMaskImage:
+                "linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.65) 55%, transparent 100%)",
+              maskImage:
+                "linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.65) 55%, transparent 100%)",
             }}
           />
 
           <ParallaxStage
-            className="relative max-w-6xl mx-auto px-5 sm:px-8 pt-14 sm:pt-18 pb-16 sm:pb-24 space-y-10 sm:space-y-12"
+            className="relative max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-16 sm:pb-24 space-y-10 sm:space-y-12"
             header={
               <div className="max-w-3xl mx-auto text-center space-y-6">
                 <div
-                  className="rr-rise inline-flex items-center gap-2 rounded-full bg-white/95 border border-sky-200/90 px-4 py-1.5 text-[12.5px] font-semibold text-[#0F2744] shadow-[0_8px_24px_-8px_rgba(2,132,199,0.28)]"
+                  className="rr-rise inline-flex items-center gap-2 rounded-full bg-white/95 border border-white px-4 py-1.5 text-[12.5px] font-semibold text-[#0F2744] shadow-[0_10px_28px_-8px_rgba(15,39,68,0.32)]"
                   style={{ animationDelay: "30ms" }}
                 >
                   <Snowflake className="w-3.5 h-3.5 text-[#0284C7]" strokeWidth={2.2} />
                   <span>Edisi Natal &amp; Akhir Tahun · Smart Matching &amp; Escrow</span>
-                  <span className="inline-flex items-center rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[10.5px] font-bold">
+                  <span className="inline-flex items-center rounded-full bg-[#0F2744] text-white px-2 py-0.5 text-[10.5px] font-bold">
                     2026
                   </span>
                 </div>
 
-                <h1 className="text-[44px] sm:text-[64px] lg:text-[74px] font-semibold text-[#0F172A] leading-[1.06] tracking-[-0.035em] pt-2">
-                  <WordReveal
-                    words={["Rawat", "hunian", "Anda,", "dengan", "tenang."]}
-                    accentWords={["tenang."]}
-                    snowWords={["Rawat", "hunian", "tenang."]}
-                  />
-                </h1>
+                <SnowHeroHeadline />
 
                 <p
-                  className="rr-rise text-[16px] sm:text-[18.5px] text-[#334155] leading-[1.6] max-w-xl mx-auto"
+                  className="rr-rise text-[16px] sm:text-[18.5px] font-medium text-[#0F2744]/90 leading-[1.6] max-w-xl mx-auto"
                   style={{ animationDelay: "360ms" }}
                 >
                   Sambut liburan dengan rumah rapi &amp; nyaman. Temukan 5 teknisi lokal terbaik dalam hitungan detik — tarif transparan SkillPrice, pembayaran aman, dan garansi 7 hari.
@@ -258,7 +278,7 @@ export default function LandingPage() {
                   <div className="flex flex-wrap items-center justify-center gap-3">
                     <Link
                       href="/daftar"
-                      className="rr-btn-primary rr-btn-sheen h-12 px-7 text-[14.5px] inline-flex items-center gap-2 group"
+                      className="rr-btn-slate rr-btn-sheen h-12 px-7 text-[14.5px] inline-flex items-center gap-2 shadow-[0_14px_30px_-8px_rgba(15,39,68,0.48)] group"
                     >
                       Pesan layanan
                       <ArrowRight
@@ -268,25 +288,25 @@ export default function LandingPage() {
                     </Link>
                     <Link
                       href="/beranda"
-                      className="rr-btn-outline h-12 px-6 text-[14.5px] inline-flex items-center"
+                      className="h-12 px-6 rounded-full bg-white/95 hover:bg-white text-[#0F2744] border border-white/80 font-semibold text-[14.5px] inline-flex items-center shadow-[0_10px_24px_-10px_rgba(15,39,68,0.28)] transition-all"
                     >
                       Jelajahi aplikasi
                     </Link>
                   </div>
 
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#475569]">
+                  <div className="flex items-center gap-2 text-[12.5px] font-medium text-[#0F2744]">
                     <span>Akses instan:</span>
                     <button
                       type="button"
                       onClick={() => handleDemo("dinda")}
-                      className="rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3.5 py-1 font-semibold text-sky-800 transition-colors cursor-pointer"
+                      className="rounded-full bg-white/92 hover:bg-white border border-white px-3.5 py-1 font-semibold text-[#0F2744] shadow-xs transition-colors cursor-pointer"
                     >
                       Mode Pelanggan
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDemo("busari_clean")}
-                      className="rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3.5 py-1 font-semibold text-emerald-800 transition-colors cursor-pointer"
+                      className="rounded-full bg-emerald-600 hover:bg-emerald-700 border border-emerald-500 px-3.5 py-1 font-semibold text-white shadow-xs transition-colors cursor-pointer"
                     >
                       Portal Mitra
                     </button>

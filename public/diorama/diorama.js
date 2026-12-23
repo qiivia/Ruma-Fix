@@ -1850,23 +1850,34 @@
         festiveFairyLights.push({ mat: bMat, phase: i * 0.65 });
       }
 
-      // 7F. Live 3D Falling Snow Particle System (1 single GPU draw call)
-      const snowCount = 130;
+      // 7F. Live High-Contrast 3D Falling Snow Particle System (1 single GPU draw call)
+      const snowCount = 180;
       const snowPos = new Float32Array(snowCount * 3);
       festiveSnowVelocities = new Float32Array(snowCount);
       for (let i = 0; i < snowCount; i++) {
-        snowPos[i * 3] = (Math.random() - 0.5) * 12;
-        snowPos[i * 3 + 1] = Math.random() * 6.5;
-        snowPos[i * 3 + 2] = (Math.random() - 0.5) * 8.5;
-        festiveSnowVelocities[i] = 0.018 + Math.random() * 0.022;
+        snowPos[i * 3] = (Math.random() - 0.5) * 12.5;
+        snowPos[i * 3 + 1] = Math.random() * 6.8;
+        snowPos[i * 3 + 2] = (Math.random() - 0.5) * 9.0;
+        festiveSnowVelocities[i] = 0.02 + Math.random() * 0.024;
       }
       const snowGeo = new THREE.BufferGeometry();
       snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+      const flakeCv = document.createElement('canvas');
+      flakeCv.width = 32;
+      flakeCv.height = 32;
+      const flakeCx = flakeCv.getContext('2d');
+      const flakeGrad = flakeCx.createRadialGradient(16, 16, 2, 16, 16, 15);
+      flakeGrad.addColorStop(0, 'rgba(255,255,255,1)');
+      flakeGrad.addColorStop(0.55, 'rgba(240,249,255,0.92)');
+      flakeGrad.addColorStop(1, 'rgba(255,255,255,0)');
+      flakeCx.fillStyle = flakeGrad;
+      flakeCx.fillRect(0, 0, 32, 32);
       const snowSpriteMat = new THREE.PointsMaterial({
         color: 0xffffff,
-        size: 0.16,
+        map: new THREE.CanvasTexture(flakeCv),
+        size: 0.28,
         transparent: true,
-        opacity: 0.88,
+        opacity: 0.96,
         depthWrite: false
       });
       festiveSnowPoints = new THREE.Points(snowGeo, snowSpriteMat);

@@ -143,7 +143,7 @@ export function HouseDiorama3D({
       className={`relative w-full ${heightClass} rounded-[18px] overflow-hidden`}
       style={{
         background: festive
-          ? "radial-gradient(ellipse 78% 82% at 50% 52%, #DBEAFE 0%, #EFF6FF 50%, #F8FAFC 100%)"
+          ? "radial-gradient(ellipse 84% 86% at 50% 48%, #5CA6E6 0%, #2B6CB0 54%, #102B4E 100%)"
           : "radial-gradient(ellipse 75% 80% at 50% 58%, #E0F2FE 0%, #F0F9FF 48%, #FFFBF5 100%)",
       }}
     >
