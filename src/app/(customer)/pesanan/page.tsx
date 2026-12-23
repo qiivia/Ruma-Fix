@@ -116,23 +116,23 @@ export default function PesananPage() {
         </Link>
       </section>
 
-      {/* Quiet Compact KPI Row */}
-      <section className="grid grid-cols-3 gap-3">
-        <div className="rr-card p-4">
-          <div className="text-[12px] text-[#64748B]">Sedang berjalan</div>
-          <div className="text-[22px] font-medium text-[#0F172A] tabular-nums mt-1">
+      {/* Wide Vibrant KPI Row */}
+      <section className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div className="rounded-[20px] bg-gradient-to-br from-white to-sky-50/90 border border-sky-200/80 p-4 sm:p-5 shadow-xs">
+          <div className="text-[13px] font-semibold text-sky-900/80">Sedang berjalan</div>
+          <div className="font-mono-num text-[30px] font-bold text-blue-700 leading-none mt-2.5">
             {running.length}
           </div>
         </div>
-        <div className="rr-card p-4">
-          <div className="text-[12px] text-[#64748B]">Selesai</div>
-          <div className="text-[22px] font-medium text-[#059669] tabular-nums mt-1">
+        <div className="rounded-[20px] bg-gradient-to-br from-white to-emerald-50/90 border border-emerald-200/80 p-4 sm:p-5 shadow-xs">
+          <div className="text-[13px] font-semibold text-emerald-900/80">Selesai</div>
+          <div className="font-mono-num text-[30px] font-bold text-emerald-600 leading-none mt-2.5">
             {completed.length}
           </div>
         </div>
-        <div className="rr-card p-4 min-w-0">
-          <div className="text-[12px] text-[#64748B]">Total transaksi</div>
-          <div className="text-[18px] sm:text-[22px] font-medium text-[#0F172A] tabular-nums truncate mt-1">
+        <div className="rounded-[20px] bg-gradient-to-br from-white to-orange-50/90 border border-orange-200/80 p-4 sm:p-5 shadow-xs min-w-0">
+          <div className="text-[13px] font-semibold text-orange-900/80">Total transaksi</div>
+          <div className="font-mono-num text-[22px] sm:text-[26px] font-bold text-orange-600 leading-none truncate mt-3">
             {formatRupiah(totalSpent)}
           </div>
         </div>

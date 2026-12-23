@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Wrench, Bell, Gift, ShieldCheck, Sparkles, Check } from "lucide-react";
+import { ArrowRight, Wrench, Bell, Gift, ShieldCheck, Sparkles, Check, Clock, ClipboardList } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
 import { HouseDiorama3D } from "@/components/diorama/HouseDiorama3D";
 import { OrderProgressTracker } from "@/components/tracker/OrderProgressTracker";
@@ -146,48 +146,25 @@ export default function BerandaPage() {
 
   return (
     <div className="space-y-6">
-      {/* Lively Editorial Workspace Header + Color-Coded KPI Strip */}
-      <section className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-1">
-        <div>
-          <span className="inline-flex items-center rounded-full bg-sky-100 text-sky-800 px-2.5 py-0.5 font-mono-num text-[11px] uppercase tracking-[0.1em] font-semibold">
-            Ruang Hunian
-          </span>
-          <h1 className="text-[28px] sm:text-[34px] font-semibold text-[#0F172A] tracking-[-0.03em] leading-tight mt-1">
-            {user ? (
-              <>
-                Halo,{" "}
-                <span className="font-serif-display italic font-normal text-[#0284C7]">
-                  {greetingName}
-                </span>
-              </>
-            ) : (
-              "Rawat hunian Anda"
-            )}
-          </h1>
-        </div>
-
-        <div className="flex items-center gap-2.5 flex-wrap">
-          <div className="rounded-2xl bg-white border border-sky-200/80 px-4 py-2 flex items-center gap-5 shadow-xs">
-            <div>
-              <div className="font-mono-num text-[17px] font-bold text-blue-700 leading-none">
-                {user?.stats.activeBookingsCount ?? 0}
-              </div>
-              <div className="text-[11px] font-medium text-slate-500 mt-1">Aktif</div>
-            </div>
-            <div className="w-px h-6 bg-slate-200" />
-            <div>
-              <div className="font-mono-num text-[17px] font-bold text-emerald-600 leading-none">
-                {warrantyCount}
-              </div>
-              <div className="text-[11px] font-medium text-slate-500 mt-1">Garansi</div>
-            </div>
-            <div className="w-px h-6 bg-slate-200" />
-            <div>
-              <div className="font-mono-num text-[17px] font-bold text-orange-600 leading-none">
-                {user?.stats.totalBookingsCount ?? 0}
-              </div>
-              <div className="text-[11px] font-medium text-slate-500 mt-1">Total</div>
-            </div>
+      {/* Lively Editorial Workspace Header */}
+      <section className="space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <span className="inline-flex items-center rounded-full bg-sky-100 text-sky-800 px-2.5 py-0.5 font-mono-num text-[11px] uppercase tracking-[0.1em] font-semibold">
+              Ruang Hunian
+            </span>
+            <h1 className="text-[28px] sm:text-[34px] font-semibold text-[#0F172A] tracking-[-0.03em] leading-tight mt-1">
+              {user ? (
+                <>
+                  Halo,{" "}
+                  <span className="font-serif-display italic font-normal text-[#0284C7]">
+                    {greetingName}
+                  </span>
+                </>
+              ) : (
+                "Rawat hunian Anda"
+              )}
+            </h1>
           </div>
 
           <button
@@ -195,11 +172,74 @@ export default function BerandaPage() {
             onClick={() =>
               openAiWithPrompt("Bantu saya memilih layanan perawatan rumah yang paling dibutuhkan hari ini.")
             }
-            className="h-[46px] px-4 rounded-2xl bg-gradient-to-r from-[#6D28D9] to-[#2563EB] hover:brightness-110 text-white text-[13px] font-semibold inline-flex items-center gap-2 transition-all shadow-sm cursor-pointer"
+            className="self-start sm:self-auto h-11 px-5 rounded-full bg-gradient-to-r from-[#6D28D9] to-[#2563EB] hover:brightness-110 text-white text-[13.5px] font-semibold inline-flex items-center gap-2 transition-all shadow-sm cursor-pointer shrink-0"
           >
             <Sparkles className="w-4 h-4 text-amber-300" />
             Tanya AI
           </button>
+        </div>
+
+        {/* Wide Color-Coded KPI Cards (Label on top, large tabular figure below) */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+          <Link
+            href="/pesanan"
+            className="rounded-[20px] bg-gradient-to-br from-white via-white to-sky-50/95 border border-sky-200/80 hover:border-sky-400 p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-xs rr-card-hover group"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[13px] font-semibold text-sky-900/80">Pesanan Aktif</span>
+              <span className="w-8 h-8 rounded-xl bg-sky-100 text-blue-700 flex items-center justify-center shrink-0">
+                <Clock className="w-4 h-4" strokeWidth={2} />
+              </span>
+            </div>
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-mono-num text-[32px] sm:text-[36px] font-bold text-blue-700 leading-none tracking-tight">
+                {user?.stats.activeBookingsCount ?? 0}
+              </span>
+              <span className="text-[11.5px] font-medium text-sky-700/80 group-hover:text-blue-700">
+                Sedang berjalan ›
+              </span>
+            </div>
+          </Link>
+
+          <Link
+            href="/pesanan"
+            className="rounded-[20px] bg-gradient-to-br from-white via-white to-emerald-50/95 border border-emerald-200/80 hover:border-emerald-400 p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-xs rr-card-hover group"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[13px] font-semibold text-emerald-900/80">Garansi Aktif</span>
+              <span className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-4 h-4" strokeWidth={2} />
+              </span>
+            </div>
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-mono-num text-[32px] sm:text-[36px] font-bold text-emerald-600 leading-none tracking-tight">
+                {warrantyCount}
+              </span>
+              <span className="text-[11.5px] font-medium text-emerald-700/80 group-hover:text-emerald-700">
+                Perlindungan 7 hari ›
+              </span>
+            </div>
+          </Link>
+
+          <Link
+            href="/pesanan"
+            className="rounded-[20px] bg-gradient-to-br from-white via-white to-orange-50/95 border border-orange-200/80 hover:border-orange-400 p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-xs rr-card-hover group"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[13px] font-semibold text-orange-900/80">Total Pesanan</span>
+              <span className="w-8 h-8 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
+                <ClipboardList className="w-4 h-4" strokeWidth={2} />
+              </span>
+            </div>
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-mono-num text-[32px] sm:text-[36px] font-bold text-orange-600 leading-none tracking-tight">
+                {user?.stats.totalBookingsCount ?? 0}
+              </span>
+              <span className="text-[11.5px] font-medium text-orange-700/80 group-hover:text-orange-700">
+                Semua riwayat ›
+              </span>
+            </div>
+          </Link>
         </div>
       </section>
 
