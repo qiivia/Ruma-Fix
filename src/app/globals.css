@@ -801,6 +801,57 @@ html.rf-intro-pending::before {
   animation: rfIntroCenterGlow 520ms var(--rr-ease) 220ms both;
 }
 
+/* =========================================================================
+   Landing Page Christmas & "WOW" Interactive Surface Details
+   ========================================================================= */
+
+@keyframes rrTwinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.18);
+  }
+}
+
+.rr-twinkle {
+  animation: rrTwinkle 2.1s ease-in-out infinite;
+}
+
+@keyframes rrAuroraDrift {
+  0%, 100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-47%, 10px, 0) scale(1.05);
+  }
+}
+
+.rr-aurora-drift {
+  animation: rrAuroraDrift 9s ease-in-out infinite;
+}
+
+.rr-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spot-color, rgba(56, 189, 248, 0.16)),
+    transparent 65%
+  );
+  z-index: 1;
+}
+
+.rr-spotlight-card:hover::before {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .order-progress__scene * {
     animation: none !important;
@@ -810,7 +861,9 @@ html.rf-intro-pending::before {
   .rf-intro-orb-slide,
   .rf-intro-word-in,
   .rf-intro-flood,
-  .rf-intro-center-glow {
+  .rf-intro-center-glow,
+  .rr-twinkle,
+  .rr-aurora-drift {
     animation: none !important;
   }
 }

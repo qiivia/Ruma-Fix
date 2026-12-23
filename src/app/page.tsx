@@ -1,14 +1,20 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, HelpCircle, ShieldCheck, Sparkles, Sliders, Check } from "lucide-react";
+import { ArrowRight, HelpCircle, ShieldCheck, Sparkles, Sliders, Check, Snowflake } from "lucide-react";
 import { HouseDiorama3D } from "@/components/diorama/HouseDiorama3D";
 import { CategoryIcon } from "@/components/shared/CategoryIcons";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 import { useApp } from "@/components/providers/AppProvider";
 import { triggerTourReplay } from "@/components/tour/SpotlightTour";
+import {
+  ChristmasSnowfall,
+  FestiveLightsGarland,
+  SnowDriftRim,
+  SpotlightCard,
+} from "@/components/festive/ChristmasHeroEffects";
 import {
   WordReveal,
   RevealOnScroll,
@@ -124,6 +130,7 @@ const FAQ_ITEMS = [
 export default function LandingPage() {
   const router = useRouter();
   const { demoSwitch } = useApp();
+  const [snowEnabled, setSnowEnabled] = useState(true);
 
   const handleDemo = async (username: string) => {
     const dest = await demoSwitch(username);
@@ -133,10 +140,12 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen flex flex-col text-[#0F172A] selection:bg-[#2563EB] selection:text-white">
       <ScrollProgressRail />
+      <ChristmasSnowfall enabled={snowEnabled} />
 
-      {/* High-Contrast Floating Pill Navigation */}
+      {/* High-Contrast Floating Pill Navigation + Twinkling Christmas Lights Garland */}
       <div className="sticky top-0 z-30 pt-3.5 px-4 sm:px-6 pointer-events-none">
-        <header className="max-w-5xl mx-auto h-14 px-4 sm:px-5 rounded-full bg-[#0F2744]/95 text-white border border-white/15 shadow-[0_14px_34px_-12px_rgba(15,39,68,0.45)] flex items-center justify-between gap-4 pointer-events-auto">
+        <header className="relative max-w-5xl mx-auto h-14 px-4 sm:px-5 rounded-full bg-[#0F2744]/95 text-white border border-white/15 shadow-[0_14px_34px_-12px_rgba(15,39,68,0.45)] flex items-center justify-between gap-4 pointer-events-auto">
+          <FestiveLightsGarland />
           <Link href="/" className="flex items-center">
             <BrandLogo variant="horizontal" dark size="sm" />
           </Link>
@@ -157,6 +166,19 @@ export default function LandingPage() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSnowEnabled((s) => !s)}
+              aria-label={snowEnabled ? "Matikan efek salju" : "Nyalakan efek salju"}
+              title={snowEnabled ? "Salju Natal: Aktif" : "Salju Natal: Nonaktif"}
+              className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                snowEnabled
+                  ? "bg-sky-400/25 text-sky-200 border border-sky-300/35 hover:bg-sky-400/35"
+                  : "bg-white/10 text-slate-300 hover:bg-white/20"
+              }`}
+            >
+              <Snowflake className="w-4 h-4" strokeWidth={1.8} />
+            </button>
             <button
               type="button"
               onClick={triggerTourReplay}
@@ -183,37 +205,41 @@ export default function LandingPage() {
       </div>
 
       <main className="flex-1 w-full">
-        {/* Vibrant Centered Editorial Hero + Cinematic 3D Architectural Stage */}
+        {/* Festive Winter Editorial Hero + Cinematic 3D Christmas House Stage */}
         <div className="relative overflow-hidden">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[620px] rr-grid-bg [mask-image:radial-gradient(ellipse_72%_70%_at_50%_20%,#000_40%,transparent_100%)]"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[660px] rr-grid-bg [mask-image:radial-gradient(ellipse_72%_70%_at_50%_20%,#000_40%,transparent_100%)]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full opacity-55 blur-3xl"
+            className="rr-aurora-drift pointer-events-none absolute -top-24 left-1/2 w-[840px] h-[390px] rounded-full opacity-65 blur-3xl"
             style={{
               background:
-                "linear-gradient(90deg, rgba(56,189,248,0.28) 0%, rgba(251,146,60,0.25) 52%, rgba(52,211,153,0.24) 100%)",
+                "linear-gradient(95deg, rgba(56,189,248,0.34) 0%, rgba(16,185,129,0.24) 40%, rgba(251,146,60,0.24) 72%, rgba(239,68,68,0.18) 100%)",
             }}
           />
 
           <ParallaxStage
-            className="relative max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-16 sm:pb-24 space-y-10 sm:space-y-12"
+            className="relative max-w-6xl mx-auto px-5 sm:px-8 pt-14 sm:pt-18 pb-16 sm:pb-24 space-y-10 sm:space-y-12"
             header={
               <div className="max-w-3xl mx-auto text-center space-y-6">
                 <div
-                  className="rr-rise inline-flex items-center gap-2 rounded-full bg-white/95 border border-sky-200 px-4 py-1.5 text-[12.5px] font-semibold text-[#0F2744] shadow-sm"
+                  className="rr-rise inline-flex items-center gap-2 rounded-full bg-white/95 border border-sky-200/90 px-4 py-1.5 text-[12.5px] font-semibold text-[#0F2744] shadow-[0_8px_24px_-8px_rgba(2,132,199,0.28)]"
                   style={{ animationDelay: "30ms" }}
                 >
-                  <span className="rr-live-dot" />
-                  <span>Perawatan rumah modern · Smart Matching &amp; Escrow</span>
+                  <Snowflake className="w-3.5 h-3.5 text-[#0284C7]" strokeWidth={2.2} />
+                  <span>Edisi Natal &amp; Akhir Tahun · Smart Matching &amp; Escrow</span>
+                  <span className="inline-flex items-center rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[10.5px] font-bold">
+                    2026
+                  </span>
                 </div>
 
-                <h1 className="text-[44px] sm:text-[64px] lg:text-[72px] font-semibold text-[#0F172A] leading-[1.03] tracking-[-0.035em]">
+                <h1 className="text-[44px] sm:text-[64px] lg:text-[74px] font-semibold text-[#0F172A] leading-[1.06] tracking-[-0.035em] pt-2">
                   <WordReveal
                     words={["Rawat", "hunian", "Anda,", "dengan", "tenang."]}
                     accentWords={["tenang."]}
+                    snowWords={["Rawat", "hunian", "tenang."]}
                   />
                 </h1>
 
@@ -221,8 +247,7 @@ export default function LandingPage() {
                   className="rr-rise text-[16px] sm:text-[18.5px] text-[#334155] leading-[1.6] max-w-xl mx-auto"
                   style={{ animationDelay: "360ms" }}
                 >
-                  Temukan 5 teknisi lokal terbaik dalam hitungan detik — tarif transparan SkillPrice,
-                  pembayaran aman, dan garansi 7 hari.
+                  Sambut liburan dengan rumah rapi &amp; nyaman. Temukan 5 teknisi lokal terbaik dalam hitungan detik — tarif transparan SkillPrice, pembayaran aman, dan garansi 7 hari.
                 </p>
 
                 <div
@@ -270,41 +295,49 @@ export default function LandingPage() {
               </div>
             }
             stage={
-              <div
-                data-tour="landing-diorama"
-                className="rr-rise max-w-5xl mx-auto rounded-[28px] bg-white border border-sky-900/12 shadow-[0_32px_90px_-30px_rgba(15,39,68,0.28)] p-2.5 sm:p-3.5"
-                style={{ animationDelay: "280ms" }}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 px-3 pb-2.5 pt-1 border-b border-slate-100">
-                  <div className="flex items-center gap-2 text-[12px] font-semibold text-[#0F2744]">
-                    <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#0EA5E9]" />
-                    <span>Denah Interaktif 3D</span>
-                    <span className="hidden sm:inline text-slate-300">·</span>
-                    <span className="hidden sm:inline text-slate-500 font-normal">
-                      Ketuk objek rumah untuk langsung pesan teknisi
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1 overflow-x-auto">
-                    {CATEGORIES_PREVIEW.map((cat) => (
-                      <Link
-                        key={cat.slug}
-                        href={`/eksplor?kategori=${cat.slug}`}
-                        className={`shrink-0 rounded-full px-2.5 py-1 text-[11.5px] font-semibold text-slate-600 transition-colors ${cat.pill}`}
-                      >
-                        {cat.name}
-                      </Link>
-                    ))}
-                  </div>
+              <div className="rr-rise relative max-w-5xl mx-auto pt-3" style={{ animationDelay: "280ms" }}>
+                {/* Sculpted snow drift resting smoothly on top of the 3D showcase frame */}
+                <div className="pointer-events-none absolute -top-1 left-5 right-5 z-20">
+                  <SnowDriftRim />
                 </div>
+                <SpotlightCard
+                  glowColor="rgba(56, 189, 248, 0.2)"
+                  className="rounded-[28px] bg-white border border-sky-200/90 shadow-[0_34px_95px_-28px_rgba(15,39,68,0.32)] p-2.5 sm:p-3.5"
+                >
+                  <div data-tour="landing-diorama" className="relative z-10">
+                    <div className="flex flex-wrap items-center justify-between gap-2 px-3 pb-2.5 pt-1 border-b border-slate-100">
+                      <div className="flex items-center gap-2 text-[12px] font-semibold text-[#0F2744]">
+                        <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-[#DC2626] via-[#F97316] to-[#10B981]" />
+                        <span>Denah Rumah 3D · Edisi Natal</span>
+                        <span className="hidden sm:inline text-slate-300">·</span>
+                        <span className="hidden sm:inline text-slate-500 font-normal">
+                          Putar rumah &amp; ketuk objek untuk pesan teknisi
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1 overflow-x-auto">
+                        {CATEGORIES_PREVIEW.map((cat) => (
+                          <Link
+                            key={cat.slug}
+                            href={`/eksplor?kategori=${cat.slug}`}
+                            className={`shrink-0 rounded-full px-2.5 py-1 text-[11.5px] font-semibold text-slate-600 transition-colors ${cat.pill}`}
+                          >
+                            {cat.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
 
-                <div className="pt-2.5">
-                  <HouseDiorama3D
-                    userName="RumaFix"
-                    userGender="FEMALE"
-                    heightClass="h-[340px] sm:h-[460px]"
-                    onSelectCategory={(slug) => router.push(`/eksplor?kategori=${slug}`)}
-                  />
-                </div>
+                    <div className="pt-2.5">
+                      <HouseDiorama3D
+                        userName="RumaFix"
+                        userGender="FEMALE"
+                        festive
+                        heightClass="h-[360px] sm:h-[480px]"
+                        onSelectCategory={(slug) => router.push(`/eksplor?kategori=${slug}`)}
+                      />
+                    </div>
+                  </div>
+                </SpotlightCard>
               </div>
             }
           />
@@ -313,34 +346,54 @@ export default function LandingPage() {
         {/* Colorful Kinetic Service Ticker */}
         <ServiceMarquee items={MARQUEE_SERVICES} />
 
-        {/* Colorful Metrics Strip (Fade In/Out on Scroll) */}
+        {/* Colorful Metrics Strip with Interactive Cursor Spotlight */}
         <section className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
           <RevealOnScroll fadeOutOnLeave>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6">
-              <div className="rounded-2xl bg-sky-50/90 border border-sky-200/80 p-5 space-y-1">
-                <div className="text-[32px] sm:text-[38px] font-bold text-sky-700 tracking-[-0.03em] leading-none">
+              <SpotlightCard
+                glowColor="rgba(14, 165, 233, 0.2)"
+                className="rounded-2xl bg-sky-50/90 border border-sky-200/80 rr-card-hover p-5 space-y-1"
+              >
+                <div className="relative z-10 text-[32px] sm:text-[38px] font-bold text-sky-700 tracking-[-0.03em] leading-none">
                   <CountUpNumber target={12000} suffix="+" />
                 </div>
-                <p className="text-[13px] font-medium text-sky-900/75">Pesanan terselesaikan</p>
-              </div>
-              <div className="rounded-2xl bg-amber-50/90 border border-amber-200/80 p-5 space-y-1">
-                <div className="text-[32px] sm:text-[38px] font-bold text-amber-600 tracking-[-0.03em] leading-none">
+                <p className="relative z-10 text-[13px] font-medium text-sky-900/75">
+                  Pesanan terselesaikan
+                </p>
+              </SpotlightCard>
+              <SpotlightCard
+                glowColor="rgba(245, 158, 11, 0.2)"
+                className="rounded-2xl bg-amber-50/90 border border-amber-200/80 rr-card-hover p-5 space-y-1"
+              >
+                <div className="relative z-10 text-[32px] sm:text-[38px] font-bold text-amber-600 tracking-[-0.03em] leading-none">
                   <CountUpNumber target={4.8} decimals={1} />
                 </div>
-                <p className="text-[13px] font-medium text-amber-900/75">Rating kepuasan rata-rata</p>
-              </div>
-              <div className="rounded-2xl bg-violet-50/90 border border-violet-200/80 p-5 space-y-1">
-                <div className="text-[32px] sm:text-[38px] font-bold text-violet-700 tracking-[-0.03em] leading-none">
+                <p className="relative z-10 text-[13px] font-medium text-amber-900/75">
+                  Rating kepuasan rata-rata
+                </p>
+              </SpotlightCard>
+              <SpotlightCard
+                glowColor="rgba(234, 88, 12, 0.18)"
+                className="rounded-2xl bg-orange-50/90 border border-orange-200/80 rr-card-hover p-5 space-y-1"
+              >
+                <div className="relative z-10 text-[32px] sm:text-[38px] font-bold text-[#EA580C] tracking-[-0.03em] leading-none">
                   <CountUpNumber target={500} suffix="+" />
                 </div>
-                <p className="text-[13px] font-medium text-violet-900/75">Mitra lokal terverifikasi</p>
-              </div>
-              <div className="rounded-2xl bg-emerald-50/90 border border-emerald-200/80 p-5 space-y-1">
-                <div className="text-[32px] sm:text-[38px] font-bold text-emerald-700 tracking-[-0.03em] leading-none">
+                <p className="relative z-10 text-[13px] font-medium text-orange-950/75">
+                  Mitra lokal terverifikasi
+                </p>
+              </SpotlightCard>
+              <SpotlightCard
+                glowColor="rgba(16, 185, 129, 0.2)"
+                className="rounded-2xl bg-emerald-50/90 border border-emerald-200/80 rr-card-hover p-5 space-y-1"
+              >
+                <div className="relative z-10 text-[32px] sm:text-[38px] font-bold text-emerald-700 tracking-[-0.03em] leading-none">
                   <CountUpNumber target={7} suffix=" hari" />
                 </div>
-                <p className="text-[13px] font-medium text-emerald-900/75">Garansi pengerjaan resmi</p>
-              </div>
+                <p className="relative z-10 text-[13px] font-medium text-emerald-900/75">
+                  Garansi pengerjaan resmi
+                </p>
+              </SpotlightCard>
             </div>
           </RevealOnScroll>
         </section>
@@ -665,18 +718,18 @@ export default function LandingPage() {
         </section>
       </main>
 
-      {/* Illustrated Home-Care Floor Vignette seamlessly meeting the footer */}
+      {/* Full-Width Edge-to-Edge Illustrated Home-Care Vignette seamlessly meeting the footer */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none w-full overflow-hidden -mt-8"
+        className="pointer-events-none select-none w-full overflow-hidden -mt-6"
       >
         <div
-          className="relative max-w-6xl mx-auto h-[170px] sm:h-[240px] lg:h-[290px]"
+          className="relative w-full h-[210px] sm:h-[300px] md:h-[380px] lg:h-[460px]"
           style={{
             WebkitMaskImage:
-              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.6) 35%, #000 72%)",
+              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.58) 32%, #000 68%)",
             maskImage:
-              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.6) 35%, #000 72%)",
+              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.58) 32%, #000 68%)",
           }}
         >
           <img

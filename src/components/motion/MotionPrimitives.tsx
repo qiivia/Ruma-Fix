@@ -10,29 +10,55 @@ import { ChevronDown } from "lucide-react";
 export function WordReveal({
   words,
   accentWords = [],
+  snowWords = [],
   baseDelayMs = 60,
   stepMs = 75,
   className = "",
 }: {
   words: string[];
   accentWords?: string[];
+  snowWords?: string[];
   baseDelayMs?: number;
   stepMs?: number;
   className?: string;
 }) {
   const accentSet = new Set(accentWords);
+  const snowSet = new Set(snowWords);
   return (
     <span className={className}>
       {words.map((word, idx) => {
         const isAccent = accentSet.has(word);
+        const hasSnow = snowSet.has(word);
         return (
           <React.Fragment key={`${word}-${idx}`}>
             <span
-              className={`rr-word ${
+              className={`rr-word relative ${
                 isAccent ? "font-serif-display italic font-normal text-[#EA580C]" : ""
               }`}
               style={{ animationDelay: `${baseDelayMs + idx * stepMs}ms` }}
             >
+              {hasSnow && (
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 120 26"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none select-none absolute -top-[0.14em] left-[-3%] w-[106%] h-[0.34em] drop-shadow-[0_2px_4px_rgba(14,165,233,0.28)] z-10"
+                >
+                  <defs>
+                    <linearGradient id={`rf-cap-${idx}`} x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#FFFFFF" />
+                      <stop offset="72%" stopColor="#F0F9FF" />
+                      <stop offset="100%" stopColor="#BAE6FD" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M4,18 C6,7 18,3 34,7 C44,9 54,2 68,5 C82,8 92,3 106,8 C114,11 118,16 114,20 C108,24 98,17 88,21 C76,25 66,18 52,21 C38,24 28,17 16,22 C9,24 3,22 4,18 Z"
+                    fill={`url(#rf-cap-${idx})`}
+                  />
+                  <circle cx="24" cy="23" r="2.2" fill="#E0F2FE" />
+                  <circle cx="88" cy="23.5" r="1.9" fill="#E0F2FE" />
+                </svg>
+              )}
               {word}
             </span>
             {idx < words.length - 1 ? " " : ""}

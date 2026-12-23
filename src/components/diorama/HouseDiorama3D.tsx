@@ -10,6 +10,7 @@ interface HouseDiorama3DProps {
   onSelectCategory?: (categorySlug: string, categoryName: string) => void;
   showHint?: boolean;
   dueLabel?: string | null;
+  festive?: boolean;
 }
 
 export function HouseDiorama3D({
@@ -19,6 +20,7 @@ export function HouseDiorama3D({
   onSelectCategory,
   showHint = true,
   dueLabel,
+  festive = false,
 }: HouseDiorama3DProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
@@ -140,8 +142,9 @@ export function HouseDiorama3D({
       ref={containerRef}
       className={`relative w-full ${heightClass} rounded-[18px] overflow-hidden`}
       style={{
-        background:
-          "radial-gradient(ellipse 75% 80% at 50% 58%, #E0F2FE 0%, #F0F9FF 48%, #FFFBF5 100%)",
+        background: festive
+          ? "radial-gradient(ellipse 78% 82% at 50% 52%, #DBEAFE 0%, #EFF6FF 50%, #F8FAFC 100%)"
+          : "radial-gradient(ellipse 75% 80% at 50% 58%, #E0F2FE 0%, #F0F9FF 48%, #FFFBF5 100%)",
       }}
     >
       {!ready && (
@@ -159,7 +162,7 @@ export function HouseDiorama3D({
             <rect x="52" y="56" width="16" height="24" rx="3" fill="#1C3144" />
           </svg>
           <span className="text-[12px] font-medium text-[#64748B]">
-            Menyiapkan model rumah 3D…
+            {festive ? "Menyiapkan rumah 3D edisi Natal…" : "Menyiapkan model rumah 3D…"}
           </span>
         </div>
       )}
@@ -167,7 +170,7 @@ export function HouseDiorama3D({
         <iframe
           ref={iframeRef}
           title="Rumah 3D Interaktif RumaFix"
-          src="/diorama/index.html"
+          src={festive ? "/diorama/index.html?festive=1" : "/diorama/index.html"}
           loading="lazy"
           className={`w-full h-full border-0 block bg-transparent transition-opacity duration-200 ${
             ready ? "opacity-100" : "opacity-0"

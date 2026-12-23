@@ -1411,12 +1411,43 @@
     femaleHairGroup.add(hairCapF, bobLeft, bobRight, bangsF, femaleBun, femaleBand);
     femaleHairGroup.visible = false;
 
+    // Festive Christmas edition toggle (enabled on Landing page via ?festive=1)
+    const IS_FESTIVE = new URLSearchParams(window.location.search).get('festive') === '1';
+
     headGroup.add(
       neckMesh, charHead, leftEar, rightEar,
       leftSclera, rightSclera, leftEye, rightEye, leftGlint, rightGlint,
       leftBrow, rightBrow, leftCheek, rightCheek, nose, smile,
       maleHairGroup, femaleHairGroup
     );
+
+    // Santa Hat on the walking 3D resident when festive Christmas mode is active
+    if (IS_FESTIVE) {
+      const santaHat = new THREE.Group();
+      const hatBrim = new THREE.Mesh(
+        new THREE.TorusGeometry(0.225, 0.052, 10, 20),
+        mat(0xffffff, 0.85, 0.02)
+      );
+      hatBrim.rotation.x = Math.PI / 2;
+      hatBrim.position.set(0, 0.19, 0.01);
+
+      const hatCone = new THREE.Mesh(
+        new THREE.ConeGeometry(0.21, 0.42, 14),
+        mat(0xdc2626, 0.65, 0.04)
+      );
+      hatCone.position.set(0.05, 0.38, -0.02);
+      hatCone.rotation.z = -0.24;
+      hatCone.rotation.x = -0.1;
+
+      const hatPom = new THREE.Mesh(
+        new THREE.SphereGeometry(0.068, 10, 10),
+        mat(0xffffff, 0.88, 0.02)
+      );
+      hatPom.position.set(0.14, 0.56, -0.05);
+
+      santaHat.add(hatBrim, hatCone, hatPom);
+      headGroup.add(santaHat);
+    }
 
     characterGroup.add(leftLegPivot, rightLegPivot, torsoGroup, leftArmPivot, rightArmPivot, headGroup);
     characterGroup.position.set(-2.6, 0.04, 1.85);
@@ -1643,6 +1674,205 @@
       registerInteractive('perabotan', g);
     }
 
+    // --- 7. FESTIVE CHRISTMAS DECORATIONS (Landing Page Only via ?festive=1) ---
+    let festiveFairyLights = [];
+    let festiveTreeStar = null;
+    let festiveSnowPoints = null;
+    let festiveSnowVelocities = null;
+
+    if (IS_FESTIVE) {
+      const snowMat = mat(0xffffff, 0.82, 0.04, 0xe0f2fe, 0.14);
+      const pineMat1 = mat(0x14532d, 0.72, 0.04);
+      const pineMat2 = mat(0x166534, 0.68, 0.04);
+      const redFestiveMat = mat(0xdc2626, 0.35, 0.18);
+      const goldFestiveMat = mat(0xfacc15, 0.25, 0.65, 0xfde047, 0.55);
+
+      // 7A. Fresh Snow Blankets on Gable Roof Slopes, Ridge, Chimney, Divider & Side Wall
+      const snowRoofL = new THREE.Mesh(new THREE.BoxGeometry(5.16, 0.11, 1.8), snowMat);
+      snowRoofL.position.set(-2.35, 3.79, -2.26);
+      snowRoofL.rotation.x = 0.26;
+      snowRoofL.rotation.z = 0.14;
+      const snowRoofR = new THREE.Mesh(new THREE.BoxGeometry(5.16, 0.11, 1.8), snowMat);
+      snowRoofR.position.set(2.35, 3.79, -2.26);
+      snowRoofR.rotation.x = 0.26;
+      snowRoofR.rotation.z = -0.14;
+      const snowRidge = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 1.86, 10), snowMat);
+      snowRidge.rotation.x = Math.PI / 2 + 0.26;
+      snowRidge.position.set(0, 4.13, -2.26);
+      const snowChimney = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.11, 0.62), snowMat);
+      snowChimney.position.set(3.45, 4.4, -2.42);
+      const snowDivider = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.08, 3.48), snowMat);
+      snowDivider.position.set(0, 3.04, -0.75);
+      const snowSideWall = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.09, 2.24), snowMat);
+      snowSideWall.position.set(-4.48, 3.29, -1.62);
+      diorama.add(snowRoofL, snowRoofR, snowRidge, snowChimney, snowDivider, snowSideWall);
+
+      // Soft snow caps on front shrubs & courtyard tree
+      [-4.15, -3.65, -3.18, -2.7].forEach((sx, idx) => {
+        const cap = new THREE.Mesh(
+          new THREE.SphereGeometry(idx % 2 === 0 ? 0.17 : 0.13, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.55),
+          snowMat
+        );
+        cap.position.set(sx, 0.56 + (idx % 2) * 0.04, 2.66);
+        diorama.add(cap);
+      });
+      const treeSnowCap = new THREE.Mesh(
+        new THREE.SphereGeometry(0.32, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.52),
+        snowMat
+      );
+      treeSnowCap.position.set(-4.16, 1.5, 2.15);
+      diorama.add(treeSnowCap);
+
+      // 7B. Radiant 3D Christmas Tree with Ornaments, Spinning Golden Star & Wrapped Gifts
+      const treeGroup = new THREE.Group();
+      treeGroup.position.set(-3.75, 0.09, -0.95);
+
+      const treeSkirt = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.6, 0.03, 18), redFestiveMat);
+      treeSkirt.position.y = 0.015;
+      const xTrunk = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.28, 10), mat(0x6b4423, 0.85));
+      xTrunk.position.y = 0.15;
+
+      const tier1 = new THREE.Mesh(new THREE.ConeGeometry(0.58, 0.72, 12), pineMat1);
+      tier1.position.y = 0.62;
+      tier1.castShadow = true;
+      const tier2 = new THREE.Mesh(new THREE.ConeGeometry(0.46, 0.62, 12), pineMat2);
+      tier2.position.y = 1.06;
+      tier2.castShadow = true;
+      const tier3 = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.5, 12), pineMat1);
+      tier3.position.y = 1.44;
+      tier3.castShadow = true;
+
+      // Snow tips crowning the Christmas tree
+      const treeTopSnow = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.2, 10), snowMat);
+      treeTopSnow.position.y = 1.62;
+
+      // Glowing golden star topper
+      festiveTreeStar = new THREE.Mesh(new THREE.OctahedronGeometry(0.14, 0), goldFestiveMat);
+      festiveTreeStar.position.y = 1.8;
+
+      const treeLight = new THREE.PointLight(0xfde047, 0.9, 4.2);
+      treeLight.position.set(0.15, 1.35, 0.35);
+
+      treeGroup.add(treeSkirt, xTrunk, tier1, tier2, tier3, treeTopSnow, festiveTreeStar, treeLight);
+
+      // Colorful baubles around the tree tiers
+      const baubleColors = [0xef4444, 0xfacc15, 0x38bdf8, 0xf97316, 0xffffff];
+      const baublePositions = [
+        [0.42, 0.45, 0.22], [-0.36, 0.48, 0.28], [0.1, 0.42, 0.46], [-0.44, 0.46, -0.18],
+        [0.34, 0.88, 0.18], [-0.3, 0.9, 0.22], [0.05, 0.86, 0.36], [0.28, 0.92, -0.22],
+        [0.2, 1.28, 0.15], [-0.18, 1.3, 0.14], [0.02, 1.24, 0.24], [-0.15, 1.32, -0.14]
+      ];
+      baublePositions.forEach(([bx, by, bz], idx) => {
+        const c = baubleColors[idx % baubleColors.length];
+        const b = new THREE.Mesh(
+          new THREE.SphereGeometry(0.052, 8, 8),
+          mat(c, 0.2, 0.55, c, 0.45)
+        );
+        b.position.set(bx, by, bz);
+        treeGroup.add(b);
+      });
+
+      // 3 Wrapped Gift Boxes under the Christmas Tree
+      function createGift(gx, gy, gz, w, h, d, boxHex, ribHex) {
+        const gg = new THREE.Group();
+        const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(boxHex, 0.45, 0.1));
+        const r1 = new THREE.Mesh(new THREE.BoxGeometry(w + 0.02, h + 0.015, 0.045), mat(ribHex, 0.3, 0.4));
+        const r2 = new THREE.Mesh(new THREE.BoxGeometry(0.045, h + 0.015, d + 0.02), mat(ribHex, 0.3, 0.4));
+        const bow = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), mat(ribHex, 0.3, 0.4));
+        bow.position.y = h / 2 + 0.03;
+        gg.add(box, r1, r2, bow);
+        gg.position.set(gx, gy + h / 2, gz);
+        return gg;
+      }
+      treeGroup.add(
+        createGift(0.38, 0.02, 0.38, 0.24, 0.2, 0.24, 0xdc2626, 0xfacc15),
+        createGift(-0.28, 0.02, 0.46, 0.2, 0.16, 0.2, 0x0284c7, 0xffffff),
+        createGift(0.1, 0.02, 0.52, 0.18, 0.14, 0.18, 0x059669, 0xf97316)
+      );
+      diorama.add(treeGroup);
+
+      // 7C. Classic Christmas Wreath on Back-Left Door
+      const wreathGroup = new THREE.Group();
+      wreathGroup.position.set(-3.65, 1.44, -2.27);
+      const wreathRing = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.055, 8, 18), pineMat2);
+      const wreathBow = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.09, 0.06), redFestiveMat);
+      wreathBow.position.set(0, -0.2, 0.03);
+      wreathGroup.add(wreathRing, wreathBow);
+      for (let w = 0; w < 6; w++) {
+        const ang = (w / 6) * Math.PI * 2;
+        const berry = new THREE.Mesh(new THREE.SphereGeometry(0.026, 6, 6), redFestiveMat);
+        berry.position.set(Math.cos(ang) * 0.22, Math.sin(ang) * 0.22, 0.05);
+        wreathGroup.add(berry);
+      }
+      diorama.add(wreathGroup);
+
+      // 7D. Cheerful 3D Snowman beside Front Entrance Bollard
+      const snowman = new THREE.Group();
+      snowman.position.set(-0.22, 0.08, 2.58);
+      const smBase = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 12), snowMat);
+      smBase.position.y = 0.22;
+      smBase.castShadow = true;
+      const smMid = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 12), snowMat);
+      smMid.position.y = 0.52;
+      const smHead = new THREE.Mesh(new THREE.SphereGeometry(0.135, 12, 12), snowMat);
+      smHead.position.y = 0.76;
+      const smScarf = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.032, 8, 14), redFestiveMat);
+      smScarf.rotation.x = Math.PI / 2;
+      smScarf.position.y = 0.65;
+      const smNose = new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.14, 8), mat(0xf97316, 0.5));
+      smNose.rotation.x = Math.PI / 2;
+      smNose.position.set(0, 0.76, 0.17);
+      const coalMat = mat(0x0f172a, 0.5);
+      const smEyeL = new THREE.Mesh(new THREE.SphereGeometry(0.02, 6, 6), coalMat);
+      smEyeL.position.set(-0.048, 0.8, 0.12);
+      const smEyeR = smEyeL.clone();
+      smEyeR.position.x = 0.048;
+      const smHatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.025, 12), coalMat);
+      smHatBrim.position.y = 0.88;
+      const smHatTop = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.1, 0.16, 12), coalMat);
+      smHatTop.position.y = 0.96;
+      const smHatBand = new THREE.Mesh(new THREE.CylinderGeometry(0.104, 0.104, 0.032, 12), redFestiveMat);
+      smHatBand.position.y = 0.91;
+      snowman.add(smBase, smMid, smHead, smScarf, smNose, smEyeL, smEyeR, smHatBrim, smHatTop, smHatBand);
+      diorama.add(snowman);
+
+      // 7E. Twinkling Fairy Lights along the Back Roof Fascia
+      const bulbPalette = [0xfde047, 0xef4444, 0x34d399, 0x38bdf8, 0xfb923c];
+      for (let i = 0; i < 15; i++) {
+        const frac = i / 14;
+        const bx = -4.35 + frac * 8.7;
+        const dip = Math.sin(frac * Math.PI * 3) * 0.08;
+        const col = bulbPalette[i % bulbPalette.length];
+        const bMat = mat(col, 0.2, 0.1, col, 0.95);
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), bMat);
+        bulb.position.set(bx, 3.16 - Math.abs(dip), -1.98);
+        diorama.add(bulb);
+        festiveFairyLights.push({ mat: bMat, phase: i * 0.65 });
+      }
+
+      // 7F. Live 3D Falling Snow Particle System (1 single GPU draw call)
+      const snowCount = 130;
+      const snowPos = new Float32Array(snowCount * 3);
+      festiveSnowVelocities = new Float32Array(snowCount);
+      for (let i = 0; i < snowCount; i++) {
+        snowPos[i * 3] = (Math.random() - 0.5) * 12;
+        snowPos[i * 3 + 1] = Math.random() * 6.5;
+        snowPos[i * 3 + 2] = (Math.random() - 0.5) * 8.5;
+        festiveSnowVelocities[i] = 0.018 + Math.random() * 0.022;
+      }
+      const snowGeo = new THREE.BufferGeometry();
+      snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+      const snowSpriteMat = new THREE.PointsMaterial({
+        color: 0xffffff,
+        size: 0.16,
+        transparent: true,
+        opacity: 0.88,
+        depthWrite: false
+      });
+      festiveSnowPoints = new THREE.Points(snowGeo, snowSpriteMat);
+      scene.add(festiveSnowPoints);
+    }
+
     /*************************************************************************
      * 4. CAMERA CONTROLS & RAYCASTING INTERACTIONS
      *************************************************************************/
@@ -1801,6 +2031,32 @@
       // Gentle twinkle & slow drift on bottom sparkles
       sparklePoints.rotation.y = t * 0.04;
       sparkleMat.opacity = 0.55 + Math.sin(t * 2.4) * 0.3;
+
+      // Animate Festive Christmas elements (twinkling bulbs, spinning star, falling 3D snow)
+      if (IS_FESTIVE) {
+        if (festiveTreeStar) {
+          festiveTreeStar.rotation.y = t * 1.4;
+          festiveTreeStar.position.y = 1.8 + Math.sin(t * 2.6) * 0.025;
+        }
+        for (let i = 0; i < festiveFairyLights.length; i++) {
+          const item = festiveFairyLights[i];
+          item.mat.emissiveIntensity = 0.45 + 0.75 * (0.5 + 0.5 * Math.sin(t * 3.6 + item.phase));
+        }
+        if (festiveSnowPoints && festiveSnowVelocities) {
+          const posAttr = festiveSnowPoints.geometry.attributes.position;
+          const arr = posAttr.array;
+          for (let i = 0; i < festiveSnowVelocities.length; i++) {
+            const idx = i * 3;
+            arr[idx + 1] -= festiveSnowVelocities[i];
+            arr[idx] += Math.sin(t * 1.2 + i) * 0.005;
+            if (arr[idx + 1] < -0.2) {
+              arr[idx + 1] = 6.2;
+              arr[idx] = (Math.random() - 0.5) * 12;
+            }
+          }
+          posAttr.needsUpdate = true;
+        }
+      }
 
       // Animate water droplet falling from sink faucet
       if (waterDropMesh) {
