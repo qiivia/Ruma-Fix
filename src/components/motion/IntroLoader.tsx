@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useRef } from "react";
 
 const INTRO_SESSION_KEY = "rf_intro_seen_v1";
 
@@ -12,8 +12,15 @@ declare global {
   }
 }
 
+function clearPendingClass() {
+  if (typeof document !== "undefined") {
+    document.documentElement.classList.remove("rf-intro-pending");
+  }
+}
+
 function markIntroDone() {
   if (typeof window === "undefined") return;
+  clearPendingClass();
   try {
     sessionStorage.setItem(INTRO_SESSION_KEY, "1");
   } catch {
@@ -24,22 +31,33 @@ function markIntroDone() {
 }
 
 /**
- * Circular-morph splash intro animation tailored for RumaFix:
- * 1. Emblem orb pops in center on luminous #F4F7FB canvas
- * 2. Orb glides left while RumaFix wordmark reveals smoothly to the right
- * 3. Circular Ocean-to-Sky flood expands across the viewport with glowing white emblem
- * 4. Smooth fade reveal into the live app (runs once per browser tab session)
+ * Zero-FOUC Circular-Morph Splash Intro Animation tailored for RumaFix (~3.2s):
+ * - Blocking <head> script applies `html.rf-intro-pending` before first paint so the
+ *   underlying page NEVER flashes before the intro starts.
+ * 1. Orb (0.0s - 0.68s): RumaFix emblem orb pops smoothly into center on #F4F7FB
+ * 2. Reveal (0.68s - 1.72s): Orb glides left while RumaFix wordmark glides cleanly out
+ * 3. Flood (1.72s - 2.75s): Circular Ocean-to-Sky wave expands across viewport with glowing white mark
+ * 4. Exit (2.75s - 3.30s): Pending cover clears and splash fades softly into the live app
  */
 export function IntroLoader() {
   const [phase, setPhase] = useState<Phase>("hidden");
+  const timersRef = useRef<number[]>([]);
+
+  const clearAllTimers = useCallback(() => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+  }, []);
 
   const dismissNow = useCallback(() => {
+    clearAllTimers();
+    clearPendingClass();
     setPhase("exit");
-    setTimeout(() => {
+    const t = window.setTimeout(() => {
       setPhase("hidden");
       markIntroDone();
-    }, 220);
-  }, []);
+    }, 360);
+    timersRef.current.push(t);
+  }, [clearAllTimers]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -63,21 +81,26 @@ export function IntroLoader() {
     window.__rfIntroDone = false;
     setPhase("orb");
 
-    const t1 = window.setTimeout(() => setPhase("reveal"), 380);
-    const t2 = window.setTimeout(() => setPhase("flood"), 940);
-    const t3 = window.setTimeout(() => setPhase("exit"), 1480);
+    // Deliberate, smooth 3.3s choreography
+    const t1 = window.setTimeout(() => setPhase("reveal"), 680);
+    const t2 = window.setTimeout(() => setPhase("flood"), 1720);
+    const t3 = window.setTimeout(() => {
+      // Clear the pre-hydration static cover right before fading out so live app appears smoothly underneath
+      clearPendingClass();
+      setPhase("exit");
+    }, 2750);
     const t4 = window.setTimeout(() => {
       setPhase("hidden");
       markIntroDone();
-    }, 1820);
+    }, 3300);
+
+    timersRef.current = [t1, t2, t3, t4];
 
     return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-      window.clearTimeout(t3);
-      window.clearTimeout(t4);
+      clearAllTimers();
+      clearPendingClass();
     };
-  }, []);
+  }, [clearAllTimers]);
 
   if (phase === "hidden") return null;
 
@@ -87,8 +110,10 @@ export function IntroLoader() {
     <div
       role="status"
       aria-label="Memuat RumaFix"
-      className={`fixed inset-0 z-[120] overflow-hidden flex items-center justify-center select-none transition-opacity duration-300 ${
-        phase === "exit" ? "opacity-0 pointer-events-none" : "opacity-100"
+      className={`fixed inset-0 z-[120] overflow-hidden flex items-center justify-center select-none transition-all duration-500 ease-out ${
+        phase === "exit"
+          ? "opacity-0 scale-[1.02] pointer-events-none"
+          : "opacity-100 scale-100"
       }`}
       style={{ backgroundColor: "#F4F7FB" }}
     >
@@ -96,7 +121,7 @@ export function IntroLoader() {
       {isFloodOrExit && (
         <div
           aria-hidden="true"
-          className="rf-intro-flood absolute w-[72px] h-[72px] rounded-full pointer-events-none"
+          className="rf-intro-flood absolute w-[74px] h-[74px] rounded-full pointer-events-none"
           style={{
             background:
               "linear-gradient(135deg, #0F2744 0%, #1D4ED8 52%, #0EA5E9 100%)",
@@ -106,11 +131,10 @@ export function IntroLoader() {
 
       {/* Stage 1 & 2: Emblem orb + sliding wordmark on clean canvas */}
       {!isFloodOrExit && (
-        <div className="relative flex items-center justify-center h-20 w-[260px]">
-          {/* Sliding wordmark revealed from behind orb */}
+        <div className="relative flex items-center justify-center h-24 w-[280px]">
           {phase === "reveal" && (
             <div className="rf-intro-word-in absolute flex flex-col leading-none">
-              <span className="text-[30px] font-extrabold tracking-[-0.035em]">
+              <span className="text-[31px] font-extrabold tracking-[-0.035em]">
                 <span className="text-[#0F2744]">Ruma</span>
                 <span className="text-[#EA580C]">Fix</span>
               </span>
@@ -120,9 +144,8 @@ export function IntroLoader() {
             </div>
           )}
 
-          {/* Circular RumaFix Brand Emblem Orb */}
           <div
-            className={`relative z-10 w-[68px] h-[68px] rounded-full flex items-center justify-center shadow-[0_14px_34px_-8px_rgba(15,39,68,0.45)] ${
+            className={`relative z-10 w-[72px] h-[72px] rounded-full flex items-center justify-center shadow-[0_16px_38px_-8px_rgba(15,39,68,0.45)] ${
               phase === "orb" ? "rf-intro-orb-in" : "rf-intro-orb-slide"
             }`}
             style={{
@@ -134,7 +157,7 @@ export function IntroLoader() {
               viewBox="0 0 64 64"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="w-11 h-11"
+              className="w-12 h-12"
               aria-hidden="true"
             >
               <defs>
@@ -181,8 +204,8 @@ export function IntroLoader() {
 
       {/* Stage 3: Flooded Brand Screen with centered crisp white RumaFix mark */}
       {isFloodOrExit && (
-        <div className="rf-intro-center-glow relative z-20 flex flex-col items-center gap-2.5 text-center px-4">
-          <div className="w-16 h-16 rounded-2xl bg-white/14 border border-white/25 flex items-center justify-center shadow-lg">
+        <div className="rf-intro-center-glow relative z-20 flex flex-col items-center gap-3 text-center px-4">
+          <div className="w-[70px] h-[70px] rounded-2xl bg-white/14 border border-white/25 flex items-center justify-center shadow-lg">
             <svg
               viewBox="0 0 64 64"
               fill="none"
@@ -216,10 +239,10 @@ export function IntroLoader() {
             </svg>
           </div>
           <div className="leading-none">
-            <span className="text-[28px] font-extrabold tracking-[-0.03em] text-white">
+            <span className="text-[30px] font-extrabold tracking-[-0.03em] text-white">
               Ruma<span className="text-[#FB923C]">Fix</span>
             </span>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-100/85 mt-1.5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-100/85 mt-2">
               Rawat Rumah Tanpa Ribet
             </p>
           </div>
